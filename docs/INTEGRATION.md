@@ -69,7 +69,7 @@ engine=/path/to/pob2-engine
 {"from":"before.json","to":"candidate.json","category":"gems","query":"Frostbolt"}
 ```
 
-Снимки хранятся в папке `POB2_LEAGUE_DIR`. Через MCP передаются только имена без путей и без префикса `@`. Подробнее в [описании смены лиги](https://github.com/Hecatoncheir/pob2_engine/blob/v2.x.x/docs/LEAGUES.md). Сравнение в MCP работает локально и не требует доступа к GitHub.
+Снимки хранятся в папке `POB2_LEAGUE_DIR`. Через MCP передаются только имена без путей и без префикса `@`. Подробнее в [описании смены лиги](https://github.com/Hecatoncheir/pob2_engine/blob/main/docs/LEAGUES.md). Сравнение в MCP работает локально и не требует доступа к GitHub.
 
 ## Порядок работы CI
 
