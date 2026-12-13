@@ -1,0 +1,58 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "client": "27353744",
+  "tree": {
+    "version": "1.0.0",
+    "dataSHA256": "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966",
+    "archiveSHA256": "1a72711348b6a5aeca1138986e0977194b6f565044fd2a7630b83690616eb0c3"
+  },
+  "previous": {
+    "version": "0.5.5",
+    "dataSHA256": "b52be9c4f17e4114064255ef1b8c58292e9db0e395d95af235a8d3fef0d44642"
+  },
+  "indexSHA256": "c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0",
+  "catalogSHA256": "f42acc521625ab9ad9d026c011b83bde338aebc9212124ac0a0db26de60b4ef1",
+  "portrait": {
+    "path": "art/2dart/baseclassillustrations/warbringerascendancy.dds",
+    "sha256": "ca8e56d7c139de021a9962819318cbe7e2f77a3d8d01ed4811ac3c05bee4c3d7"
+  },
+  "art": {
+    "images": 3111,
+    "keys": 7732
+  },
+  "files": {
+    "activeskills.datc64": "281de63fda3fbb482423caa4ca0feb6d9eea0089d103eb43e0ddc15a64e05f13",
+    "activeskilltype.datc64": "f7c207a1138c18657ee7ada1a4307bc438030408199fb79bcf558ffb176c5a64",
+    "armourtypes.datc64": "80d24e312321a31eaa147f372891e410955ef6e69334268b1dc5e4bc3f45d731",
+    "ascendancy.datc64": "44c27567b5dd8f763cabf1b74631d69bc098454d089cdfc7b7d1d0f0a2fabb4f",
+    "attributerequirements.datc64": "279cf312f7b072ae06c2fd4870287362bf96deecc5f727c71a4c4b29cc142871",
+    "baseitemtypes.datc64": "97c20ec978a1ae67864b4cfa4755a0e60de1d043f2dad906b5f06e966874dee0",
+    "character.ot": "00b034ffba1097335eaa0ee370c0aeec4b2f7acea91f8c55ab313788dc30a40b",
+    "characters.datc64": "0602b415ea144830f2a829ded34225542ec9c7c4ff45380b0237067b1f6a2d10",
+    "costtypes.datc64": "a69ce9b7de98a20024093834222ee11d4587c99bb205eae4078f0ebdd9bad044",
+    "gemeffects.datc64": "d770308b0d2debc51a30272a8fc27cb41e4632dac2356220e11d6df4c68819df",
+    "grantedeffects.datc64": "16ee731c55e1234b457a8256565d191a50c7bd06921b297a2b853278b47e41b8",
+    "grantedeffectsperlevel.datc64": "634f9750b603ab2db5a4966cc87f44df57962ee68953208f7bd135064fd1b6cd",
+    "grantedeffectstatsets.datc64": "742c5f4a607357b496754941eb4bbd1dc2ec28b40731258ab3d31b1829773bc4",
+    "grantedeffectstatsetsperlevel.datc64": "f2c29dc7e84ab5fcc0b5ef56d277e1bdfc8a31553f4bcda85ea8efb56294f9c9",
+    "itemspirit.datc64": "1cfd61e58631f39d7026a3941dde3d3f197aed2584a245aec05ef17b18890eb7",
+    "itemvisualidentity.datc64": "94cddbf9fb739bb1aa9e8e8bc23247e1719a6aec8ee19cb4be46fff87687ea52",
+    "keywordpopups.datc64": "0e77c9e3020cf6f19261076325eba9dbe3f244b0e38ddf8dbb9e9a0682ce467a",
+    "passive_skill_stat_descriptions.csd": "7da630a0bdbfa6399cbc928805e09813a747e70a9dbefbab95dfa9af845954f0",
+    "passiveskills.datc64": "3ece6afe59f5b29835404d2a99b1ad4e5c05d8883b43882626976eb57dfb5837",
+    "resistancepenaltyperarealevel.datc64": "1c5a86767cc2e35b8ae35d188ed902bc6daa352c5217fe44f2d45980250dc5b5",
+    "ru-activeskills.datc64": "37bdac7f588ab5edd35f7fa53c853bc04acd624a506f66c2933085d1da80af4f",
+    "ru-ascendancy.datc64": "154871e57364efa236de583e595fd2d603d50682babca9ce4a13ce438f277420",
+    "ru-baseitemtypes.datc64": "d65e4faf17b548db336aafe8c0f4c01c8998f4d0499446803411cac17dde509b",
+    "ru-gemeffects.datc64": "f8a12f31f54349269cd7849d718eb4cc6af6b9e1fcc7a051d05c1640b5dbcbe7",
+    "ru-passiveskills.datc64": "e78ef924462e9af3ca5413e11f967a20e3bc75e20d75485182acbc246694e8a4",
+    "ru-words.datc64": "4017b8ef1dec48d6a3aeca95f2c1d2a6e7af7081dc60196af969d42e568e89c2",
+    "skillgems.datc64": "8a46b76719886ffc5ad0cdc3a3ef2d441e47530abca0bededf43728f70dbe7c0",
+    "stat_descriptions.csd": "281224b2d0404192545660995f2413b09ba69ca7d31ecf87f147be46251fb76d",
+    "stats.datc64": "6081a3933d128b9f87033231096690cd598701c89b2527a250fae111c7f3975d",
+    "supportgems.datc64": "e8547884f42f7d65ba715f179f2bf1a58c6b779100982254640a41c050aeb79d",
+    "uniquestashlayout.datc64": "24b9645065cb02049ecbeea86e68a77fc3b4ae74375faf107278dc13a979e3a8",
+    "weapontypes.datc64": "1d348783047a24b26c1264c3c7abc19ec9af543ddf3e5714da153e3dcb9e6a5b",
+    "words.datc64": "fd4d6d355ff50bfa0ed9f92e2f227b726b223fcdc9cf83ed69542d45fec2cb0c"
+  }
+}

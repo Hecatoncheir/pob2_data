@@ -1,33 +1,9 @@
 """Собирает автономные параметры ресурсов из отдельного снимка Steam 27353744."""
-import hashlib
 import re
 from collections import defaultdict
 
-from client_catalog import Table, checked
-
-SHA256 = {
-    "costtypes.datc64": "a69ce9b7de98a20024093834222ee11d4587c99bb205eae4078f0ebdd9bad044",
-    "weapontypes.datc64": "1d348783047a24b26c1264c3c7abc19ec9af543ddf3e5714da153e3dcb9e6a5b",
-    "resistancepenaltyperarealevel.datc64": "1c5a86767cc2e35b8ae35d188ed902bc6daa352c5217fe44f2d45980250dc5b5",
-    "stat_descriptions.csd": "281224b2d0404192545660995f2413b09ba69ca7d31ecf87f147be46251fb76d",
-    "activeskills.datc64": "281de63fda3fbb482423caa4ca0feb6d9eea0089d103eb43e0ddc15a64e05f13",
-    "activeskilltype.datc64": "f7c207a1138c18657ee7ada1a4307bc438030408199fb79bcf558ffb176c5a64",
-    "character.ot": "00b034ffba1097335eaa0ee370c0aeec4b2f7acea91f8c55ab313788dc30a40b",
-    "characters.datc64": "0602b415ea144830f2a829ded34225542ec9c7c4ff45380b0237067b1f6a2d10",
-    "keywordpopups.datc64": "0e77c9e3020cf6f19261076325eba9dbe3f244b0e38ddf8dbb9e9a0682ce467a",
-    "grantedeffectsperlevel.datc64": "634f9750b603ab2db5a4966cc87f44df57962ee68953208f7bd135064fd1b6cd",
-    "itemspirit.datc64": "1cfd61e58631f39d7026a3941dde3d3f197aed2584a245aec05ef17b18890eb7",
-}
-
-
-def read(root, name):
-    data = (root / name).read_bytes()
-    if name not in SHA256:
-        # Общие идентификаторы должны совпасть с версией основного каталога.
-        return checked(name, data)
-    if hashlib.sha256(data).hexdigest() != SHA256[name]:
-        raise ValueError(f"Другая версия файла {name}")
-    return data
+from client_catalog import Table
+from pins import BUILD, read
 
 
 def growth(root):
@@ -127,6 +103,6 @@ def build(root):
     links = dict(gem_links(table, base))
     classes = {chars.text(i, 8): dict(life=chars.get(i, 32), mana=chars.get(i, 36))
                for i in range(chars.count)}
-    return dict(build="27353744", **growth(root), classes=classes,
+    return dict(build=BUILD, **growth(root), classes=classes,
                 sceptres=sceptres(table, base), reservation=reservations(table, links),
                 rules=skill_rules(table, links))

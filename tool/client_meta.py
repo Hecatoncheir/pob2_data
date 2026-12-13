@@ -4,10 +4,11 @@ import json
 import re
 
 from client_catalog import Table, items
-from client_resources import gem_links, read
+from client_resources import gem_links
+from pins import BUILD, PINS, read
 from client_combat import attack_levels, support_rules, ongoing_effects
 
-CATALOG = "f42acc521625ab9ad9d026c011b83bde338aebc9212124ac0a0db26de60b4ef1"
+CATALOG = PINS["catalogSHA256"]
 
 
 def equipment(table, base, expected):
@@ -113,7 +114,7 @@ def build(root, catalog):
         raise ValueError("Изменилось действие качества оружия")
     casts = {key: effects.get(row, 76, "i") for key, row in links.items()
              if effects.get(row, 76, "i") > 0}
-    return dict(build="27353744", league="Conquerors of Wraeclast", catalog=CATALOG, crit=crit, attacks=attacks,
+    return dict(build=BUILD, league=PINS["league"], catalog=CATALOG, crit=crit, attacks=attacks,
                 critBonus=int(bonus[1]), levels=skill_levels(table, effects, all_links), casts=casts, variants=variants(table, effects, links), trials=int(trials[1]),
                 perTrial=int(trials[2]), evasion=int(re.search(r"base_evasion_rating = (\d+)", template)[1]),
                 items=list(equipment(table, base, reference["items"])),

@@ -4,8 +4,8 @@ import gzip
 import hashlib
 import json
 import shutil
-import sys
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
@@ -18,24 +18,7 @@ import client_resources
 import client_text
 import native_tree
 
-ROOT = Path(__file__).resolve().parents[1]
-PORTRAIT = "art/2dart/baseclassillustrations/warbringerascendancy.dds"
-INDEX = "c64db2d2c98d8fa6e4353eace74dce3afe68dbdeeb15bd34f46f28cbe70c8ec0"
-PREVIOUS = "b52be9c4f17e4114064255ef1b8c58292e9db0e395d95af235a8d3fef0d44642"
-
-
-def read_json(path):
-    return json.loads(path.read_bytes())
-
-
-def table_hashes():
-    hashes = dict(client_resources.SHA256)
-    for file in ("client", "art", "text"):
-        for name, value in read_json(ROOT / "tool" / f"{file}.sha256.json").items():
-            if hashes.setdefault(name, value) != value:
-                raise ValueError(f"Разные контрольные суммы {name}")
-    del hashes["ggg.json"]
-    return hashes
+from pins import PINS, ROOT, TREE, PREVIOUS
 
 
 def table_path(name):
@@ -52,16 +35,16 @@ def unpack(bundles, folder, requested):
 
 
 def scan(bundles, folder):
-    expected = table_hashes()
-    expected["war.dds"] = "ca8e56d7c139de021a9962819318cbe7e2f77a3d8d01ed4811ac3c05bee4c3d7"
+    expected = dict(PINS["files"])
+    expected["war.dds"] = PINS["portrait"]["sha256"]
     paths = {name: table_path(name) for name in expected}
-    paths["war.dds"] = PORTRAIT
+    paths["war.dds"] = PINS["portrait"]["path"]
     result = unpack(bundles, folder, paths)
     actual = result["files"]
     changed = {n: {"expected": v, "actual": actual.get(n)}
                for n, v in expected.items() if actual.get(n) != v}
-    if result["index"] != INDEX:
-        changed["_.index.bin"] = {"expected": INDEX, "actual": result["index"]}
+    if result["index"] != PINS["indexSHA256"]:
+        changed["_.index.bin"] = {"expected": PINS["indexSHA256"], "actual": result["index"]}
     return {"index": result["index"], "checked": len(expected), "changed": changed}
 
 
@@ -71,8 +54,8 @@ def encode(data, *, ascii_only=False, indent=None):
     return text.encode("utf-8")
 
 
-def tree_bytes(source, version):
-    digest = native_tree.SHA256 if version == "1.0.0" else PREVIOUS
+def tree_bytes(source, tree):
+    version, digest = tree["version"], tree["dataSHA256"]
     if hashlib.sha256(source).hexdigest() != digest:
         raise ValueError(f"Не совпала контрольная сумма дерева GGG {version}")
     raw = encode(native_tree.build(json.loads(source), version))
@@ -102,7 +85,7 @@ def prepare_art(bundles, folder, archive, ui):
     from PIL import Image
 
     images = unpack(bundles, folder, textures(archive, folder))
-    if images["index"] != INDEX:
+    if images["index"] != PINS["indexSHA256"]:
         raise ValueError("Индекс изменился во время подготовки")
     stage = folder / "stage"
     client_art.prepare(archive, folder, stage)
@@ -135,14 +118,18 @@ def prepare(args, folder):
     native.mkdir(parents=True)
     ui.mkdir()
     shutil.copyfile(args.tree, ui / "ggg-tree.zip")
+    if hashlib.sha256((ui / "ggg-tree.zip").read_bytes()).hexdigest() != TREE["archiveSHA256"]:
+        raise ValueError("Изменился архив дерева GGG")
     with ZipFile(ui / "ggg-tree.zip") as export:
-        ggg = export.read("poe2-skilltree-export-1.0.0/data.json")
-    (native / "tree.json.gz").write_bytes(tree_bytes(ggg, "1.0.0"))
+        ggg = export.read(f"poe2-skilltree-export-{TREE['version']}/data.json")
+    (native / "tree.json.gz").write_bytes(tree_bytes(ggg, TREE))
     previous = native / "previous.json.gz"
     if args.previous:
-        previous.write_bytes(tree_bytes(args.previous.read_bytes(), "0.5.5"))
+        previous.write_bytes(tree_bytes(args.previous.read_bytes(), PREVIOUS))
     else:
         shutil.copyfile(ROOT / "data/engine/native/previous.json.gz", previous)
+    if json.loads(gzip.decompress(previous.read_bytes()))["version"] != PREVIOUS["version"]:
+        raise ValueError("Обновите архивный граф или укажите --previous")
     archive = source_zip(folder, ggg)
     prepare_client(folder, archive, engine, ui)
     prepare_art(args.bundles, folder, archive, ui)
@@ -156,7 +143,7 @@ def main():
     parser.add_argument("command", choices=["scan", "prepare"])
     parser.add_argument("--bundles", type=Path, required=True)
     parser.add_argument("--tree", type=Path, default=ROOT / "data/ui/ggg-tree.zip")
-    parser.add_argument("--previous", type=Path, help="Официальный data.json GGG 0.5.5")
+    parser.add_argument("--previous", type=Path, help="Официальный data.json прежнего дерева GGG")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     args.bundles = args.bundles.resolve(strict=True)

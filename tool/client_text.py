@@ -1,22 +1,14 @@
 """Добавляет в локальный каталог описания умений и русский словарь клиента."""
-import hashlib
 import json
 import re
 from collections import defaultdict
 
-from client_catalog import ROOT, Table, gems, items, sources
+from pins import BUILD, read
+from client_catalog import Table, gems, items, sources
 from native_tree import build, plain
 
 FIELD = re.compile(r"\{(\d+)(?::[^}]+)?\}")
 NUMBER = re.compile(r"[+-]?\d+(?:\.\d+)?")
-
-
-def read(directory, filename):
-    data = (directory / filename).read_bytes()
-    hashes = json.loads((ROOT / "text.sha256.json").read_text())
-    if hashlib.sha256(data).hexdigest() != hashes[filename]:
-        raise ValueError(f"Другая версия файла {filename}")
-    return data
 
 
 def descriptions(t, row, active, lang):
@@ -122,7 +114,7 @@ def prepare(archive, directory, output):
     infos = dict(gem_text(tables))
     for gem in catalog:
         gem["description"], gem["descriptionRu"] = infos[gem["id"]]
-    result = dict(build=27353744, gems=catalog, items=list(items(tables)),
+    result = dict(build=int(BUILD), gems=catalog, items=list(items(tables)),
                   texts=translations(tables, tree, directory))
     with output.open("x", encoding="utf-8", newline="\n") as out:
         json.dump(result, out, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

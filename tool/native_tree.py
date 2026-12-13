@@ -3,7 +3,7 @@ import math
 import re
 from collections import Counter
 
-SHA256 = "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966"
+from pins import TREE
 
 # Совпадение должно быть полным. Например, прибавка при оглушении
 # противника не должна стать постоянным бонусом к урону.
@@ -192,7 +192,7 @@ def ascendant(n):
     return "AscendNotable" if n.get("isNotable") else "AscendNormal"
 
 
-def build(tree, version="1.0.0"):
+def build(tree, version=TREE["version"]):
     nodes = tree["nodes"]
     allowed = {k for k, v in nodes.items() if v.get("id") and not EXCLUDE.intersection(v)}
     allowed.update(k for k, v in nodes.items() if v.get("ascendancyId") and v["id"])

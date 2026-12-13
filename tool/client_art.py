@@ -1,9 +1,9 @@
 """Сопоставить предметы и камни с DDS из отдельного снимка клиента 27353744."""
-import hashlib
 import json
 import shutil
 
-from client_catalog import ROOT, Table, gems, items, sources
+from pins import PINS, read
+from client_catalog import Table, gems, items, sources
 
 WIDTH = {
     "activeskills": 348, "itemvisualidentity": 1033, "supportgems": 94,
@@ -12,13 +12,8 @@ WIDTH = {
 
 
 def read_tables(directory):
-    hashes = json.loads((ROOT / "art.sha256.json").read_text())
     for name, width in WIDTH.items():
-        filename = name + ".datc64"
-        data = (directory / filename).read_bytes()
-        if hashlib.sha256(data).hexdigest() != hashes[filename]:
-            raise ValueError(f"Неизвестная версия таблицы {filename}")
-        yield name, Table(data, width)
+        yield name, Table(read(directory, name + ".datc64"), width)
 
 
 def inventory_image(t, index):
@@ -81,7 +76,7 @@ def prepare(source, directory, output):
         if path in files and not key.endswith("/"):
             images.setdefault(key, path)
     paths = sorted(set(images.values()))
-    if len(paths) != 3111 or len(images) != 7732:
+    if len(paths) != PINS["art"]["images"] or len(images) != PINS["art"]["keys"]:
         raise ValueError(f"Неполный снимок. Файлов {len(paths)}, имён {len(images)}")
     output.mkdir()
     names = {path: f"{i}.dds" for i, path in enumerate(paths)}

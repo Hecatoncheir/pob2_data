@@ -1,11 +1,10 @@
 """Подготовить локальный пакет из зафиксированного снимка GGG и таблиц Steam."""
-import hashlib
 import json
 import struct
-from pathlib import Path
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parent
+from pins import checked
+
 # Размеры строк и расположение полей проверялись только для сборки 27353744.
 WIDTH = {
     "passiveskills": 500, "ru-passiveskills": 500, "stats": 106,
@@ -54,13 +53,6 @@ class Table:
 
     def referencing(self, key):
         return [i for i in range(self.count) if self.get(i, 0, "Q") == key]
-
-
-def checked(name, data):
-    expected = json.loads((ROOT / "client.sha256.json").read_text())
-    if hashlib.sha256(data).hexdigest() != expected[name]:
-        raise ValueError(f"Неизвестная версия входных данных {name}")
-    return data
 
 
 def sources(path):
