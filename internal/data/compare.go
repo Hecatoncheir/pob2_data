@@ -18,9 +18,18 @@ var extra = []string{"gems", "items", "rules", "texts"}
 
 type rows map[string]json.RawMessage
 
+func readInside(dir, name string) ([]byte, error) {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
+	return root.ReadFile(name)
+}
+
 func readIndex(dir string) (index, error) {
 	var v index
-	raw, err := os.ReadFile(filepath.Join(dir, "index.json"))
+	raw, err := readInside(dir, "index.json")
 	if err != nil {
 		return v, err
 	}
@@ -40,7 +49,7 @@ func readIndex(dir string) (index, error) {
 
 func (v index) read(dir, name string) (rows, error) {
 	path := filepath.Join(dir, name+".jsonl")
-	raw, err := os.ReadFile(path)
+	raw, err := readInside(dir, name+".jsonl")
 	if err != nil {
 		return nil, err
 	}
@@ -72,14 +81,32 @@ func (v index) read(dir, name string) (rows, error) {
 }
 
 type Options struct {
-	Section, Query string
-	Details        bool
+	Section string `json:"section,omitempty" jsonschema:"Раздел из списка индексов"`
+	Query   string `json:"query,omitempty" jsonschema:"Подстрока ID или значений до и после изменений"`
+	Kind    string `json:"kind,omitempty" jsonschema:"Вид изменения added / removed / changed"`
+	Details bool   `json:"details,omitempty" jsonschema:"Показать значения до и после"`
+	Offset  int    `json:"offset,omitempty" jsonschema:"Пропустить столько совпадений"`
+	Limit   int    `json:"limit,omitempty" jsonschema:"Число записей на странице от 1 до 100"`
 }
+
+func (opts Options) validate() error {
+	switch opts.Kind {
+	case "", "added", "removed", "changed":
+	default:
+		return fmt.Errorf("ожидался вид изменения added, removed или changed")
+	}
+	if !opts.Details && (opts.Offset != 0 || opts.Limit != 0) {
+		return fmt.Errorf("для постраничного вывода укажите details")
+	}
+	return validatePage(opts.Offset, opts.Limit)
+}
+
 type counts struct {
 	Added   int `json:"added"`
 	Removed int `json:"removed"`
 	Changed int `json:"changed"`
 }
+
 type change struct {
 	Section string          `json:"section"`
 	Kind    string          `json:"kind"`
@@ -87,49 +114,66 @@ type change struct {
 	Before  json.RawMessage `json:"before,omitempty"`
 	After   json.RawMessage `json:"after,omitempty"`
 }
+
 type Report struct {
-	From     version           `json:"from"`
-	To       version           `json:"to"`
-	Skipped  []string          `json:"skipped,omitempty"`
-	Sections map[string]counts `json:"sections"`
-	Total    int               `json:"total"`
-	Entries  []change          `json:"entries,omitempty"`
+	From       version           `json:"from"`
+	To         version           `json:"to"`
+	Skipped    []string          `json:"skipped,omitempty"`
+	Sections   map[string]counts `json:"sections"`
+	Total      int               `json:"total"`
+	NextOffset int               `json:"nextOffset,omitempty"`
+	Entries    []change          `json:"entries,omitempty"`
+}
+
+func changeKind(old, now json.RawMessage) string {
+	switch {
+	case bytes.Equal(old, now):
+		return ""
+	case old == nil:
+		return "added"
+	case now == nil:
+		return "removed"
+	default:
+		return "changed"
+	}
+}
+
+func (n *counts) add(kind string) {
+	switch kind {
+	case "added":
+		n.Added++
+	case "removed":
+		n.Removed++
+	case "changed":
+		n.Changed++
+	}
 }
 
 func (r *Report) compare(name string, a, b rows, opts Options) {
 	ids := slices.Concat(slices.Collect(maps.Keys(a)), slices.Collect(maps.Keys(b)))
 	slices.Sort(ids)
-	filter := strings.ToLower(opts.Query)
+	filter := strings.ToLower(strings.TrimSpace(opts.Query))
 	var n counts
 	for _, id := range slices.Compact(ids) {
 		old, now := a[id], b[id]
-		if bytes.Equal(old, now) {
+		kind := changeKind(old, now)
+		if kind == "" || (opts.Kind != "" && opts.Kind != kind) || !matches(filter, id, old, now) {
 			continue
 		}
-		if filter != "" && !strings.Contains(strings.ToLower(id+" "+string(old)+" "+string(now)), filter) {
-			continue
-		}
-		kind := "changed"
-		switch {
-		case old == nil:
-			kind = "added"
-			n.Added++
-		case now == nil:
-			kind = "removed"
-			n.Removed++
-		default:
-			n.Changed++
-		}
-		r.Total++
-		if opts.Details {
+		n.add(kind)
+		if opts.Details && inPage(r.Total, opts.Offset, opts.Limit) {
 			r.Entries = append(r.Entries, change{name, kind, id, old, now})
 		}
+		r.Total++
 	}
 	r.Sections[name] = n
 }
 
 func Compare(from, to string, opts Options) (Report, error) {
 	r := Report{Sections: map[string]counts{}}
+	if err := opts.validate(); err != nil {
+		return r, err
+	}
 	a, err := readIndex(from)
 	if err != nil {
 		return r, err
@@ -161,6 +205,9 @@ func Compare(from, to string, opts Options) (Report, error) {
 	}
 	if len(r.Sections) == 0 {
 		return r, fmt.Errorf("нет общего раздела %q", opts.Section)
+	}
+	if opts.Details {
+		r.NextOffset = nextPage(r.Total, opts.Offset, len(r.Entries))
 	}
 	return r, nil
 }

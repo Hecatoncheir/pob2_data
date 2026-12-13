@@ -41,8 +41,8 @@ type parameters struct {
 	Items                  []record
 }
 
-func object(path string) (record, error) {
-	raw, err := os.ReadFile(path)
+func object(dir, path string) (record, error) {
+	raw, err := readInside(dir, path)
 	if err != nil {
 		return nil, err
 	}
@@ -53,7 +53,7 @@ func object(path string) (record, error) {
 
 func (c Catalog) clientTables(dir string) (version, error) {
 	var v version
-	raw, err := os.ReadFile(filepath.Join(dir, "ui/client-data.json"))
+	raw, err := readInside(dir, "ui/client-data.json")
 	if err != nil {
 		return v, err
 	}
@@ -62,8 +62,7 @@ func (c Catalog) clientTables(dir string) (version, error) {
 		return v, err
 	}
 	v.Client = strconv.Itoa(db.Build)
-	path := filepath.Join(dir, "engine/clientmeta/client.json")
-	meta, err := os.ReadFile(path)
+	meta, err := readInside(dir, "engine/clientmeta/client.json")
 	if err != nil {
 		return v, err
 	}
@@ -111,7 +110,7 @@ func (c Catalog) addBase(db client, p parameters) error {
 // Техническая смена сборки не должна создавать ложные изменения всех правил.
 func (c Catalog) addParameters(dir, build string) error {
 	for _, part := range []string{"clientmeta", "resource", "resistance"} {
-		data, err := object(filepath.Join(dir, "engine", part, "client.json"))
+		data, err := object(dir, filepath.Join("engine", part, "client.json"))
 		if err != nil {
 			return err
 		}
@@ -140,7 +139,7 @@ func Load(dir string, previous bool) (Catalog, version, error) {
 	if previous {
 		filename = "previous.json.gz"
 	}
-	g, err := readTree(filepath.Join(dir, "engine/native", filename))
+	g, err := readTree(dir, filepath.Join("engine/native", filename))
 	if err != nil {
 		return nil, version{}, err
 	}

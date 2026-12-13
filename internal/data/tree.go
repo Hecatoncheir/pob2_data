@@ -41,8 +41,13 @@ type character struct {
 	Overrides map[int]Passive
 }
 
-func readTree(path string) (*Graph, error) {
-	f, err := os.Open(path)
+func readTree(dir, path string) (*Graph, error) {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
+	f, err := root.Open(path)
 	if err != nil {
 		return nil, err
 	}

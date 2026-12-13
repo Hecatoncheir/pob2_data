@@ -27,8 +27,9 @@ jobs:
       - name: Проверить код, пакеты и воспроизводимость индексов
         run: |
           test -z "$(gofmt -l cmd internal tool/artpack)"
+          go mod verify
           go vet ./...
-          go test ./...
+          go test -count=1 ./...
           python3 -B -m unittest discover -s tool
           node --check tool/bundles.mjs
           go build -o pob2-data ./cmd/pob2-data

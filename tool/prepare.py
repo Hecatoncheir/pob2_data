@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -166,7 +167,8 @@ def main():
         if report["changed"]:
             raise SystemExit(4)
         if args.command == "prepare":
-            prepare(args, folder)
+            with redirect_stdout(sys.stderr):
+                prepare(args, folder)
 
 
 if __name__ == "__main__":

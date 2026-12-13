@@ -2,6 +2,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -10,13 +11,18 @@ import (
 	"os/exec"
 
 	"github.com/Hecatoncheir/pob2_data/internal/data"
+	"github.com/Hecatoncheir/pob2_data/internal/mcpserver"
+	"github.com/Hecatoncheir/pob2_data/internal/pipeline"
 )
 
 const help = `pob2-data — данные Path of Exile 2. Запуск из корня проекта.
+  list      [--root .] [--out-dir ПАПКА]
+  search    [--index catalog] [--section РАЗДЕЛ] [--query ТЕКСТ] [--id ID] [--offset N --limit N]
+  mcp       [--root .] [--out-dir ПАПКА] [--bundles КОПИЯ/Bundles2]
   verify    [--data data] [--lock release.json]
   manifest  [--data data]                        вывести версии, размеры каталогов и SHA-256
   index     [--data data] --out ПАПКА [--previous]
-  compare   --from ПАПКА --to ПАПКА [--section nodes] [--query ТЕКСТ] [--details]
+  compare   --from ПАПКА --to ПАПКА [--section nodes] [--query ТЕКСТ] [--kind ВИД] [--details [--offset N --limit N]]
   pack      [--data data] [--lock release.json] --out ФАЙЛ.zip
   scan      --bundles КОПИЯ/Bundles2
   prepare   --bundles КОПИЯ/Bundles2 --out ПАПКА [--tree ggg-tree.zip] [--previous data.json]
@@ -43,7 +49,7 @@ func run(args []string) error {
 	}
 	action := args[0]
 	if action == "prepare" || action == "scan" {
-		cmd := exec.Command("python3", append([]string{"-B", "tool/prepare.py"}, args...)...)
+		cmd := pipeline.Command(context.Background(), ".", args...)
 		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 		return cmd.Run()
 	}
@@ -52,9 +58,21 @@ func run(args []string) error {
 
 func local(action string, args []string) error {
 	flags := flag.NewFlagSet(action, flag.ContinueOnError)
-	if action == "compare" {
+	switch action {
+	case "mcp":
+		return mcpserver.Run(context.Background(), flags, args)
+	case "list":
+		return list(flags, args)
+	case "search":
+		return search(flags, args)
+	case "compare":
 		return compare(flags, args)
+	default:
+		return packages(action, flags, args)
 	}
+}
+
+func packages(action string, flags *flag.FlagSet, args []string) error {
 	dir := flags.String("data", "data", "Папка исходных пакетов")
 	var lock, out string
 	var previous bool
@@ -105,6 +123,8 @@ func compare(flags *flag.FlagSet, args []string) error {
 	to := flags.String("to", "", "Целевой индекс")
 	flags.StringVar(&opts.Section, "section", "", "Раздел")
 	flags.StringVar(&opts.Query, "query", "", "Поиск по ID и содержимому")
+	flags.StringVar(&opts.Kind, "kind", "", "added / removed / changed")
+	page(flags, &opts.Offset, &opts.Limit)
 	flags.BoolVar(&opts.Details, "details", false, "Строки до и после")
 	if err := flags.Parse(args); err != nil {
 		return err
@@ -116,7 +136,53 @@ func compare(flags *flag.FlagSet, args []string) error {
 	if err != nil {
 		return err
 	}
+	return output(result)
+}
+
+func output(result any) error {
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	return enc.Encode(result)
+}
+
+func page(flags *flag.FlagSet, offset, limit *int) {
+	flags.IntVar(offset, "offset", 0, "Сколько совпадений пропустить")
+	flags.IntVar(limit, "limit", 0, "Число записей на странице от 1 до 100")
+}
+
+func list(flags *flag.FlagSet, args []string) error {
+	var library data.Library
+	flags.StringVar(&library.Root, "root", ".", "Папка проекта")
+	flags.StringVar(&library.Output, "out-dir", "", "Дополнительная папка индексов")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New(help)
+	}
+	result, err := library.List()
+	if err != nil {
+		return err
+	}
+	return output(result)
+}
+
+func search(flags *flag.FlagSet, args []string) error {
+	var opts data.SearchOptions
+	dir := flags.String("index", "catalog", "Папка индекса")
+	flags.StringVar(&opts.Section, "section", "", "Раздел")
+	flags.StringVar(&opts.ID, "id", "", "Точный ID GGG")
+	flags.StringVar(&opts.Query, "query", "", "Подстрока ID или значений")
+	page(flags, &opts.Offset, &opts.Limit)
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New(help)
+	}
+	result, err := data.Search(*dir, opts)
+	if err != nil {
+		return err
+	}
+	return output(result)
 }
