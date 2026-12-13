@@ -1,0 +1,234 @@
+{"id":"Druid/area_attacks4","data":{"id":"druid_class_start1","name":"Spell and Attack Damage","lines":["8% increased Spell Damage","8% increased Attack Damage"],"stats":{"attack":8,"spell":8}}}
+{"id":"Druid/area_attacks5_","data":{"id":"druid_class_start2","name":"Spell and Attack Damage","lines":["10% increased Spell Damage","10% increased Attack Damage"],"stats":{"attack":10,"spell":10}}}
+{"id":"Druid/auras1","data":{"id":"druid_class_start16","name":"Damage","lines":["8% increased Damage"],"stats":{"damage":8}}}
+{"id":"Druid/auras18","data":{"id":"druid_class_start19","name":"Harbinger of Disaster","lines":["10% increased Damage","10% increased Area Damage"],"stats":{"damage":10},"unknown":1}}
+{"id":"Druid/auras3","data":{"id":"druid_class_start17","name":"Damage","lines":["8% increased Damage"],"stats":{"damage":8}}}
+{"id":"Druid/auras4","data":{"id":"druid_class_start18","name":"Damage","lines":["8% increased Damage"],"stats":{"damage":8}}}
+{"id":"Druid/criticals25_","data":{"id":"druid_class_start15","name":"Primal Spirit","lines":["15% increased Physical Damage while Shapeshifted","8% increased Skill Speed while Shapeshifted"],"unknown":2}}
+{"id":"Druid/criticals2_","data":{"id":"druid_class_start13","name":"Skill Speed while Shapeshifted","lines":["3% increased Skill Speed while Shapeshifted"],"unknown":1}}
+{"id":"Druid/criticals36","data":{"id":"druid_class_start14","name":"Skill Speed while Shapeshifted","lines":["3% increased Skill Speed while Shapeshifted"],"unknown":1}}
+{"id":"Druid/melee2","data":{"id":"druid_class_start3_","name":"Spell and Attack Damage","lines":["8% increased Spell Damage","8% increased Attack Damage"],"stats":{"attack":8,"spell":8}}}
+{"id":"Druid/minion_offence1","data":{"id":"druid_class_start9","name":"Armour and Energy Shield","lines":["12% increased Armour","12% increased maximum Energy Shield"],"stats":{"armourPct":12,"energyShieldPct":12}}}
+{"id":"Druid/minion_offence13","data":{"id":"druid_class_start11","name":"Natural Essence","lines":["16% increased Armour","16% increased maximum Energy Shield","20% increased Elemental Ailment Threshold"],"stats":{"armourPct":16,"energyShieldPct":16},"unknown":1}}
+{"id":"Druid/minion_offence4","data":{"id":"druid_class_start8","name":"Armour and Energy Shield","lines":["12% increased Armour","12% increased maximum Energy Shield"],"stats":{"armourPct":12,"energyShieldPct":12}}}
+{"id":"Druid/spell_criticals6","data":{"id":"druid_class_start21","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Druid/spell_criticals7","data":{"id":"druid_class_start22","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Druid/spells2","data":{"id":"druid_class_start23","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Druid/templar_druid_notable1","data":{"id":"druid_class_start7","name":"Guardian of the Wilds","lines":["Gain 5% of Damage as Extra Damage of a random Element","10% increased Damage","+5 to Strength and Intelligence"],"stats":{"damage":10,"intelligence":5,"strength":5},"unknown":1}}
+{"id":"Druid/templar_druid_notable2","data":{"id":"druid_class_start20","name":"Bastion of the Forest","lines":["15% increased Armour","+15% of Armour also applies to Elemental Damage","10% faster start of Energy Shield Recharge","+5 to Strength and Intelligence"],"stats":{"armourPct":15,"intelligence":5,"strength":5},"unknown":2}}
+{"id":"Duelist/ailments1","data":{"id":"duelist_class_start27","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Duelist/ailments2","data":{"id":"duelist_class_start28","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Duelist/ailments20","data":{"id":"duelist_class_start30_","name":"Exposed Wounds","lines":["Hits Break 30% increased Armour on targets with Ailments","15% increased chance to inflict Ailments"],"unknown":2}}
+{"id":"Duelist/ailments3","data":{"id":"duelist_class_start29","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Duelist/armour_and_evasion1","data":{"id":"duelist_class_start20","name":"Armour and Evasion","lines":["+10 to Armour","+8 to Evasion Rating"],"stats":{"armour":10,"evasion":8}}}
+{"id":"Duelist/armour_and_evasion2","data":{"id":"duelist_class_start21_","name":"Armour and Evasion","lines":["+10 to Armour","+8 to Evasion Rating"],"stats":{"armour":10,"evasion":8}}}
+{"id":"Duelist/armour_and_evasion25","data":{"id":"duelist_class_start23_","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Duelist/armour_and_evasion26","data":{"id":"duelist_class_start7","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Duelist/armour_and_evasion27","data":{"id":"duelist_class_start8","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Duelist/armour_and_evasion28","data":{"id":"duelist_class_start9","name":"Effortless Grace","lines":["20% increased Stun Threshold","10% increased Cost Efficiency of Attacks","20% increased Evasion Rating if you have Hit an Enemy Recently"],"unknown":3}}
+{"id":"Duelist/armour_and_evasion3","data":{"id":"duelist_class_start22","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Duelist/attack_speed1","data":{"id":"duelist_class_start17","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Duelist/attack_speed14","data":{"id":"duelist_class_start19","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Duelist/attack_speed2_","data":{"id":"duelist_class_start18","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Duelist/cooldowns1","data":{"id":"duelist_class_start10","name":"Block and Parry Debuff Magnitude","lines":["3% increased Block chance","5% increased Parried Debuff Magnitude"],"unknown":2}}
+{"id":"Duelist/cooldowns2","data":{"id":"duelist_class_start11","name":"Block and Parry Debuff Magnitude","lines":["3% increased Block chance","5% increased Parried Debuff Magnitude"],"unknown":2}}
+{"id":"Duelist/cooldowns20","data":{"id":"duelist_class_start12","name":"Combatant","lines":["Attack Skills deal 20% increased Damage while holding a Shield","15% increased Parried Debuff Magnitude","15% increased Parried Debuff Duration"],"unknown":3}}
+{"id":"Duelist/duelist_mercenary_notable1","data":{"id":"duelist_class_start6","name":"Untouchable","lines":["15% increased Armour","10% increased Block chance","+5 to Strength and Dexterity"],"stats":{"armourPct":15,"dexterity":5,"strength":5},"unknown":1}}
+{"id":"Duelist/duelist_mercenary_notable2","data":{"id":"duelist_class_start5","name":"Guts and Glory","lines":["15% increased Attack Damage","10% increased Damage if you've Killed Recently","+5 to Strength and Dexterity"],"stats":{"attack":15,"dexterity":5,"strength":5},"unknown":1}}
+{"id":"Duelist/life_regeneration17_","data":{"id":"duelist_class_start25","name":"Hard to Kill","lines":["40% increased Flask Life Recovery rate","Regenerate 0.75% of maximum Life per second"],"stats":{"regenPct":0.75},"unknown":1}}
+{"id":"Duelist/life_regeneration24","data":{"id":"duelist_class_start24_","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Duelist/life_regeneration25","data":{"id":"duelist_class_start26","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Duelist/projectiles18","data":{"id":"duelist_class_start1","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Duelist/projectiles19","data":{"id":"duelist_class_start2","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Duelist/projectiles20","data":{"id":"duelist_class_start3","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Duelist/projectiles21_","data":{"id":"duelist_class_start4","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Duelist/projectiles28_","data":{"id":"duelist_class_start16","name":"Armed to the Teeth","lines":["15% increased Melee Damage","15% increased Critical Hit Chance with One Handed Melee Weapons","15% increased Area of Effect while wielding a Two Handed Melee Weapon"],"stats":{"melee":15},"unknown":2}}
+{"id":"Duelist/projectiles4__","data":{"id":"duelist_class_start13","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Duelist/projectiles6__","data":{"id":"duelist_class_start14_","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Duelist/projectiles7","data":{"id":"duelist_class_start15","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Huntress/accuracy18","data":{"id":"huntress_class_start16","name":"Reflex Action","lines":["30% increased Parry Damage","30% increased Evasion Rating while Parrying"],"unknown":2}}
+{"id":"Huntress/accuracy8","data":{"id":"huntress_class_start14","name":"Stun Threshold during Parry","lines":["20% increased Stun Threshold while Parrying"],"unknown":1}}
+{"id":"Huntress/accuracy9","data":{"id":"huntress_class_start15","name":"Stun Threshold during Parry","lines":["20% increased Stun Threshold while Parrying"],"unknown":1}}
+{"id":"Huntress/exploiting_elemental_ailments10","data":{"id":"huntress_class_start9","name":"Eagle Eye","lines":["+30 to Accuracy Rating","10% increased Accuracy Rating"],"unknown":2}}
+{"id":"Huntress/exploiting_elemental_ailments8","data":{"id":"huntress_class_start17","name":"Accuracy","lines":["8% increased Accuracy Rating"],"unknown":1}}
+{"id":"Huntress/exploiting_elemental_ailments9_","data":{"id":"huntress_class_start18","name":"Accuracy","lines":["8% increased Accuracy Rating"],"unknown":1}}
+{"id":"Huntress/flasks22","data":{"id":"huntress_class_start10","name":"Ailment Threshold","lines":["15% increased Elemental Ailment Threshold"],"unknown":1}}
+{"id":"Huntress/flasks23","data":{"id":"huntress_class_start11","name":"Ailment Threshold","lines":["15% increased Elemental Ailment Threshold"],"unknown":1}}
+{"id":"Huntress/flasks24","data":{"id":"huntress_class_start12_","name":"Attuned with Nature","lines":["25% increased Stun Threshold while on Full Life","25% increased Elemental Ailment Threshold"],"unknown":2}}
+{"id":"Huntress/projectiles14","data":{"id":"huntress_class_start4","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Huntress/projectiles15","data":{"id":"huntress_class_start1","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Huntress/projectiles16","data":{"id":"huntress_class_start5","name":"Melee and Projectile Damage","lines":["10% increased Melee Damage","10% increased Projectile Damage"],"stats":{"melee":10,"projectile":10}}}
+{"id":"Huntress/projectiles17","data":{"id":"huntress_class_start6","name":"Melee and Projectile Damage","lines":["10% increased Melee Damage","10% increased Projectile Damage"],"stats":{"melee":10,"projectile":10}}}
+{"id":"Huntress/projectiles22","data":{"id":"huntress_class_start2","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Huntress/projectiles23","data":{"id":"huntress_class_start8","name":"Stalk and Leap","lines":["30% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds","30% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"],"unknown":2}}
+{"id":"Huntress/projectiles8","data":{"id":"huntress_class_start3","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Huntress/ranged6","data":{"id":"huntress_class_start13","name":"Melee and Projectile Damage","lines":["10% increased Melee Damage","10% increased Projectile Damage"],"stats":{"melee":10,"projectile":10}}}
+{"id":"Huntress/ranger_huntress_notable2","data":{"id":"huntress_class_start7","name":"Primal Instinct","lines":["8% increased Attack Speed","6% increased Area of Effect","+10 to Dexterity"],"stats":{"attackSpeed":8,"dexterity":10},"unknown":1}}
+{"id":"Mercenary/ailments1","data":{"id":"mercenary_class_start27","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Mercenary/ailments2","data":{"id":"mercenary_class_start28","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Mercenary/ailments20","data":{"id":"mercenary_class_start30","name":"Exposed Wounds","lines":["Hits Break 30% increased Armour on targets with Ailments","15% increased chance to inflict Ailments"],"unknown":2}}
+{"id":"Mercenary/ailments3","data":{"id":"mercenary_class_start29","name":"Ailment Chance","lines":["10% increased chance to inflict Ailments"],"unknown":1}}
+{"id":"Mercenary/armour_and_evasion1","data":{"id":"mercenary_class_start1","name":"Armour and Evasion","lines":["+10 to Armour","+8 to Evasion Rating"],"stats":{"armour":10,"evasion":8}}}
+{"id":"Mercenary/armour_and_evasion2","data":{"id":"mercenary_class_start2","name":"Armour and Evasion","lines":["+10 to Armour","+8 to Evasion Rating"],"stats":{"armour":10,"evasion":8}}}
+{"id":"Mercenary/armour_and_evasion25","data":{"id":"mercenary_class_start4","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Mercenary/armour_and_evasion26","data":{"id":"mercenary_class_start5","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Mercenary/armour_and_evasion27","data":{"id":"mercenary_class_start6_","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Mercenary/armour_and_evasion28","data":{"id":"mercenary_class_start7","name":"Feel no Pain","lines":["20% increased Stun Threshold","20% increased Armour and Evasion Rating"],"stats":{"armourPct":20,"evasionPct":20},"unknown":1}}
+{"id":"Mercenary/armour_and_evasion3","data":{"id":"mercenary_class_start3","name":"Armour and Evasion","lines":["12% increased Armour and Evasion Rating"],"stats":{"armourPct":12,"evasionPct":12}}}
+{"id":"Mercenary/attack_speed1","data":{"id":"mercenary_class_start11_","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Mercenary/attack_speed14","data":{"id":"mercenary_class_start13","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Mercenary/attack_speed2_","data":{"id":"mercenary_class_start12","name":"Attack Speed","lines":["3% increased Attack Speed"],"stats":{"attackSpeed":3}}}
+{"id":"Mercenary/cooldowns1","data":{"id":"mercenary_class_start24","name":"Cooldown Recovery Rate","lines":["5% increased Cooldown Recovery Rate"],"unknown":1}}
+{"id":"Mercenary/cooldowns2","data":{"id":"mercenary_class_start25","name":"Cooldown Recovery Rate","lines":["5% increased Cooldown Recovery Rate"],"unknown":1}}
+{"id":"Mercenary/cooldowns20","data":{"id":"mercenary_class_start26","name":"Volatile Catalyst","lines":["8% increased Area of Effect","10% increased Cooldown Recovery Rate"],"unknown":2}}
+{"id":"Mercenary/duelist_mercenary_notable1","data":{"id":"mercenary_class_start22","name":"Battle-hardened","lines":["Hits against you have 20% reduced Critical Damage Bonus","20% increased Armour and Evasion Rating","+5 to Strength and Dexterity"],"stats":{"armourPct":20,"dexterity":5,"evasionPct":20,"strength":5},"unknown":1}}
+{"id":"Mercenary/duelist_mercenary_notable2","data":{"id":"mercenary_class_start23_","name":"Remorseless","lines":["15% increased Projectile Damage","30% increased Stun Buildup against enemies within 2 metres","+5 to Strength and Dexterity"],"stats":{"dexterity":5,"projectile":15,"strength":5},"unknown":1}}
+{"id":"Mercenary/life_regeneration17_","data":{"id":"mercenary_class_start8","name":"Hard to Kill","lines":["40% increased Flask Life Recovery rate","Regenerate 0.75% of maximum Life per second"],"stats":{"regenPct":0.75},"unknown":1}}
+{"id":"Mercenary/life_regeneration24","data":{"id":"mercenary_class_start9","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Mercenary/life_regeneration25","data":{"id":"mercenary_class_start10","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Mercenary/projectiles18","data":{"id":"mercenary_class_start17","name":"Projectile Damage","lines":["10% increased Projectile Damage"],"stats":{"projectile":10}}}
+{"id":"Mercenary/projectiles19","data":{"id":"mercenary_class_start18","name":"Projectile Damage","lines":["8% increased Projectile Damage"],"stats":{"projectile":8}}}
+{"id":"Mercenary/projectiles20","data":{"id":"mercenary_class_start19","name":"Projectile Damage","lines":["8% increased Projectile Damage"],"stats":{"projectile":8}}}
+{"id":"Mercenary/projectiles21_","data":{"id":"mercenary_class_start20","name":"Projectile Damage","lines":["10% increased Projectile Damage"],"stats":{"projectile":10}}}
+{"id":"Mercenary/projectiles28_","data":{"id":"mercenary_class_start21","name":"Ricochet","lines":["15% increased Projectile Damage","Projectiles have 10% chance to Chain an additional time from terrain"],"stats":{"projectile":15},"unknown":1}}
+{"id":"Mercenary/projectiles4__","data":{"id":"mercenary_class_start14","name":"Projectile Damage","lines":["10% increased Projectile Damage"],"stats":{"projectile":10}}}
+{"id":"Mercenary/projectiles6__","data":{"id":"mercenary_class_start15","name":"Projectile Damage","lines":["10% increased Projectile Damage"],"stats":{"projectile":10}}}
+{"id":"Mercenary/projectiles7","data":{"id":"mercenary_class_start16","name":"Projectile Damage","lines":["10% increased Projectile Damage"],"stats":{"projectile":10}}}
+{"id":"Monk/attack_damage1","data":{"id":"monk_class_start32","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Monk/attack_damage3","data":{"id":"monk_class_start33","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Monk/attack_speed25","data":{"id":"monk_class_start19","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Monk/attack_speed27","data":{"id":"monk_class_start20","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Monk/attack_speed37","data":{"id":"monk_class_start21_","name":"Flow State","lines":["5% increased Skill Speed","15% increased Mana Regeneration Rate"],"stats":{"skillSpeed":5},"unknown":1}}
+{"id":"Monk/attack_speed46","data":{"id":"monk_class_start22","name":"Skill Speed","lines":["3% increased Skill Speed"],"stats":{"skillSpeed":3}}}
+{"id":"Monk/attack_speed47","data":{"id":"monk_class_start23","name":"Skill Speed","lines":["3% increased Skill Speed"],"stats":{"skillSpeed":3}}}
+{"id":"Monk/cold28","data":{"id":"monk_class_start24_","name":"Freeze Buildup","lines":["15% increased Freeze Buildup"],"unknown":1}}
+{"id":"Monk/cold29","data":{"id":"monk_class_start25","name":"Freeze Buildup","lines":["15% increased Freeze Buildup"],"unknown":1}}
+{"id":"Monk/cold39__","data":{"id":"monk_class_start26","name":"Essence of the Mountain","lines":["Gain 5% of Damage as Extra Cold Damage","20% increased Freeze Buildup"],"unknown":2}}
+{"id":"Monk/criticals11","data":{"id":"monk_class_start15","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Monk/criticals12","data":{"id":"monk_class_start16","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Monk/criticals14","data":{"id":"monk_class_start17","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Monk/criticals15","data":{"id":"monk_class_start18","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Monk/criticals3","data":{"id":"monk_class_start14","name":"Crashing Wave","lines":["35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"],"unknown":1}}
+{"id":"Monk/energy_shield_recovery12","data":{"id":"monk_class_start10","name":"Mystic Stance","lines":["12% faster start of Energy Shield Recharge","30% increased Stun Threshold while on Full Life"],"unknown":2}}
+{"id":"Monk/energy_shield_recovery4","data":{"id":"monk_class_start8","name":"Energy Shield Delay","lines":["6% faster start of Energy Shield Recharge"],"unknown":1}}
+{"id":"Monk/energy_shield_recovery5","data":{"id":"monk_class_start9","name":"Energy Shield Delay","lines":["6% faster start of Energy Shield Recharge"],"unknown":1}}
+{"id":"Monk/evasion_and_energy_shield1","data":{"id":"monk_class_start1","name":"Evasion and Energy Shield","lines":["+8 to Evasion Rating","+5 to maximum Energy Shield"],"stats":{"energyShield":5,"evasion":8}}}
+{"id":"Monk/evasion_and_energy_shield2","data":{"id":"monk_class_start2","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Monk/evasion_and_energy_shield26","data":{"id":"monk_class_start5","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Monk/evasion_and_energy_shield27","data":{"id":"monk_class_start6_","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Monk/evasion_and_energy_shield3","data":{"id":"monk_class_start3","name":"Evasion and Energy Shield","lines":["+8 to Evasion Rating","+5 to maximum Energy Shield"],"stats":{"energyShield":5,"evasion":8}}}
+{"id":"Monk/evasion_and_energy_shield35_","data":{"id":"monk_class_start7","name":"Mindful Awareness","lines":["24% increased Evasion Rating","24% increased maximum Energy Shield"],"stats":{"energyShieldPct":24,"evasionPct":24}}}
+{"id":"Monk/evasion_and_energy_shield4","data":{"id":"monk_class_start4","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Monk/life_on_kill1","data":{"id":"monk_class_start11_","name":"Life on Kill","lines":["Gain 3 Life per enemy killed"],"unknown":1}}
+{"id":"Monk/life_on_kill14","data":{"id":"monk_class_start13_","name":"Life from Death","lines":["Recover 3% of maximum Life on Kill"],"unknown":1}}
+{"id":"Monk/life_on_kill2","data":{"id":"monk_class_start12","name":"Life on Kill","lines":["Gain 3 Life per enemy killed"],"unknown":1}}
+{"id":"Monk/lightning41","data":{"id":"monk_class_start27","name":"Essence of the Storm","lines":["Gain 5% of Damage as Extra Lightning Damage","30% increased chance to Shock"],"unknown":2}}
+{"id":"Monk/lightning42","data":{"id":"monk_class_start28_","name":"Shock Chance","lines":["15% increased chance to Shock"],"unknown":1}}
+{"id":"Monk/lightning43","data":{"id":"monk_class_start29","name":"Shock Chance","lines":["15% increased chance to Shock"],"unknown":1}}
+{"id":"Monk/mana10","data":{"id":"monk_class_start30","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Monk/mana11","data":{"id":"monk_class_start31","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Monk/shadow_monk_notable1","data":{"id":"monk_class_start34_","name":"Flow Like Water","lines":["8% increased Skill Speed","+5 to Dexterity and Intelligence"],"stats":{"dexterity":5,"intelligence":5,"skillSpeed":8}}}
+{"id":"Monk/shadow_monk_notable2","data":{"id":"monk_class_start35","name":"Step Like Mist","lines":["4% increased Movement Speed","15% increased Mana Regeneration Rate","+5 to Dexterity and Intelligence"],"stats":{"dexterity":5,"intelligence":5},"unknown":2}}
+{"id":"Shadow/attack_damage1","data":{"id":"shadow_class_start3","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Shadow/attack_damage3","data":{"id":"shadow_class_start4","name":"Attack Damage","lines":["8% increased Attack Damage"],"stats":{"attack":8}}}
+{"id":"Shadow/attack_speed25","data":{"id":"shadow_class_start1","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Shadow/attack_speed27","data":{"id":"shadow_class_start2_","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Shadow/attack_speed37","data":{"id":"shadow_class_start23","name":"Careful Planning","lines":["5% increased Skill Speed","15% increased Cooldown Recovery Rate"],"stats":{"skillSpeed":5},"unknown":1}}
+{"id":"Shadow/attack_speed46","data":{"id":"shadow_class_start21","name":"Skill Speed","lines":["3% increased Skill Speed"],"stats":{"skillSpeed":3}}}
+{"id":"Shadow/attack_speed47","data":{"id":"shadow_class_start22","name":"Skill Speed","lines":["3% increased Skill Speed"],"stats":{"skillSpeed":3}}}
+{"id":"Shadow/cold28","data":{"id":"shadow_class_start33","name":"Immobilisation Buildup","lines":["15% increased Immobilisation Buildup"],"unknown":1}}
+{"id":"Shadow/cold29","data":{"id":"shadow_class_start35","name":"Immobilisation Buildup","lines":["15% increased Immobilisation Buildup"],"unknown":1}}
+{"id":"Shadow/cold39__","data":{"id":"shadow_class_start34_","name":"Paralysed in Fear","lines":["20% increased Blind Duration","Enemies are Intimidated for 4 seconds when you Immobilise them","20% increased Immobilisation Buildup"],"unknown":3}}
+{"id":"Shadow/criticals11","data":{"id":"shadow_class_start18","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Shadow/criticals12","data":{"id":"shadow_class_start20","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Shadow/criticals14","data":{"id":"shadow_class_start5","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Shadow/criticals15","data":{"id":"shadow_class_start6","name":"Critical Damage","lines":["15% increased Critical Damage Bonus"],"stats":{"critBonus":15}}}
+{"id":"Shadow/criticals3","data":{"id":"shadow_class_start19","name":"Assassinate","lines":["10% increased Critical Hit Chance against targets that are on Low Life","20% increased Critical Damage Bonus","Recover 10 Mana when you Kill an Enemy with a Critical Hit"],"stats":{"critBonus":20},"unknown":2}}
+{"id":"Shadow/energy_shield_recovery12","data":{"id":"shadow_class_start31","name":"From the Shadows","lines":["30% increased Damage with Ambushing Skills","30% increased Evasion Rating if Stealth has broken Recently","6% increased Movement Speed while in Stealth"],"unknown":3}}
+{"id":"Shadow/energy_shield_recovery4","data":{"id":"shadow_class_start30","name":"Evasion","lines":["15% increased Evasion Rating"],"stats":{"evasionPct":15}}}
+{"id":"Shadow/energy_shield_recovery5","data":{"id":"shadow_class_start32_","name":"Evasion","lines":["15% increased Evasion Rating"],"stats":{"evasionPct":15}}}
+{"id":"Shadow/evasion_and_energy_shield1","data":{"id":"shadow_class_start8","name":"Evasion and Energy Shield","lines":["+8 to Evasion Rating","+5 to maximum Energy Shield"],"stats":{"energyShield":5,"evasion":8}}}
+{"id":"Shadow/evasion_and_energy_shield2","data":{"id":"shadow_class_start10","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Shadow/evasion_and_energy_shield26","data":{"id":"shadow_class_start27","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Shadow/evasion_and_energy_shield27","data":{"id":"shadow_class_start28","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Shadow/evasion_and_energy_shield3","data":{"id":"shadow_class_start9","name":"Evasion and Energy Shield","lines":["+8 to Evasion Rating","+5 to maximum Energy Shield"],"stats":{"energyShield":5,"evasion":8}}}
+{"id":"Shadow/evasion_and_energy_shield35_","data":{"id":"shadow_class_start29","name":"Mindful Awareness","lines":["24% increased Evasion Rating","24% increased maximum Energy Shield"],"stats":{"energyShieldPct":24,"evasionPct":24}}}
+{"id":"Shadow/evasion_and_energy_shield4","data":{"id":"shadow_class_start11","name":"Evasion and Energy Shield","lines":["12% increased Evasion Rating","12% increased maximum Energy Shield"],"stats":{"energyShieldPct":12,"evasionPct":12}}}
+{"id":"Shadow/life_on_kill1","data":{"id":"shadow_class_start24","name":"Life on Kill","lines":["Gain 3 Life per enemy killed"],"unknown":1}}
+{"id":"Shadow/life_on_kill14","data":{"id":"shadow_class_start25","name":"Reaping","lines":["Recover 1% of maximum Life on Kill","Gain 10 Life on dealing an Opening Blow"],"unknown":2}}
+{"id":"Shadow/life_on_kill2","data":{"id":"shadow_class_start26","name":"Life on Kill","lines":["Gain 3 Life per enemy killed"],"unknown":1}}
+{"id":"Shadow/lightning41","data":{"id":"shadow_class_start16","name":"Weak Points","lines":["16% increased Damage if your Hits have Extracted Impale in the past 8 seconds","16% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds","10% increased Duration of Damaging Ailments on Enemies"],"unknown":3}}
+{"id":"Shadow/lightning42","data":{"id":"shadow_class_start15__","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Shadow/lightning43","data":{"id":"shadow_class_start17","name":"Attack Damage","lines":["10% increased Attack Damage"],"stats":{"attack":10}}}
+{"id":"Shadow/mana10","data":{"id":"shadow_class_start12_","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Shadow/mana11","data":{"id":"shadow_class_start13","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Shadow/shadow_monk_notable1","data":{"id":"shadow_class_start7","name":"Nimble Hands","lines":["8% increased Skill Speed","+5 to Dexterity and Intelligence"],"stats":{"dexterity":5,"intelligence":5,"skillSpeed":8}}}
+{"id":"Shadow/shadow_monk_notable2","data":{"id":"shadow_class_start14","name":"Shadewalk","lines":["4% increased Movement Speed","15% increased Mana Regeneration Rate","+5 to Dexterity and Intelligence"],"stats":{"dexterity":5,"intelligence":5},"unknown":2}}
+{"id":"Warrior/area_attacks24","data":{"id":"warrior_class_start28","name":"Area Damage","lines":["10% increased Attack Area Damage"],"unknown":1}}
+{"id":"Warrior/area_attacks25_","data":{"id":"warrior_class_start29","name":"Area Damage","lines":["10% increased Attack Area Damage"],"unknown":1}}
+{"id":"Warrior/area_attacks32","data":{"id":"warrior_class_start30","name":"Reverberating Impact","lines":["Break 25% increased Armour","12% increased Area of Effect for Attacks"],"unknown":2}}
+{"id":"Warrior/armour14","data":{"id":"warrior_class_start4","name":"Armour","lines":["15% increased Armour"],"stats":{"armourPct":15}}}
+{"id":"Warrior/armour35","data":{"id":"warrior_class_start5","name":"Sturdy Metal","lines":["80% increased Armour from Equipped Body Armour"],"unknown":1}}
+{"id":"Warrior/armour5","data":{"id":"warrior_class_start1","name":"Armour","lines":["15% increased Armour"],"stats":{"armourPct":15}}}
+{"id":"Warrior/armour6","data":{"id":"warrior_class_start2","name":"Armour","lines":["+20 to Armour"],"stats":{"armour":20}}}
+{"id":"Warrior/armour7","data":{"id":"warrior_class_start3","name":"Armour","lines":["+20 to Armour"],"stats":{"armour":20}}}
+{"id":"Warrior/block15","data":{"id":"warrior_class_start8_","name":"Defender's Resolve","lines":["12% increased Block chance","Your Heavy Stun buildup empties 50% faster"],"unknown":2}}
+{"id":"Warrior/block7_","data":{"id":"warrior_class_start6","name":"Block","lines":["5% increased Block chance"],"unknown":1}}
+{"id":"Warrior/block8","data":{"id":"warrior_class_start7","name":"Block","lines":["5% increased Block chance"],"unknown":1}}
+{"id":"Warrior/life_regeneration19","data":{"id":"warrior_class_start15","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Warrior/life_regeneration20","data":{"id":"warrior_class_start16","name":"Life Regeneration","lines":["Regenerate 0.2% of maximum Life per second"],"stats":{"regenPct":0.2}}}
+{"id":"Warrior/marauder_brute_notable1","data":{"id":"warrior_class_start31","name":"Brutal","lines":["10% increased Stun Buildup","16% increased Melee Damage","+10 to Strength"],"stats":{"melee":16,"strength":10,"stunPct":10}}}
+{"id":"Warrior/marauder_brute_notable2","data":{"id":"warrior_class_start32","name":"Relentless","lines":["15% increased Armour","Regenerate 0.5% of maximum Life per second","+10 to Strength"],"stats":{"armourPct":15,"regenPct":0.5,"strength":10}}}
+{"id":"Warrior/melee17","data":{"id":"warrior_class_start19","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Warrior/melee18","data":{"id":"warrior_class_start20","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Warrior/melee19","data":{"id":"warrior_class_start21_","name":"Melee Damage","lines":["8% increased Melee Damage"],"stats":{"melee":8}}}
+{"id":"Warrior/melee25","data":{"id":"warrior_class_start22","name":"Melee Damage","lines":["8% increased Melee Damage"],"stats":{"melee":8}}}
+{"id":"Warrior/melee44","data":{"id":"warrior_class_start23","name":"Melee Damage","lines":["8% increased Melee Damage"],"stats":{"melee":8}}}
+{"id":"Warrior/melee46","data":{"id":"warrior_class_start24","name":"Melee Damage","lines":["8% increased Melee Damage"],"stats":{"melee":8}}}
+{"id":"Warrior/melee54","data":{"id":"warrior_class_start25","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Warrior/melee55","data":{"id":"warrior_class_start26","name":"Smash","lines":["20% increased Melee Damage","40% increased Melee Damage against Heavy Stunned enemies"],"stats":{"melee":20},"unknown":1}}
+{"id":"Warrior/melee56","data":{"id":"warrior_class_start27","name":"Melee Damage","lines":["10% increased Melee Damage"],"stats":{"melee":10}}}
+{"id":"Warrior/stun4_","data":{"id":"warrior_class_start17","name":"Stun Buildup","lines":["15% increased Stun Buildup"],"stats":{"stunPct":15}}}
+{"id":"Warrior/stun5","data":{"id":"warrior_class_start18","name":"Stun Buildup","lines":["15% increased Stun Buildup"],"stats":{"stunPct":15}}}
+{"id":"Warrior/stun_threshold11","data":{"id":"warrior_class_start10","name":"Titan's Determination","lines":["25% increased Stun Threshold","20% increased Life Regeneration Rate while moving"],"unknown":2}}
+{"id":"Warrior/stun_threshold13","data":{"id":"warrior_class_start11_","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Warrior/stun_threshold15","data":{"id":"warrior_class_start12","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Warrior/stun_threshold26","data":{"id":"warrior_class_start13","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Warrior/stun_threshold28","data":{"id":"warrior_class_start14","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Warrior/stun_threshold7","data":{"id":"warrior_class_start9_","name":"Stun Threshold","lines":["12% increased Stun Threshold"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Notable2","data":{"id":"AscendancyAltWitch1Notable1","name":"Rupture the Flesh","lines":["Cursed Enemies Killed by you, or by Allies in your Presence, have a 33% chance to Explode, dealing a quarter of their maximum Life as Physical Damage"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Notable3","data":{"id":"AscendancyAltWitch1Notable2","name":"Umbral Well","lines":["Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Notable4","data":{"id":"AscendancyAltWitch1Notable3","name":"Unwilling Offering","lines":["Your Offerings can target Enemies in Culling range","Your Offerings affect you instead of your Minions","Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"],"unknown":3}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Notable7","data":{"id":"AscendancyAltWitch1Notable4","name":"Steward of Kulemak","lines":["Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition","Grants Skill: <underline>{Abyssal Apparition}","Consume a Power Charge when you cast a damaging Spell to trigger an Abyssal Apparition who will also cast that same Spell for you. Does not work with Channelling Spells, Spells with a Cooldown, Triggered Spells, Spells granted by items, or Spells which already consume a Power Charge. This Skill is not directly Supportable."],"unknown":2}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small1","data":{"id":"AscendancyAltWitch3Small1","name":"Curse Area","lines":["15% increased Area of Effect of Curses"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small2","data":{"id":"AscendancyAltWitch3Small2","name":"Curse Area","lines":["15% increased Area of Effect of Curses"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small3","data":{"id":"AscendancyAltWitch3Small3","name":"Minion Duration","lines":["15% increased Minion Duration"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small4","data":{"id":"AscendancyAltWitch3Small4","name":"Minion Reservation Efficiency","lines":["6% increased Reservation Efficiency of Minion Skills"],"stats":{"minionEfficiency":6}}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small5","data":{"id":"AscendancyAltWitch3Small5","name":"Life","lines":["3% increased maximum Life"],"stats":{"lifePct":3}}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small6_","data":{"id":"AscendancyAltWitch3Small6","name":"Life","lines":["3% increased maximum Life"],"stats":{"lifePct":3}}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small7","data":{"id":"AscendancyAltWitch3Small7_","name":"Energy Shield","lines":["20% increased maximum Energy Shield"],"stats":{"energyShieldPct":20}}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small8","data":{"id":"AscendancyAltWitch3Small8","name":"Energy Shield if Consumed Power Charge","lines":["30% increased maximum Energy Shield if you've consumed a Power Charge Recently"],"unknown":1}}
+{"id":"Witch/Abyssal Lich/AscendancyWitch3Small9","data":{"id":"AscendancyAltWitch3Small9","name":"Energy Shield","lines":["20% increased maximum Energy Shield"],"stats":{"energyShieldPct":20}}}
+{"id":"Witch/cold2","data":{"id":"minion_offence_witch1","name":"Minion Damage","lines":["Minions deal 10% increased Damage"],"unknown":1}}
+{"id":"Witch/cold34","data":{"id":"minion_offence_witch4","name":"Power of the Dead","lines":["Minions deal 20% increased Damage","Minions have 4% increased Attack and Cast Speed"],"unknown":2}}
+{"id":"Witch/elemental14","data":{"id":"spell_and_minion_damage5","name":"Spell and Minion Damage","lines":["8% increased Spell Damage","Minions deal 8% increased Damage"],"stats":{"spell":8},"unknown":1}}
+{"id":"Witch/elemental15","data":{"id":"spell_and_minion_damage6","name":"Spell and Minion Damage","lines":["8% increased Spell Damage","Minions deal 8% increased Damage"],"stats":{"spell":8},"unknown":1}}
+{"id":"Witch/energy_shield_recovery14","data":{"id":"minion_defence_witch8","name":"Living Death","lines":["Minions have 15% increased maximum Life","Minions Revive 15% faster"],"unknown":2}}
+{"id":"Witch/energy_shield_recovery19","data":{"id":"mana_witch2_","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Witch/energy_shield_recovery20","data":{"id":"mana_witch1","name":"Mana Regeneration","lines":["10% increased Mana Regeneration Rate"],"unknown":1}}
+{"id":"Witch/energy_shield_recovery24","data":{"id":"minion_defence_witch4","name":"Minion Life","lines":["Minions have 10% increased maximum Life"],"unknown":1}}
+{"id":"Witch/energy_shield_recovery29","data":{"id":"minion_defence_witch5","name":"Minion Life","lines":["Minions have 10% increased maximum Life"],"unknown":1}}
+{"id":"Witch/fire3","data":{"id":"physical_witch1","name":"Physical Damage","lines":["12% increased Physical Damage"],"stats":{"physical":12}}}
+{"id":"Witch/fire32","data":{"id":"physical_witch4_","name":"Jagged Shards","lines":["Gain 5% of Damage as Extra Physical Damage","20% increased Physical Damage"],"stats":{"physical":20},"unknown":1}}
+{"id":"Witch/lightning34","data":{"id":"chaos_witch4","name":"Entropy","lines":["20% increased Chaos Damage","18% increased Skill Effect Duration"],"stats":{"chaos":20},"unknown":1}}
+{"id":"Witch/lightning6","data":{"id":"chaos_witch1","name":"Chaos Damage","lines":["10% increased Chaos Damage"],"stats":{"chaos":10}}}
+{"id":"Witch/mana25","data":{"id":"minion_defence_witch1","name":"Minion Life","lines":["Minions have 10% increased maximum Life"],"unknown":1}}
+{"id":"Witch/mana8","data":{"id":"minion_defence_witch2__","name":"Minion Life","lines":["Minions have 10% increased maximum Life"],"unknown":1}}
+{"id":"Witch/sorcerer_start1","data":{"id":"witch_start1","name":"Physical Damage","lines":["10% increased Physical Damage"],"stats":{"physical":10}}}
+{"id":"Witch/sorcerer_start2","data":{"id":"witch_start2","name":"Minion Damage","lines":["Minions deal 10% increased Damage"],"unknown":1}}
+{"id":"Witch/sorcerer_start3","data":{"id":"witch_start3","name":"Chaos Damage","lines":["10% increased Chaos Damage"],"stats":{"chaos":10}}}
+{"id":"Witch/spell_criticals1","data":{"id":"spell_and_minion_damage4","name":"Spell and Minion Damage","lines":["8% increased Spell Damage","Minions deal 8% increased Damage"],"stats":{"spell":8},"unknown":1}}
+{"id":"Witch/spell_criticals2__","data":{"id":"spell_and_minion_damage3","name":"Spell and Minion Damage","lines":["8% increased Spell Damage","Minions deal 8% increased Damage"],"stats":{"spell":8},"unknown":1}}
+{"id":"Witch/spells15","data":{"id":"spell_and_minion_damage2","name":"Spell and Minion Damage","lines":["10% increased Spell Damage","Minions deal 10% increased Damage"],"stats":{"spell":10},"unknown":1}}
+{"id":"Witch/spells18","data":{"id":"spell_and_minion_damage1","name":"Spell and Minion Damage","lines":["10% increased Spell Damage","Minions deal 10% increased Damage"],"stats":{"spell":10},"unknown":1}}
+{"id":"Witch/witch_sorceress_notable1","data":{"id":"witch_notable1","name":"Raw Destruction","lines":["16% increased Spell Damage","Minions deal 16% increased Damage","+10 to Intelligence"],"stats":{"intelligence":10,"spell":16},"unknown":1}}

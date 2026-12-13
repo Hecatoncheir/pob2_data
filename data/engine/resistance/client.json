@@ -1,0 +1,249 @@
+{
+  "base": 75,
+  "build": "27353744",
+  "limit": 90,
+  "penalties": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -10,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -20,
+    -30,
+    -30,
+    -30,
+    -30,
+    -30,
+    -30,
+    -30,
+    -30,
+    -30,
+    -40,
+    -40,
+    -40,
+    -40,
+    -40,
+    -40,
+    -50,
+    -50,
+    -50,
+    -50,
+    -50,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60,
+    -60
+  ],
+  "properties": {
+    "% to all elemental resistances": [
+      "FireResist",
+      "ColdResist",
+      "LightningResist"
+    ],
+    "% to all maximum elemental resistances": [
+      "FireResistMax",
+      "ColdResistMax",
+      "LightningResistMax"
+    ],
+    "% to all maximum resistances": [
+      "FireResistMax",
+      "ColdResistMax",
+      "LightningResistMax",
+      "ChaosResistMax"
+    ],
+    "% to all resistances": [
+      "FireResist",
+      "ColdResist",
+      "LightningResist",
+      "ChaosResist"
+    ],
+    "% to chaos resistance": [
+      "ChaosResist"
+    ],
+    "% to cold and chaos resistances": [
+      "ColdResist",
+      "ChaosResist"
+    ],
+    "% to cold and lightning resistances": [
+      "ColdResist",
+      "LightningResist"
+    ],
+    "% to cold resistance": [
+      "ColdResist"
+    ],
+    "% to fire and chaos resistances": [
+      "FireResist",
+      "ChaosResist"
+    ],
+    "% to fire and cold resistances": [
+      "FireResist",
+      "ColdResist"
+    ],
+    "% to fire and lightning resistances": [
+      "FireResist",
+      "LightningResist"
+    ],
+    "% to fire resistance": [
+      "FireResist"
+    ],
+    "% to lightning and chaos resistances": [
+      "LightningResist",
+      "ChaosResist"
+    ],
+    "% to lightning resistance": [
+      "LightningResist"
+    ],
+    "% to maximum chaos resistance": [
+      "ChaosResistMax"
+    ],
+    "% to maximum cold resistance": [
+      "ColdResistMax"
+    ],
+    "% to maximum fire resistance": [
+      "FireResistMax"
+    ],
+    "% to maximum lightning resistance": [
+      "LightningResistMax"
+    ],
+    "% к максимальному сопротивлению молнии": [
+      "LightningResistMax"
+    ],
+    "% к максимальному сопротивлению огню": [
+      "FireResistMax"
+    ],
+    "% к максимальному сопротивлению хаосу": [
+      "ChaosResistMax"
+    ],
+    "% к максимальному сопротивлению холоду": [
+      "ColdResistMax"
+    ],
+    "% к максимуму всех сопротивлений": [
+      "FireResistMax",
+      "ColdResistMax",
+      "LightningResistMax",
+      "ChaosResistMax"
+    ],
+    "% к максимуму сопротивлений всем стихиям": [
+      "FireResistMax",
+      "ColdResistMax",
+      "LightningResistMax"
+    ],
+    "% к сопротивлению всем стихиям": [
+      "FireResist",
+      "ColdResist",
+      "LightningResist"
+    ],
+    "% к сопротивлению молнии": [
+      "LightningResist"
+    ],
+    "% к сопротивлению огню": [
+      "FireResist"
+    ],
+    "% к сопротивлению огню и молнии": [
+      "FireResist",
+      "LightningResist"
+    ],
+    "% к сопротивлению огню и холоду": [
+      "FireResist",
+      "ColdResist"
+    ],
+    "% к сопротивлению хаосу": [
+      "ChaosResist"
+    ],
+    "% к сопротивлению холоду": [
+      "ColdResist"
+    ],
+    "% к сопротивлению холоду и молнии": [
+      "ColdResist",
+      "LightningResist"
+    ],
+    "% к сопротивлениям молнии и хаосу": [
+      "LightningResist",
+      "ChaosResist"
+    ],
+    "% к сопротивлениям огню и хаосу": [
+      "FireResist",
+      "ChaosResist"
+    ],
+    "% к сопротивлениям холоду и хаосу": [
+      "ColdResist",
+      "ChaosResist"
+    ],
+    "% ко всем сопротивлениям": [
+      "FireResist",
+      "ColdResist",
+      "LightningResist",
+      "ChaosResist"
+    ]
+  }
+}

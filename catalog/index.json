@@ -1,0 +1,27 @@
+{
+  "version": {
+    "league": "Conquerors of Wraeclast",
+    "tree": "1.0.0",
+    "client": "27353744"
+  },
+  "sections": {
+    "ascendancies": 27,
+    "classes": 10,
+    "gems": 1492,
+    "items": 1940,
+    "nodes": 4773,
+    "overrides": 234,
+    "rules": 14,
+    "texts": 5848
+  },
+  "sha256": {
+    "ascendancies": "995a4ace5a3fadc6225f5598190a98f6572d1c54768866a69b930f6d0d49f283",
+    "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
+    "gems": "fa2be3d338545bf9a2b4446277558253234c57172be8600f5feffbb1218264b0",
+    "items": "ec04fbdc1af21173dd12e052092fecfefd6974844a8ef28b0ac08773f372aef8",
+    "nodes": "b128e01cd719fa300de2b219b7af43902951f3707a4559c9d204f0908772d698",
+    "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f",
+    "rules": "0da48183781f6f52fd080974658822a6edc3d61424f6ef09493bb3fe46454075",
+    "texts": "cc9e2d3bdd13d55674e1ec1f1904c63db6ca02423826cf510a1aa5f5ad20bcea"
+  }
+}

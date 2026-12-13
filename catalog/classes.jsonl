@@ -1,0 +1,10 @@
+{"id":"Druid","data":{"dex":7,"index":11,"int":11,"start":"templar598","str":11}}
+{"id":"Duelist","data":{"dex":11,"index":3,"int":7,"start":"duelist597","str":11}}
+{"id":"Huntress","data":{"dex":15,"index":8,"int":7,"start":"ranger596","str":7}}
+{"id":"Mercenary","data":{"dex":11,"index":9,"int":7,"start":"duelist597","str":11}}
+{"id":"Monk","data":{"dex":11,"index":10,"int":11,"start":"six704","str":7}}
+{"id":"Ranger","data":{"dex":15,"index":2,"int":7,"start":"ranger596","str":7}}
+{"id":"Shadow","data":{"dex":11,"index":4,"int":11,"start":"six704","str":7}}
+{"id":"Sorceress","data":{"dex":7,"index":7,"int":15,"start":"witch595","str":7}}
+{"id":"Warrior","data":{"dex":7,"index":6,"int":7,"start":"marauder594","str":15}}
+{"id":"Witch","data":{"dex":7,"index":1,"int":15,"start":"witch595","str":7}}

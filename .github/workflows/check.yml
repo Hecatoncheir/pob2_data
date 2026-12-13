@@ -1,0 +1,57 @@
+name: Проверка данных GGG
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Проверить код, пакеты и воспроизводимость индексов
+        run: |
+          test -z "$(gofmt -l cmd internal tool/artpack)"
+          go vet ./...
+          go test ./...
+          python3 -B -m unittest discover -s tool
+          node --check tool/bundles.mjs
+          go build -o pob2-data ./cmd/pob2-data
+          ./pob2-data verify
+      - name: Сравнить с предыдущей редакцией каталога
+        run: |
+          base=history/0.5.5
+          if git cat-file -e HEAD^:catalog/index.json 2>/dev/null; then
+            git archive HEAD^ catalog | tar -xf - -C "$RUNNER_TEMP"
+            base="$RUNNER_TEMP/catalog"
+          fi
+          ./pob2-data compare --from "$base" --to catalog > comparison.json
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat comparison.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - name: Создать проверенный комплект
+        run: ./pob2-data pack --out pob2-data.zip
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pob2-data
+          path: |
+            comparison.json
+            pob2-data.zip
+          retention-days: 7
+          compression-level: 0

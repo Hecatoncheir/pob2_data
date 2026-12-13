@@ -1,0 +1,7 @@
+{
+  "name": "pob2-data-extract",
+  "private": true,
+  "description": "Распаковка локальных копий архивов клиента",
+  "type": "module",
+  "dependencies": {"ooz-wasm": "2.0.0"}
+}

@@ -1,0 +1,23 @@
+{"id":"Druid/Oracle","data":{"id":"Druid1","index":1,"start":"AscendancyDruid1Start"}}
+{"id":"Druid/Shaman","data":{"id":"Druid2","index":2,"start":"AscendancyDruid2Start"}}
+{"id":"Huntress/Amazon","data":{"id":"Huntress1","index":1,"start":"AscendancyHuntress1Start"}}
+{"id":"Huntress/Ritualist","data":{"id":"Huntress3","index":3,"start":"AscendancyHuntress3Start"}}
+{"id":"Huntress/Spirit Walker","data":{"id":"Huntress2","index":2,"start":"AscendancyHuntress2Start"}}
+{"id":"Mercenary/Gemling Legionnaire","data":{"id":"Mercenary3","index":3,"start":"AscendancyMercenary3Start"}}
+{"id":"Mercenary/Tactician","data":{"id":"Mercenary1","index":1,"start":"AscendancyMercenary1Start"}}
+{"id":"Mercenary/Witchhunter","data":{"id":"Mercenary2","index":2,"start":"AscendancyMercenary2Start"}}
+{"id":"Monk/Acolyte of Chayula","data":{"id":"Monk3","index":3,"start":"AscendancyMonk3Start"}}
+{"id":"Monk/Invoker","data":{"id":"Monk2","index":2,"start":"AscendancyMonk2Start"}}
+{"id":"Monk/Martial Artist","data":{"id":"Monk1","index":1,"start":"AscendancyMonk1Start"}}
+{"id":"Ranger/Deadeye","data":{"id":"Ranger1","index":1,"start":"AscendancyRanger1Start"}}
+{"id":"Ranger/Pathfinder","data":{"id":"Ranger3","index":3,"start":"AscendancyRanger3Start"}}
+{"id":"Sorceress/Chronomancer","data":{"id":"Sorceress2","index":2,"start":"AscendancySorceress2Start"}}
+{"id":"Sorceress/Disciple of Varashta","data":{"id":"Sorceress3","index":3,"start":"AscendancySorceress3Start"}}
+{"id":"Sorceress/Stormweaver","data":{"id":"Sorceress1","index":1,"start":"AscendancySorceress1Start_"}}
+{"id":"Warrior/Smith of Kitava","data":{"id":"Warrior3","index":3,"start":"AscendancyWarrior3Start"}}
+{"id":"Warrior/Titan","data":{"id":"Warrior1","index":1,"start":"AscendancyWarrior1Start"}}
+{"id":"Warrior/Warbringer","data":{"id":"Warrior2","index":2,"start":"AscendancyWarrior2Start"}}
+{"id":"Witch/Abyssal Lich","data":{"id":"Witch3","index":4,"start":"AscendancyWitch3Start_"}}
+{"id":"Witch/Blood Mage","data":{"id":"Witch2","index":2,"start":"AscendancyWitch2Start"}}
+{"id":"Witch/Infernalist","data":{"id":"Witch1","index":1,"start":"AscendancyWitch1Start__"}}
+{"id":"Witch/Lich","data":{"id":"Witch3","index":3,"start":"AscendancyWitch3Start_"}}

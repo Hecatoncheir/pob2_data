@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.gz binary
+*.zip binary
+data/**/*.json -text -diff
+*.jsonl text eol=lf
