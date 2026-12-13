@@ -209,7 +209,7 @@ func (c Catalog) addPart(part string, data record) error {
 	for key, val := range data {
 		switch key {
 		case "build", "league", "catalog", "items":
-		case "attacks", "casts", "crit", "levels", "ongoing", "supports", "tags", "variants", "reservation", "rules":
+		case "chargeSkills", "triggers", "minions", "offence", "attacks", "casts", "crit", "levels", "ongoing", "supports", "tags", "variants", "reservation", "rules":
 			m, ok := val.(map[string]any)
 			if !ok {
 				return fmt.Errorf("ожидались параметры камней %s", key)

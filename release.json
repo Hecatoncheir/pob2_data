@@ -13,11 +13,11 @@
     "items": 1940,
     "nodes": 4773,
     "overrides": 234,
-    "rules": 14,
+    "rules": 20,
     "texts": 5848
   },
   "sha256": {
-    "engine/clientmeta/client.json": "3453bfcf7ad7579b6e43583399b66207b1144b880689fab207ce8f01d2f22b9d",
+    "engine/clientmeta/client.json": "ecd1302e711331065384f28c18a4f26fe2e59249b716ea8902d88d80336decba",
     "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
     "engine/native/tree.json.gz": "60008adfb24da1fbf931c0a4867f7e6aa1055ddafa6dbbdab0f31ddb7a82d365",
     "engine/resistance/client.json": "48bd5a8b33390b3ea7646dd855441617e7798be8483a24e4cd5f7bcbaf888ca3",

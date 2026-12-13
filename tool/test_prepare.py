@@ -10,7 +10,7 @@ import prepare
 class PreparationTests(unittest.TestCase):
     def test_tables(self):
         tables = prepare.PINS["files"]
-        self.assertEqual(len(tables), 33)
+        self.assertEqual(len(tables), 40)
         name = "ru-passiveskills.datc64"
         self.assertIn(name, tables)
         self.assertEqual(prepare.table_path(name), "data/balance/russian/passiveskills.datc64")
@@ -24,6 +24,106 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(release["previousTree"], pins["previous"]["version"])
         self.assertEqual(release["sha256"]["ui/ggg-tree.zip"], pins["tree"]["archiveSHA256"])
         self.assertEqual(release["sha256"]["ui/client-data.json"], pins["catalogSHA256"])
+
+    def test_character_rates(self):
+        template = ("character_inherent_mana_regeneration_rate_per_minute_% = 240\n"
+                    "energy_shield_recharge_rate_per_minute_% = 750\n"
+                    "accuracy_rating_per_level = 6\n")
+        keywords = ("+6 to [Accuracy|Accuracy Rating] per 1 Dexterity. "
+                    "Lost [EnergyShield|Energy Shield] will start Recharging at a rate of "
+                    "12.5% per second after a base delay of 4 seconds.")
+        rates = prepare.client_meta.character_rates
+        actual = rates(template, keywords)
+        meta = prepare.ROOT / "data/engine/clientmeta/client.json"
+        self.assertEqual(actual, json.loads(meta.read_bytes())["characterRates"])
+        self.assertEqual(actual, dict(accuracyPerDexterity=6, accuracyPerLevel=6, manaPerMinutePct=240,
+                                      shieldPerMinutePct=750, shieldDelaySeconds=4))
+        with self.assertRaises(ValueError):
+            rates(template, keywords.replace("12.5%", "15%"))
+        with self.assertRaises(ValueError):
+            rates(template, keywords.replace("Dexterity", "Strength"))
+        with self.assertRaises(ValueError):
+            rates(template.replace("accuracy_rating_per_level", "other"), keywords)
+
+    def test_offence(self):
+        meta = prepare.ROOT / "data/engine/clientmeta/client.json"
+        data = json.loads(meta.read_bytes())
+        self.assertEqual(data["ailments"], dict(bleedPct=30, bleedSeconds=8, movingBonus=100,
+                         poisonPct=20, poisonSeconds=4, ignitePct=20, igniteSeconds=5,
+                         freezeSeconds=4, flammabilitySeconds=8, flammabilityStep=5, shockPct=20, shockSeconds=8, shockStep=4,
+                         witherPct=5, witherLimit=10))
+        self.assertEqual(sum("quality" in x for x in data["offence"].values()), 22)
+        arc = data["offence"]["Metadata/Items/Gems/SkillGemArc"]
+        self.assertEqual(arc, dict(quality=dict(chains=100), shockMagnitude=50))
+        self.assertEqual(sum(bool(x.get("effects")) for x in data["supports"].values()), 73)
+        with self.assertRaises(ValueError):
+            prepare.client_meta.ailment_rules("")
+
+    def test_rotation(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/client.json").read_bytes())
+        self.assertEqual(len(data["minions"]), 6)
+        self.assertEqual(len(data["triggers"]), 7)
+        zombie = data["minions"]["Metadata/Items/Gems/SkillGemRaiseZombie"]
+        self.assertEqual((zombie["attackMS"], zombie["damagePct"], zombie["castMS"]), (1250, 70, 600))
+        self.assertEqual(data["summonRules"]["levels"]["10"], 20)
+        self.assertEqual(data["summonRules"]["damage"][19], 37.29)
+        crit = data["triggers"]["Metadata/Items/Gems/SkillGemCastOnCritical"]
+        self.assertEqual((crit["msPerEnergy"], crit["critical"], crit["damage"], crit["gain"]["10"]),
+                         (10, 1, -20, 27))
+
+    def test_recovery(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/client.json").read_bytes())
+        rules = data["recoveryRules"]
+        self.assertEqual((rules["chargeLimit"], rules["chargeSeconds"], rules["leechCap"]), (3, 15, 40000))
+        self.assertEqual(rules["estimatedResistance"][89], 9645)
+        self.assertEqual(len(data["attacks"]), 13)
+        self.assertEqual(len(data["chargeSkills"]), 7)
+        cry = data["chargeSkills"]["Metadata/Items/Gems/SkillGemSeismicCry"]
+        self.assertEqual((cry["castMS"], cry["damage"]["10"]), (800, [51, 77]))
+        arrow = data["minions"]["Metadata/Items/Gems/SkillGemSkeletalSniper"]["special"]
+        self.assertEqual((arrow["hit"], arrow["cloud"], arrow["explosion"]), (8000, 22000, 63000))
+        self.assertEqual((arrow["mana"]["10"], arrow["cooldownMS"]), (29, 4000))
+        thief = data["supports"]["Metadata/Items/Gems/SupportGemLifeThiefThree"]
+        self.assertEqual(thief["effects"], {"lifeLeechPerMyriad": 1600, "retainLifeLeech": 1})
+
+    def test_shields(self):
+        meta = prepare.ROOT / "data/engine/clientmeta/client.json"
+        data = json.loads(meta.read_bytes())
+        self.assertEqual(data["hitDefence"], dict(blockLimit=50, chaosShieldCost=2))
+        shields = {item["id"]: item["block"] for item in data["items"] if "block" in item}
+        self.assertEqual(len(shields), 203)
+        self.assertTrue(all("/Shields/" in key for key in shields))
+        self.assertEqual(shields["Metadata/Items/Armours/Shields/FourShieldStr1"], 26)
+        with self.assertRaises(ValueError):
+            prepare.client_meta.hit_defence("object_inherent_base_maximum_block_%_from_ot = 50", "")
+
+    def test_combat_ratings(self):
+        meta = prepare.ROOT / "data/engine/clientmeta/client.json"
+        rule = json.loads(meta.read_bytes())["combatRatings"]
+        rows = rule.pop("monsters")
+        self.assertEqual(rule, dict(evadeCap=95, physicalCap=90, deflectedPct=40,
+                                    blindPct=20, nearMetres=2, farMetres=9, penaltyPct=90))
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(rows[23], [193, 176])
+        self.assertEqual(rows[89], [1093, 2821])
+
+        class Monsters:
+            count = len(rows)
+
+            def text(self, row):
+                return str(row + 1)
+
+            def get(self, row, offset):
+                return rows[row][{12: 0, 16: 1}[offset]]
+
+        constants = dict(MonsterEvasionBase=18, MonsterEvasionIncremental=6,
+                         MonsterEvasionImprovement=0.75, MonsterAccuracyBase=28,
+                         MonsterAccuracyIncremental=280, MonsterAccuracyImprovement=2.6)
+        derive = prepare.client_meta.monster_ratings
+        self.assertEqual(derive(Monsters(), constants), rows)
+        rows[89][0] += 1
+        with self.assertRaisesRegex(ValueError, "уровня 90"):
+            derive(Monsters(), constants)
 
     def test_current_tree(self):
         data = prepare.ROOT / "data"
