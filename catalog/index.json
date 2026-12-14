@@ -12,18 +12,18 @@
     "monsters": 346,
     "nodes": 4773,
     "overrides": 234,
-    "rules": 27,
+    "rules": 28,
     "texts": 5848
   },
   "sha256": {
     "ascendancies": "995a4ace5a3fadc6225f5598190a98f6572d1c54768866a69b930f6d0d49f283",
     "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
-    "gems": "750ee6649cfb7da6ad2c20a3bb7e915efbd7b7579b9ca6194359d0568f4647d2",
+    "gems": "6b37a423eedea8663dcda4082714b618c9709128df9bea3d404246ee0a641129",
     "items": "64c12a0be32a838e73924d138a6afc1b1dcc7b2eacd8a253b694c49731468c9f",
     "monsters": "b00f6820cea51611ace32346442e444815d005206db62356474e60dbe0c26d4a",
     "nodes": "b128e01cd719fa300de2b219b7af43902951f3707a4559c9d204f0908772d698",
     "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f",
-    "rules": "3ae9961b373cc5990b4bfb2e5080a85e12877a08c178f5cf302b30ba1c205a3b",
+    "rules": "472064ab37745156f977f796558fc9eff0c99667d10accd7c9b8c94eb007e7e9",
     "texts": "cc9e2d3bdd13d55674e1ec1f1904c63db6ca02423826cf510a1aa5f5ad20bcea"
   }
 }

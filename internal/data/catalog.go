@@ -261,6 +261,11 @@ func (c Catalog) actions(dir, build string) error {
 			return fmt.Errorf("для %s нет действий", id)
 		}
 	}
+	rules, ok := data["hazards"].(map[string]any)
+	if !ok || len(rules) == 0 {
+		return fmt.Errorf("нет правил срабатывания ловушек")
+	}
+	c["rules"]["actions/hazards"] = rules
 	c.linkGems("actions", m)
 	return nil
 }

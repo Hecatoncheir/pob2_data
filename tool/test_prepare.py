@@ -40,6 +40,17 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(len(freezing["linked"]), 2)
         self.assertEqual(freezing["linked"][0]["quality"]["freezing_trap_number_of_secondary_explosions"], 100)
 
+    def test_hazard_rules(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())
+        rules = data["hazards"]
+        self.assertEqual(rules["sight"], [20, 20, 30])
+        self.assertEqual(rules["additionalUses"], [1, 2])
+        self.assertEqual(rules["impalePct"], 30)
+        gem, = data["actions"]["Metadata/Items/Gem/SkillGemHeartOfIce"]
+        part, = gem["root"]["parts"]
+        self.assertNotIn("damage", part)
+        self.assertEqual(part["values"]["13"]["enemies_in_presence_freeze_threshold_+%_final"], -16)
+
     def test_encounter_references(self):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/encounters.json").read_bytes())
         curves = data["referenceCurves"]

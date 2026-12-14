@@ -1,6 +1,7 @@
 """Действия камня и части удара по прямым ссылкам таблиц клиента."""
 from collections import defaultdict
 import json
+import re
 
 from client_catalog import Table
 from client_combat import pairs
@@ -39,10 +40,11 @@ def build(folder, catalog):
 
     def part(key, attack):
         damage, values = {}, {}
-        if attack:
+        if attack or groups.text(key) == "HeartOfIcePlayer":
             for i in damage_rows[key]:
                 level = levels.get(i, 16)
-                damage[level] = 10000 + levels.get(i, 176, "i")
+                if attack:
+                    damage[level] = 10000 + levels.get(i, 176, "i")
                 extra = pairs(stats, levels, i, 124, 44)
                 if extra:
                     values[level] = extra
@@ -74,4 +76,31 @@ def build(folder, catalog):
         graph[key] = [chain(j) for j in gems.array(ids[key], 140)]
         if not graph[key]:
             raise ValueError(f"Нет действия у камня {key}")
-    return dict(build=BUILD, actions=graph)
+    keywords = read(folder, "keywordpopups.datc64").decode("utf-16le", errors="ignore")
+    return dict(build=BUILD, actions=graph, hazards=hazard_rules(keywords))
+
+
+def hazard_rules(keywords):
+    """Значения описаний клиента. При изменении формулировки требуем сверку."""
+    def values(pattern):
+        found = re.search(pattern, keywords)
+        if not found:
+            raise ValueError(f"Изменилась подсказка GGG для правила {pattern}")
+        return [int(x) for x in found.groups()]
+
+    def one(pattern):
+        result, = values(pattern)
+        return result
+
+    sight = values(r"Stolen Sight \[Buff\] grants:[^%]+?(\d+)% more \[Accuracy[^\x00%]+?(\d+)% more \[Evasion[^\x00%]+?(\d+)% increased \[Critical")
+    uses = values(r"Freeze can be .*? (\d+) additional time .*? or (\d+) additional times")
+    if uses != values(r"Electrocution can be .*? (\d+) additional time .*? or (\d+) additional times"):
+        raise ValueError("Разные правила расходования заморозки и электризации")
+    maim = values(r"Maimed enemies suffer from (\d+)% .*? Movement Speed and (\d+)% reduced .*? Maim lasts for (\d+) seconds")
+    cull = values(r"Culling Strikes kill Normal enemies .*?(\d+)% .*?Magic enemies .*?(\d+)%, Rare at (\d+)% and Unique at (\d+)%")
+    return dict(presence=one(r"Your Presence is .*? a (\d+) metre radius"),
+                sight=sight, additionalUses=uses, maim=maim, cull=cull,
+                impalePct=one(r"Impale is .*? stores (\d+)%"),
+                impaleLimit=one(r"a maximum of (\d+) Impale"),
+                impalePoisonPct=one(r"erupt, dealing unscalable \[Physical\] damage equal to (\d+)%"),
+                electrocuteSeconds=one(r"Electrocution is .*? lasts (\d+) seconds"))

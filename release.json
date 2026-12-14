@@ -14,11 +14,11 @@
     "monsters": 346,
     "nodes": 4773,
     "overrides": 234,
-    "rules": 27,
+    "rules": 28,
     "texts": 5848
   },
   "sha256": {
-    "engine/clientmeta/actions.json": "06813f2ec76475627664dc099449e004c0e5823391da9a615bac1ee5f5ab0a5c",
+    "engine/clientmeta/actions.json": "25b5f7eb382fe727154bdc932c76b471838c403b8e0d65299ab017c7dd9e35d9",
     "engine/clientmeta/client.json": "ecd1302e711331065384f28c18a4f26fe2e59249b716ea8902d88d80336decba",
     "engine/clientmeta/encounters.json": "9289b1f0616759a8c2b3f2de08ae630a33eb30cf92c4665a0ef8d0cc3fd5ce22",
     "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
