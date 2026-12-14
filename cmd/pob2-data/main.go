@@ -17,6 +17,7 @@ import (
 
 const help = `pob2-data — данные Path of Exile 2. Запуск из корня проекта.
   list      [--root .] [--out-dir ПАПКА]
+  effects   [--data data] [--query ТЕКСТ] [--offset N --limit N]
   search    [--index catalog] [--section РАЗДЕЛ] [--query ТЕКСТ] [--id ID] [--offset N --limit N]
   mcp       [--root .] [--out-dir ПАПКА] [--bundles КОПИЯ/Bundles2]
   verify    [--data data] [--lock release.json]
@@ -63,6 +64,8 @@ func local(action string, args []string) error {
 		return mcpserver.Run(context.Background(), flags, args)
 	case "list":
 		return list(flags, args)
+	case "effects":
+		return effects(flags, args)
 	case "search":
 		return search(flags, args)
 	case "compare":
@@ -161,6 +164,25 @@ func list(flags *flag.FlagSet, args []string) error {
 		return errors.New(help)
 	}
 	result, err := library.List()
+	if err != nil {
+		return err
+	}
+	return output(result)
+}
+
+func effects(flags *flag.FlagSet, args []string) error {
+	var opts data.EffectOptions
+	dir := flags.String("data", "data", "Папка исходных пакетов")
+	flags.StringVar(&opts.Query, "query", "", "Часть шаблона")
+	flags.IntVar(&opts.Offset, "offset", 0, "Смещение")
+	flags.IntVar(&opts.Limit, "limit", data.DefaultLimit, "Число записей")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New(help)
+	}
+	result, err := data.Effects(*dir, opts)
 	if err != nil {
 		return err
 	}

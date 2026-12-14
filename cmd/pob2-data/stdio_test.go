@@ -98,7 +98,7 @@ func TestReadOnlyServer(t *testing.T) {
 		}
 	}
 	slices.Sort(names)
-	if !slices.Equal(names, []string{"pob2_data_compare", "pob2_data_list", "pob2_data_manifest", "pob2_data_search", "pob2_data_verify"}) {
+	if !slices.Equal(names, []string{"pob2_data_compare", "pob2_data_effects", "pob2_data_list", "pob2_data_manifest", "pob2_data_search", "pob2_data_verify"}) {
 		t.Fatal(names)
 	}
 	equivalent(t, s, "list", params{}, "--root", root)

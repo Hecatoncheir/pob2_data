@@ -94,6 +94,7 @@ func (w *workspace) resolve() error {
 func (w workspace) server() *mcp.Server {
 	s := mcp.NewServer(&mcp.Implementation{Name: "pob2_data", Version: "0.1.0"}, nil)
 	add(s, "list", "Список доступных индексов, версий и разделов. Для поиска и сравнения используйте их имена.", true, w.list)
+	add(s, "effects", "Сгруппировать свойства пассивов GGG по шаблону и частоте. Включает восхождения и замены.", true, w.effects)
 	add(s, "search", "Поиск по данным GGG, включая неизменённые записи. По умолчанию индекс catalog и 10 результатов. Для продолжения передайте nextOffset как offset.", true, w.search)
 	add(s, "compare", "Сравнить индексы по ID. По умолчанию сводка. При details=true до 10 строк на странице. Следующая страница через nextOffset и offset.", true, w.compare)
 	add(s, "manifest", "Получить версию, размеры разделов и фактические SHA-256 комплекта.", true, w.manifest)
@@ -122,6 +123,19 @@ func add[In any](s *mcp.Server, name, description string, read bool, fn func(con
 		result, err := fn(ctx, in)
 		return nil, result, err
 	})
+}
+
+type effectInput struct {
+	sourceInput
+	data.EffectOptions
+}
+
+func (w workspace) effects(_ context.Context, in effectInput) (any, error) {
+	dir, err := w.source(in.Source)
+	if err != nil {
+		return nil, err
+	}
+	return data.Effects(dir, in.EffectOptions)
 }
 
 type searchInput struct {
