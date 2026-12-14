@@ -105,7 +105,12 @@ def hazard_rules(keywords):
     maim = values(r"Maimed enemies suffer from (\d+)% .*? Movement Speed and (\d+)% reduced .*? Maim lasts for (\d+) seconds")
     cull = values(r"Culling Strikes kill Normal enemies .*?(\d+)% .*?Magic enemies .*?(\d+)%, Rare at (\d+)% and Unique at (\d+)%")
     primed = values(r"Normal enemies are Primed for \[Freeze\].*?(\d+)% Freeze buildup.*?Magic enemies .*?(\d+)% buildup, Rare at (\d+)%, and Unique at (\d+)%")
+    normal, magic = values(r"Players Break (\d+) times Armour against Normal Monsters and (\d+) times Armour against Magic Monsters")
     return dict(presence=one(r"Your Presence is .*? a (\d+) metre radius"),
+                armourBreakSeconds=one(r"is Fully Broken for (\d+) seconds, or \d+ seconds for players"),
+                normalBreakMultiplier=normal, magicBreakMultiplier=magic,
+                brokenArmourPct=one(r"non-player targets with Fully Broken .*? take (\d+)% increased \[Physical\] damage from"),
+                sunderedArmourPct=one(r"Sundered Armour is .*? by an additional (\d+)%"),
                 primedFreeze=primed, dazeSeconds=one(r"Daze lasts for (\d+) seconds"),
                 sight=sight, additionalUses=uses, maim=maim, cull=cull,
                 impalePct=one(r"Impale is .*? stores (\d+)%"),

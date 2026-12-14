@@ -55,6 +55,10 @@ class PreparationTests(unittest.TestCase):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())
         rules = data["hazards"]
         self.assertEqual(rules["primedFreeze"], [40, 50, 60, 70])
+        self.assertEqual(rules["armourBreakSeconds"], 15)
+        self.assertEqual((rules["normalBreakMultiplier"], rules["magicBreakMultiplier"]), (3, 2))
+        self.assertEqual(rules["brokenArmourPct"], 25)
+        self.assertEqual(rules["sunderedArmourPct"], 25)
         self.assertEqual(rules["dazeSeconds"], 8)
         parts = {p["id"]: p for chains in data["actions"].values()
                  for chain in chains for p in chain["root"].get("parts", [])}
