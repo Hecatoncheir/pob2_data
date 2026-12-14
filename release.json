@@ -19,7 +19,7 @@
   },
   "sha256": {
     "engine/clientmeta/actions.json": "82837c7c3887cc5d2f91188b6aeb2a0f0c42f5286d329ae965b760f051c9332f",
-    "engine/clientmeta/client.json": "ecd1302e711331065384f28c18a4f26fe2e59249b716ea8902d88d80336decba",
+    "engine/clientmeta/client.json": "a01fc9703ee403807d0f86f4c8fcc9d43628ab5874ca09b987351b2b1570bc2b",
     "engine/clientmeta/encounters.json": "9289b1f0616759a8c2b3f2de08ae630a33eb30cf92c4665a0ef8d0cc3fd5ce22",
     "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
     "engine/native/tree.json.gz": "60008adfb24da1fbf931c0a4867f7e6aa1055ddafa6dbbdab0f31ddb7a82d365",

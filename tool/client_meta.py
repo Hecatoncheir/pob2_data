@@ -135,7 +135,7 @@ def monster_ratings(table, constants):
     return rows
 
 
-def combat_ratings(table, template, keywords):
+def combat_ratings(table, template, keywords, monster):
     raw = table("gameconstants", 16)
     constants = {raw.text(i): raw.get(i, 8, "i") / raw.get(i, 12, "i") for i in range(raw.count)}
     falloff = re.search(r"no penalty for targets within (\d+) metres and up to (\d+)% less Accuracy "
@@ -143,9 +143,14 @@ def combat_ratings(table, template, keywords):
     blind = re.search(r"Being Blinded causes (\d+)% less \[Accuracy\|Accuracy\] Rating and \[Evasion\|Evasion\] Rating", keywords)
     penalty = re.search(r"accuracy_rating_\+%_final_at_max_distance_scaled = -(\d+)", template)
     cap = re.search(r"maximum_physical_damage_reduction_% = (\d+)", template)
+    target_cap = re.search(r"maximum_physical_damage_reduction_% = (\d+)", monster)
+    target_crit = re.search(r"base_critical_hit_damage_bonus = (\d+)", monster)
+    if not target_cap or not target_crit:
+        raise ValueError("Проверьте предел снижения урона и критический бонус в Monster.ot")
     if not falloff or not blind or not penalty or not cap or falloff[2] != penalty[1]:
         raise ValueError("Проверьте правила защиты и меткости в Character.ot и KeywordPopups")
     return dict(monsters=monster_ratings(table("defaultmonsterstats", 88), constants),
+                monsterPhysicalCap=int(target_cap[1]), monsterCritBonus=int(target_crit[1]),
                 evadeCap=constants["DefaultMaxEvadeChancePercent"], physicalCap=int(cap[1]),
                 deflectedPct=constants["BasePercentDamageDeflected"], blindPct=int(blind[1]),
                 nearMetres=int(falloff[1]), farMetres=int(falloff[3]), penaltyPct=int(penalty[1]))
@@ -199,7 +204,7 @@ def build(root, catalog):
              if effects.get(row, 76, "i") > 0}
     return dict(build=BUILD, league=PINS["league"], catalog=CATALOG, crit=crit, attacks=attacks,
                 hitDefence=hit_defence(template, keywords),
-                combatRatings=combat_ratings(table, template, keywords),
+                combatRatings=combat_ratings(table, template, keywords, read(root, "monster.ot").decode("utf-16")),
                 characterRates=character_rates(template, keywords),
                 critBonus=int(bonus[1]), levels=skill_levels(table, effects, all_links), casts=casts, variants=variants(table, effects, links), trials=int(trials[1]),
                 perTrial=int(trials[2]), evasion=int(re.search(r"base_evasion_rating = (\d+)", template)[1]),

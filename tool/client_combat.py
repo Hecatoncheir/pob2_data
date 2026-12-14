@@ -270,7 +270,7 @@ def ongoing_effects(table, effects, links):
     per = table("grantedeffectstatsetsperlevel", 180)
     stats = table("stats", 106)
     names = {"TornadoPlayer": "physical", "ContagionPlayer": "chaos",
-             "EssenceDrainDotPlayer": "chaos", "RaiseZombiePlayer": "zombie"}
+             "EssenceDrainDotPlayer": "chaos", "RaiseZombiePlayer": "zombie", "FlameWallPlayer": "fire"}
     records = {}
     indices = {}
     for key, row in links.items():
@@ -280,6 +280,10 @@ def ongoing_effects(table, effects, links):
             fixed = pairs(stats, groups, idx, 40, 56)
             flags = {stats.text(x) for x in groups.array(idx, 24)}
             kind = names[groups.text(idx)]
+            if groups.text(idx) == "FlameWallPlayer":
+                records[key] = dict(kind=kind, durations={}, values={})
+                indices[idx] = records[key]
+                continue
             if kind != "zombie" and "spell_damage_modifiers_apply_to_skill_dot" not in flags:
                 raise ValueError(f"Изменились условия расчёта {key}")
             records[key] = dict(kind=kind, duration=fixed["base_skill_effect_duration"],
@@ -293,6 +297,9 @@ def ongoing_effects(table, effects, links):
             value = pairs(stats, per, i, 124, 44)["power_charged_zombie_hit_damage_+%_final"]
         else:
             value = pairs(stats, per, i, 92, 28)["base_" + effect["kind"] + "_damage_to_deal_per_minute"]
+        if "durations" in effect:
+            props = pairs(stats, per, i, 124, 44)
+            effect["durations"][per.get(i, 16)] = props["base_skill_effect_duration"]
         effect["values"][per.get(i, 16)] = value
     return records
 
@@ -363,12 +370,14 @@ def summon_rules(table, stats):
         raise ValueError("Недопустимый диапазон MinionGemLevelScaling")
     return dict(levels=levels, critBonus=rules["base_critical_hit_damage_bonus"],
                 alwaysHit=rules["global_always_hit"],
-                damage=[round(base.get(i, 8, "f"), 2) for i in range(base.count)])
+                # В DefaultMonsterStats отдельная колонка для союзных существ.
+                damage=[round(base.get(i, 40, "f"), 2) for i in range(base.count)])
 
 
 def minion_profile(monsters, index, name, cast):
     row = index["Metadata/Monsters/" + MINIONS[name]]
-    damage, interval = monsters.get(row, 284), monsters.get(row, 288)
+    # В поле 284 хранится множитель здоровья.
+    damage, interval = monsters.get(row, 280), monsters.get(row, 288)
     if not 0 < damage <= 500 or not 100 <= interval <= 5000:
         raise ValueError(f"Изменилась атака {name}")
     return dict(variety=monsters.text(row), damagePct=damage, attackMS=interval, castMS=cast)

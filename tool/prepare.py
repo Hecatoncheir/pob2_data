@@ -25,6 +25,8 @@ from pins import PINS, ROOT, TREE, PREVIOUS
 
 
 def table_path(name):
+    if name == "monster.ot":
+        return "metadata/monsters/monster.ot"
     if name == "character.ot":
         return "metadata/characters/character.ot"
     if name.endswith(".csd"):

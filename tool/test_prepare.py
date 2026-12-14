@@ -10,7 +10,7 @@ import prepare
 class PreparationTests(unittest.TestCase):
     def test_tables(self):
         tables = prepare.PINS["files"]
-        self.assertEqual(len(tables), 45)
+        self.assertEqual(len(tables), 46)
         name = "ru-passiveskills.datc64"
         self.assertIn(name, tables)
         self.assertEqual(prepare.table_path(name), "data/balance/russian/passiveskills.datc64")
@@ -114,9 +114,13 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(len(data["minions"]), 6)
         self.assertEqual(len(data["triggers"]), 7)
         zombie = data["minions"]["Metadata/Items/Gems/SkillGemRaiseZombie"]
-        self.assertEqual((zombie["attackMS"], zombie["damagePct"], zombie["castMS"]), (1250, 70, 600))
+        self.assertEqual((zombie["attackMS"], zombie["damagePct"], zombie["castMS"]), (1250, 75, 600))
         self.assertEqual(data["summonRules"]["levels"]["10"], 20)
-        self.assertEqual(data["summonRules"]["damage"][19], 37.29)
+        self.assertEqual(data["summonRules"]["damage"][19], 50.39)
+        self.assertEqual(data["combatRatings"]["monsterPhysicalCap"], 75)
+        self.assertEqual(data["combatRatings"]["monsterCritBonus"], 30)
+        wall = data["ongoing"]["Metadata/Items/Gems/SkillGemFlameWall"]
+        self.assertEqual((wall["durations"]["10"], wall["values"]["10"]), (5400, 819))
         crit = data["triggers"]["Metadata/Items/Gems/SkillGemCastOnCritical"]
         self.assertEqual((crit["msPerEnergy"], crit["critical"], crit["damage"], crit["gain"]["10"]),
                          (10, 1, -20, 27))
@@ -151,7 +155,7 @@ class PreparationTests(unittest.TestCase):
         meta = prepare.ROOT / "data/engine/clientmeta/client.json"
         rule = json.loads(meta.read_bytes())["combatRatings"]
         rows = rule.pop("monsters")
-        self.assertEqual(rule, dict(evadeCap=95, physicalCap=90, deflectedPct=40,
+        self.assertEqual(rule, dict(evadeCap=95, physicalCap=90, monsterPhysicalCap=75, monsterCritBonus=30, deflectedPct=40,
                                     blindPct=20, nearMetres=2, farMetres=9, penaltyPct=90))
         self.assertEqual(len(rows), 100)
         self.assertEqual(rows[23], [193, 176])

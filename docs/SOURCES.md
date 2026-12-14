@@ -26,7 +26,7 @@
 | `ResistancePenaltyPerAreaLevel`, `Character.ot`, `KeywordPopups`, `stat_descriptions.csd` | Пределы и штрафы сопротивлений на уровнях областей 1–100, строки свойств | [client_resistances.py](../tool/client_resistances.py) |
 | `ItemVisualIdentity`, `SupportGems`, `UniqueStashLayout`, `Words` и DDS | Изображения умений и предметов, имена уникальных предметов для поиска изображений | [client_art.py](../tool/client_art.py), [artpack](../tool/artpack) |
 
-Часть таблиц используется несколькими генераторами. Полный состав выборки из 45 файлов описан в разделе `files` единого [списка источников](../sources.json). Имя `ggg.json` зарезервировано для дерева из ZIP. Префикс `ru-` у таблицы соответствует `Data/Balance/Russian/`.
+Часть таблиц используется несколькими генераторами. Полный состав выборки из 46 файлов описан в разделе `files` единого [списка источников](../sources.json). Имя `ggg.json` зарезервировано для дерева из ZIP. Префикс `ru-` у таблицы соответствует `Data/Balance/Russian/`.
 
 ### Противники
 
