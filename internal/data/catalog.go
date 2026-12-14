@@ -77,7 +77,10 @@ func (c Catalog) clientTables(dir string) (version, error) {
 	if err = c.addBase(db, p); err != nil {
 		return v, err
 	}
-	return v, c.addParameters(dir, v.Client)
+	if err = c.addParameters(dir, v.Client); err != nil {
+		return v, err
+	}
+	return v, c.encounters(dir, v.Client)
 }
 
 func (c Catalog) addBase(db client, p parameters) error {
@@ -217,6 +220,24 @@ func (c Catalog) addPart(part string, data record) error {
 			c.linkGems(part+"/"+key, m)
 		default:
 			c["rules"][part+"/"+key] = val
+		}
+	}
+	return nil
+}
+
+func (c Catalog) encounters(dir, build string) error {
+	data, err := object(dir, "engine/clientmeta/encounters.json")
+	if err != nil {
+		return err
+	}
+	monsters, ok := data["monsters"].(map[string]any)
+	if !ok || len(monsters) == 0 || data["build"] != build {
+		return fmt.Errorf("неверная версия или пустая таблица противников")
+	}
+	c["monsters"] = section(monsters)
+	for k, v := range data {
+		if k != "build" && k != "monsters" {
+			c["rules"]["encounters/"+k] = v
 		}
 	}
 	return nil

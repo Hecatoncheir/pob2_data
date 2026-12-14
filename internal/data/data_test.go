@@ -21,7 +21,7 @@ func TestOfficialComparison(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Total != 2074 || r.Sections["nodes"] != (counts{540, 111, 1248}) || len(r.Sections) != 4 || len(r.Skipped) != 4 || len(r.Entries) > 0 {
+	if r.Total != 2074 || r.Sections["nodes"] != (counts{540, 111, 1248}) || len(r.Sections) != 4 || len(r.Skipped) != 5 || len(r.Entries) > 0 {
 		t.Fatal(r)
 	}
 	if _, err = Compare("../../history/0.5.5", "../../catalog", Options{Section: "gems"}); err == nil {
@@ -119,7 +119,7 @@ func TestRelease(t *testing.T) {
 	for path, hash := range m.SHA256 {
 		want[destination(path)] = hash
 	}
-	if !reflect.DeepEqual(actual, want) || len(archive.File) != 10 {
+	if !reflect.DeepEqual(actual, want) || len(archive.File) != 11 {
 		t.Fatal(actual)
 	}
 	m.SHA256["ui/client-data.json"] = "bad"
@@ -129,5 +129,44 @@ func TestRelease(t *testing.T) {
 	}
 	if _, err = Verify(source, invalid); err == nil {
 		t.Fatal("Неверная сумма принята")
+	}
+}
+
+func TestCatalogBeforeMonsters(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "index")
+	if err := Index(source, dir, false); err != nil {
+		t.Fatal(err)
+	}
+	v, err := readIndex(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(v.Sections, "monsters")
+	delete(v.SHA256, "monsters")
+	b, err := json.Marshal(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "index.json"), b, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Remove(filepath.Join(dir, "monsters.jsonl")); err != nil {
+		t.Fatal(err)
+	}
+	r, err := Compare(dir, "../../catalog", Options{})
+	if err != nil || r.Total != 0 || !reflect.DeepEqual(r.Skipped, []string{"monsters"}) {
+		t.Fatal(r, err)
+	}
+}
+
+func TestMonsterCatalog(t *testing.T) {
+	c, _, err := Load("../../data", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key := "Metadata/Monsters/Breach/BreachOverseerBoss/ItThatReturned"
+	entry, ok := c["monsters"][key].(map[string]any)
+	if !ok || entry["kind"] != "pinnacle" || entry["ru"] == "" || len(c["monsters"]) != 346 {
+		t.Fatal(entry)
 	}
 }

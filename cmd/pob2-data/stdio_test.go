@@ -110,6 +110,7 @@ func TestReadOnlyServer(t *testing.T) {
 	old := filepath.Join(root, "history", "0.5.5")
 	equivalent(t, s, "compare", params{"from": "history/0.5.5", "to": "catalog"}, "--from", old, "--to", catalog)
 	equivalent(t, s, "compare", params{"from": "history/0.5.5", "to": "catalog", "details": true, "section": "nodes", "kind": "changed", "offset": 10}, "--from", old, "--to", catalog, "--details", "--section", "nodes", "--kind", "changed", "--offset", "10", "--limit", "10")
+	equivalent(t, s, "search", params{"section": "monsters", "query": "Ксешт"}, "--index", catalog, "--section", "monsters", "--query", "Ксешт")
 	equivalent(t, s, "search", params{"section": "gems", "query": "Морозный шар"}, "--index", catalog, "--section", "gems", "--query", "Морозный шар")
 	call(t, s, "search", params{"index": "../catalog"}, true)
 	call(t, s, "search", params{"index": "out/hidden"}, true)

@@ -14,7 +14,7 @@ import (
 )
 
 var shared = []string{"ascendancies", "classes", "nodes", "overrides"}
-var extra = []string{"gems", "items", "rules", "texts"}
+var extra = []string{"gems", "items", "monsters", "rules", "texts"}
 
 type rows map[string]json.RawMessage
 
@@ -39,6 +39,10 @@ func readIndex(dir string) (index, error) {
 	expected := shared
 	if v.Version.Client != "" {
 		expected = slices.Concat(shared, extra)
+		if _, ok := v.Sections["monsters"]; !ok && v.SHA256["monsters"] == "" {
+			// Старые полные снимки не содержали справочника противников.
+			expected = slices.DeleteFunc(expected, func(s string) bool { return s == "monsters" })
+		}
 		slices.Sort(expected)
 	}
 	if v.Version.Tree == "" || !slices.Equal(slices.Sorted(maps.Keys(v.Sections)), expected) {
@@ -183,11 +187,19 @@ func Compare(from, to string, opts Options) (Report, error) {
 		return r, err
 	}
 	r.From, r.To = a.Version, b.Version
-	names := shared
+	names := slices.Clone(shared)
 	if a.Version.Client == "" || b.Version.Client == "" {
 		r.Skipped = extra
 	} else {
-		names = slices.Concat(shared, extra)
+		for _, name := range extra {
+			_, left := a.Sections[name]
+			_, right := b.Sections[name]
+			if left && right {
+				names = append(names, name)
+			} else {
+				r.Skipped = append(r.Skipped, name)
+			}
+		}
 	}
 	for _, name := range names {
 		if opts.Section != "" && name != opts.Section {

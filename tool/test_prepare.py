@@ -10,7 +10,7 @@ import prepare
 class PreparationTests(unittest.TestCase):
     def test_tables(self):
         tables = prepare.PINS["files"]
-        self.assertEqual(len(tables), 40)
+        self.assertEqual(len(tables), 45)
         name = "ru-passiveskills.datc64"
         self.assertIn(name, tables)
         self.assertEqual(prepare.table_path(name), "data/balance/russian/passiveskills.datc64")
@@ -24,6 +24,15 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(release["previousTree"], pins["previous"]["version"])
         self.assertEqual(release["sha256"]["ui/ggg-tree.zip"], pins["tree"]["archiveSHA256"])
         self.assertEqual(release["sha256"]["ui/client-data.json"], pins["catalogSHA256"])
+
+    def test_encounter_references(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/encounters.json").read_bytes())
+        curves = data["referenceCurves"]
+        self.assertEqual([curves[key][81] for key in ("20", "48", "52")],
+                         [32956, 71303, 236905])
+        self.assertEqual(set(data["bossThresholdPct"].values()), {0})
+        self.assertEqual(len(data["bossThresholdPct"]), 90)
+        self.assertEqual(data["electrocution"]["ElectrocuteDamageScale"], 1.7)
 
     def test_character_rates(self):
         template = ("character_inherent_mana_regeneration_rate_per_minute_% = 240\n"

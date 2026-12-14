@@ -9,9 +9,10 @@
     "classes": 10,
     "gems": 1492,
     "items": 1940,
+    "monsters": 346,
     "nodes": 4773,
     "overrides": 234,
-    "rules": 20,
+    "rules": 27,
     "texts": 5848
   },
   "sha256": {
@@ -19,9 +20,10 @@
     "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
     "gems": "a49d8fbd784471725474b849c3c1820e31db6f33e301c7060994a482ea6d8609",
     "items": "64c12a0be32a838e73924d138a6afc1b1dcc7b2eacd8a253b694c49731468c9f",
+    "monsters": "b00f6820cea51611ace32346442e444815d005206db62356474e60dbe0c26d4a",
     "nodes": "b128e01cd719fa300de2b219b7af43902951f3707a4559c9d204f0908772d698",
     "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f",
-    "rules": "7f362d6c8b2ae081af6d4ca9c13ae47dbbad4b1d7c611c0fe8c53246cbffd5d4",
+    "rules": "3ae9961b373cc5990b4bfb2e5080a85e12877a08c178f5cf302b30ba1c205a3b",
     "texts": "cc9e2d3bdd13d55674e1ec1f1904c63db6ca02423826cf510a1aa5f5ad20bcea"
   }
 }
