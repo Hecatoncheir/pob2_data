@@ -80,6 +80,9 @@ func (c Catalog) clientTables(dir string) (version, error) {
 	if err = c.addParameters(dir, v.Client); err != nil {
 		return v, err
 	}
+	if err = c.actions(dir, v.Client); err != nil {
+		return v, err
+	}
 	return v, c.encounters(dir, v.Client)
 }
 
@@ -240,5 +243,24 @@ func (c Catalog) encounters(dir, build string) error {
 			c["rules"]["encounters/"+k] = v
 		}
 	}
+	return nil
+}
+
+func (c Catalog) actions(dir, build string) error {
+	data, err := object(dir, "engine/clientmeta/actions.json")
+	if err != nil {
+		return err
+	}
+	m, ok := data["actions"].(map[string]any)
+	if !ok || data["build"] != build || len(m) != len(c["gems"]) {
+		return fmt.Errorf("неполная таблица действий или другая версия клиента")
+	}
+	for id := range c["gems"] {
+		chains, ok := m[id].([]any)
+		if !ok || len(chains) == 0 {
+			return fmt.Errorf("для %s нет действий", id)
+		}
+	}
+	c.linkGems("actions", m)
 	return nil
 }

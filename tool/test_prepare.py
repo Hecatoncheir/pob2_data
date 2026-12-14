@@ -25,6 +25,21 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(release["sha256"]["ui/ggg-tree.zip"], pins["tree"]["archiveSHA256"])
         self.assertEqual(release["sha256"]["ui/client-data.json"], pins["catalogSHA256"])
 
+    def test_actions(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())
+        self.assertEqual(data["build"], prepare.PINS["client"])
+        chains = data["actions"]
+        self.assertEqual(len(chains), 1492)
+        key = "Metadata/Items/Gems/SkillGem"
+        trap, = chains[key + "ConcussiveTrap"]
+        self.assertEqual(trap["root"]["cooldown"]["20"], [3, 6000])
+        hit, = trap["linked"]
+        self.assertIn("Hit", hit["tags"])
+        self.assertEqual([x["damage"]["20"] for x in hit["parts"]], [25400, 121700, 29000])
+        freezing, = chains[key + "FreezingTrap"]
+        self.assertEqual(len(freezing["linked"]), 2)
+        self.assertEqual(freezing["linked"][0]["quality"]["freezing_trap_number_of_secondary_explosions"], 100)
+
     def test_encounter_references(self):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/encounters.json").read_bytes())
         curves = data["referenceCurves"]

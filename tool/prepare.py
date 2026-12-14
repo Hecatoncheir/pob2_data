@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 import client_art
 import client_catalog
+import client_actions
 import client_encounters
 import client_meta
 import client_resistances
@@ -110,6 +111,7 @@ def prepare_client(folder, archive, engine, ui):
     for key, raw in result.items():
         (engine / key).mkdir()
         (engine / key / "client.json").write_bytes(raw + b"\n")
+    (engine / "clientmeta/actions.json").write_bytes(encode(client_actions.build(folder, catalog)) + b"\n")
     (engine / "clientmeta/encounters.json").write_bytes(encode(client_encounters.build(folder)) + b"\n")
 
 
