@@ -38,14 +38,20 @@ def build(folder, catalog):
     use_rows = by_owner(uses)
     quality_rows = by_owner(quality)
 
+    stages = {"HeartOfIcePlayer", "ArcticArmourPlayer"}
+    ongoing = {"ContagionPlayer", "EssenceDrainDotPlayer", "TornadoPlayer"}
+
     def part(key, attack):
         damage, values = {}, {}
-        if attack or groups.text(key) == "HeartOfIcePlayer":
+        name = groups.text(key)
+        if attack or name in stages or name in ongoing:
             for i in damage_rows[key]:
                 level = levels.get(i, 16)
                 if attack:
                     damage[level] = 10000 + levels.get(i, 176, "i")
                 extra = pairs(stats, levels, i, 124, 44)
+                if name in ongoing:
+                    extra.update(pairs(stats, levels, i, 92, 28))
                 if extra:
                     values[level] = extra
         return compact(id=groups.text(key), stats=pairs(stats, groups, key, 40, 56),
@@ -98,7 +104,9 @@ def hazard_rules(keywords):
         raise ValueError("Разные правила расходования заморозки и электризации")
     maim = values(r"Maimed enemies suffer from (\d+)% .*? Movement Speed and (\d+)% reduced .*? Maim lasts for (\d+) seconds")
     cull = values(r"Culling Strikes kill Normal enemies .*?(\d+)% .*?Magic enemies .*?(\d+)%, Rare at (\d+)% and Unique at (\d+)%")
+    primed = values(r"Normal enemies are Primed for \[Freeze\].*?(\d+)% Freeze buildup.*?Magic enemies .*?(\d+)% buildup, Rare at (\d+)%, and Unique at (\d+)%")
     return dict(presence=one(r"Your Presence is .*? a (\d+) metre radius"),
+                primedFreeze=primed, dazeSeconds=one(r"Daze lasts for (\d+) seconds"),
                 sight=sight, additionalUses=uses, maim=maim, cull=cull,
                 impalePct=one(r"Impale is .*? stores (\d+)%"),
                 impaleLimit=one(r"a maximum of (\d+) Impale"),

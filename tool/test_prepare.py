@@ -51,6 +51,17 @@ class PreparationTests(unittest.TestCase):
         self.assertNotIn("damage", part)
         self.assertEqual(part["values"]["13"]["enemies_in_presence_freeze_threshold_+%_final"], -16)
 
+    def test_combat_events(self):
+        data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())
+        rules = data["hazards"]
+        self.assertEqual(rules["primedFreeze"], [40, 50, 60, 70])
+        self.assertEqual(rules["dazeSeconds"], 8)
+        parts = {p["id"]: p for chains in data["actions"].values()
+                 for chain in chains for p in chain["root"].get("parts", [])}
+        self.assertEqual(parts["ArcticArmourPlayer"]["values"]["1"]["base_active_skill_buff_stack_gain_frequency_ms"], 1250)
+        self.assertEqual(parts["TornadoPlayer"]["values"]["10"]["active_skill_base_elemental_damage_to_deal_per_minute"], 3683)
+        self.assertEqual(parts["EssenceDrainDotPlayer"]["values"]["10"]["base_decay_to_inflict_per_minute"], 2539)
+
     def test_encounter_references(self):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/encounters.json").read_bytes())
         curves = data["referenceCurves"]
