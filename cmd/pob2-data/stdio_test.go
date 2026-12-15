@@ -98,7 +98,7 @@ func TestReadOnlyServer(t *testing.T) {
 		}
 	}
 	slices.Sort(names)
-	if !slices.Equal(names, []string{"pob2_data_compare", "pob2_data_effects", "pob2_data_list", "pob2_data_manifest", "pob2_data_search", "pob2_data_verify"}) {
+	if !slices.Equal(names, []string{"pob2_data_compare", "pob2_data_effects", "pob2_data_list", "pob2_data_manifest", "pob2_data_review", "pob2_data_search", "pob2_data_verify"}) {
 		t.Fatal(names)
 	}
 	equivalent(t, s, "list", params{}, "--root", root)
@@ -108,6 +108,8 @@ func TestReadOnlyServer(t *testing.T) {
 	}
 	catalog := filepath.Join(root, "catalog")
 	old := filepath.Join(root, "history", "0.5.5")
+	equivalent(t, s, "review", params{"from": "history/0.5.5", "to": "catalog", "limit": 3}, "--from", old, "--to", catalog, "--limit", "3")
+	call(t, s, "review", params{"from": "../catalog", "to": "catalog"}, true)
 	equivalent(t, s, "compare", params{"from": "history/0.5.5", "to": "catalog"}, "--from", old, "--to", catalog)
 	equivalent(t, s, "compare", params{"from": "history/0.5.5", "to": "catalog", "details": true, "section": "nodes", "kind": "changed", "offset": 10}, "--from", old, "--to", catalog, "--details", "--section", "nodes", "--kind", "changed", "--offset", "10", "--limit", "10")
 	equivalent(t, s, "search", params{"section": "monsters", "query": "Ксешт"}, "--index", catalog, "--section", "monsters", "--query", "Ксешт")

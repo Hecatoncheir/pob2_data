@@ -42,8 +42,10 @@ jobs:
             base="$RUNNER_TEMP/catalog"
           fi
           ./pob2-data compare --from "$base" --to catalog > comparison.json
+          ./pob2-data review --from "$base" --to catalog > review.json
           echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
           cat comparison.json >> "$GITHUB_STEP_SUMMARY"
+          cat review.json >> "$GITHUB_STEP_SUMMARY"
           echo '~~~' >> "$GITHUB_STEP_SUMMARY"
       - name: Создать проверенный комплект
         run: ./pob2-data pack --out pob2-data.zip
@@ -53,6 +55,7 @@ jobs:
           name: pob2-data
           path: |
             comparison.json
+            review.json
             pob2-data.zip
           retention-days: 7
           compression-level: 0

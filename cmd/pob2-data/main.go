@@ -23,6 +23,7 @@ const help = `pob2-data — данные Path of Exile 2. Запуск из ко
   verify    [--data data] [--lock release.json]
   manifest  [--data data]                        вывести версии, размеры каталогов и SHA-256
   index     [--data data] --out ПАПКА [--previous]
+  review    --from ПАПКА --to ПАПКА [--offset N --limit N]
   compare   --from ПАПКА --to ПАПКА [--section nodes] [--query ТЕКСТ] [--kind ВИД] [--details [--offset N --limit N]]
   pack      [--data data] [--lock release.json] --out ФАЙЛ.zip
   scan      --bundles КОПИЯ/Bundles2
@@ -68,6 +69,8 @@ func local(action string, args []string) error {
 		return effects(flags, args)
 	case "search":
 		return search(flags, args)
+	case "review":
+		return review(flags, args)
 	case "compare":
 		return compare(flags, args)
 	default:
@@ -203,6 +206,24 @@ func search(flags *flag.FlagSet, args []string) error {
 		return errors.New(help)
 	}
 	result, err := data.Search(*dir, opts)
+	if err != nil {
+		return err
+	}
+	return output(result)
+}
+
+func review(flags *flag.FlagSet, args []string) error {
+	from := flags.String("from", "", "Исходный индекс")
+	to := flags.String("to", "", "Целевой индекс")
+	var offset, limit int
+	page(flags, &offset, &limit)
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if *from == "" || *to == "" || flags.NArg() != 0 {
+		return errors.New(help)
+	}
+	result, err := data.Review(*from, *to, offset, limit)
 	if err != nil {
 		return err
 	}

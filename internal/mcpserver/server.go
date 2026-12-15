@@ -96,6 +96,7 @@ func (w workspace) server() *mcp.Server {
 	add(s, "list", "Список доступных индексов, версий и разделов. Для поиска и сравнения используйте их имена.", true, w.list)
 	add(s, "effects", "Сгруппировать свойства пассивов GGG по шаблону и частоте. Включает восхождения и замены.", true, w.effects)
 	add(s, "search", "Поиск по данным GGG, включая неизменённые записи. По умолчанию индекс catalog и 10 результатов. Для продолжения передайте nextOffset как offset.", true, w.search)
+	add(s, "review", "Новые шаблоны пассивных свойств, ключи действий и изменения таблиц для проверки формул. Это кандидаты на проверку, поддержка в движке не определена.", true, w.review)
 	add(s, "compare", "Сравнить индексы по ID. По умолчанию сводка. При details=true до 10 строк на странице. Следующая страница через nextOffset и offset.", true, w.compare)
 	add(s, "manifest", "Получить версию, размеры разделов и фактические SHA-256 комплекта.", true, w.manifest)
 	add(s, "verify", "Сверить полный комплект с release.json. При успехе вернуть проверенный манифест.", true, w.verify)
@@ -207,4 +208,23 @@ func (w workspace) verify(_ context.Context, in sourceInput) (any, error) {
 		return nil, err
 	}
 	return data.Verify(dir, filepath.Join(w.Root, "release.json"))
+}
+
+type reviewInput struct {
+	From   string `json:"from"`
+	To     string `json:"to"`
+	Offset int    `json:"offset,omitempty"`
+	Limit  int    `json:"limit,omitempty"`
+}
+
+func (w workspace) review(_ context.Context, in reviewInput) (any, error) {
+	from, err := w.IndexPath(in.From)
+	if err != nil {
+		return nil, err
+	}
+	to, err := w.IndexPath(in.To)
+	if err != nil {
+		return nil, err
+	}
+	return data.Review(from, to, in.Offset, in.Limit)
 }
