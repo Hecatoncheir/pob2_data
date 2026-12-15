@@ -23,6 +23,7 @@ const help = `pob2-data — данные Path of Exile 2. Запуск из ко
   verify    [--data data] [--lock release.json]
   manifest  [--data data]                        вывести версии, размеры каталогов и SHA-256
   index     [--data data] --out ПАПКА [--previous]
+  compare-build --from ДО.json --to ПОСЛЕ.json
   review    --from ПАПКА --to ПАПКА [--offset N --limit N]
   compare   --from ПАПКА --to ПАПКА [--section nodes] [--query ТЕКСТ] [--kind ВИД] [--details [--offset N --limit N]]
   pack      [--data data] [--lock release.json] --out ФАЙЛ.zip
@@ -69,6 +70,8 @@ func local(action string, args []string) error {
 		return effects(flags, args)
 	case "search":
 		return search(flags, args)
+	case "compare-build":
+		return compareBuild(flags, args)
 	case "review":
 		return review(flags, args)
 	case "compare":
@@ -224,6 +227,30 @@ func review(flags *flag.FlagSet, args []string) error {
 		return errors.New(help)
 	}
 	result, err := data.Review(*from, *to, offset, limit)
+	if err != nil {
+		return err
+	}
+	return output(result)
+}
+
+func compareBuild(flags *flag.FlagSet, args []string) error {
+	from := flags.String("from", "", "Первый отчёт pob_league_review")
+	to := flags.String("to", "", "Второй отчёт pob_league_review")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if *from == "" || *to == "" || flags.NArg() != 0 {
+		return errors.New(help)
+	}
+	a, err := os.ReadFile(*from)
+	if err != nil {
+		return err
+	}
+	b, err := os.ReadFile(*to)
+	if err != nil {
+		return err
+	}
+	result, err := data.CompareBuild(a, b)
 	if err != nil {
 		return err
 	}

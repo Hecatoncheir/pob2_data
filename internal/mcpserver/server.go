@@ -3,6 +3,7 @@ package mcpserver
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
@@ -96,6 +97,7 @@ func (w workspace) server() *mcp.Server {
 	add(s, "list", "Список доступных индексов, версий и разделов. Для поиска и сравнения используйте их имена.", true, w.list)
 	add(s, "effects", "Сгруппировать свойства пассивов GGG по шаблону и частоте. Включает восхождения и замены.", true, w.effects)
 	add(s, "search", "Поиск по данным GGG, включая неизменённые записи. По умолчанию индекс catalog и 10 результатов. Для продолжения передайте nextOffset как offset.", true, w.search)
+	add(s, "compare_build", "Сравнить два результата pob_league_review для одной сборки, включая список ограничений по этапам. Передавайте содержимое отчётов без XML.", true, compareBuild)
 	add(s, "review", "Новые шаблоны пассивных свойств, ключи действий и изменения таблиц для проверки формул. Это кандидаты на проверку, поддержка в движке не определена.", true, w.review)
 	add(s, "compare", "Сравнить индексы по ID. По умолчанию сводка. При details=true до 10 строк на странице. Следующая страница через nextOffset и offset.", true, w.compare)
 	add(s, "manifest", "Получить версию, размеры разделов и фактические SHA-256 комплекта.", true, w.manifest)
@@ -227,4 +229,21 @@ func (w workspace) review(_ context.Context, in reviewInput) (any, error) {
 		return nil, err
 	}
 	return data.Review(from, to, in.Offset, in.Limit)
+}
+
+type buildInput struct {
+	Before map[string]any `json:"before"`
+	After  map[string]any `json:"after"`
+}
+
+func compareBuild(_ context.Context, in buildInput) (any, error) {
+	before, err := json.Marshal(in.Before)
+	if err != nil {
+		return nil, err
+	}
+	after, err := json.Marshal(in.After)
+	if err != nil {
+		return nil, err
+	}
+	return data.CompareBuild(before, after)
 }
