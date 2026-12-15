@@ -2,7 +2,7 @@
   "version": {
     "league": "Conquerors of Wraeclast",
     "tree": "1.0.0",
-    "client": "27353744"
+    "client": "27398086"
   },
   "sections": {
     "ascendancies": 27,
@@ -18,7 +18,7 @@
   "sha256": {
     "ascendancies": "995a4ace5a3fadc6225f5598190a98f6572d1c54768866a69b930f6d0d49f283",
     "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
-    "gems": "289fc6d78c88dfda8c9099f84238f29eb74adc501886b6bdfa70430309614e20",
+    "gems": "bd99ac0c7da7474afe39af80544a24b0f17f19cfadeb9c6bbccb06cb242cf1b6",
     "items": "64c12a0be32a838e73924d138a6afc1b1dcc7b2eacd8a253b694c49731468c9f",
     "monsters": "b00f6820cea51611ace32346442e444815d005206db62356474e60dbe0c26d4a",
     "nodes": "b128e01cd719fa300de2b219b7af43902951f3707a4559c9d204f0908772d698",

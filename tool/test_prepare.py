@@ -201,3 +201,17 @@ class PreparationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ActionProfileTests(unittest.TestCase):
+    def test_scales_and_roles(self):
+        actions = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())["actions"]
+        rows = [c["root"] for gem in actions.values() for c in gem]
+        self.assertTrue(all(r["kind"] and r["id"] for r in rows))
+        leap, = actions["Metadata/Items/Gems/SkillGemLeapSlam"]
+        self.assertEqual(leap["categories"], [6])
+        self.assertEqual(leap["root"]["kind"], "attack")
+        self.assertGreater(leap["root"]["parts"][0]["damage"]["10"], 0)
+        nova, = actions["Metadata/Items/Gems/SkillGemIceNova"]
+        self.assertEqual(nova["root"]["kind"], "spell")
+        self.assertEqual(nova["root"]["parts"][0]["base"]["1"]["spell_minimum_base_cold_damage"], 6)

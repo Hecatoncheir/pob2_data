@@ -85,7 +85,7 @@ func TestRelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Version.Client != "27353744" || m.Counts["items"] != 1940 || m.Counts["gems"] != 1492 {
+	if m.Version.Client != "27398086" || m.Counts["items"] != 1940 || m.Counts["gems"] != 1492 {
 		t.Fatal(m)
 	}
 	temp := t.TempDir()

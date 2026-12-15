@@ -19,6 +19,22 @@ def compact(**fields):
     return {k: v for k, v in fields.items() if v}
 
 
+def action_kind(tags, support=False):
+    """Роль нужна для выбора расчёта. Все исходные признаки сохраняются отдельно."""
+    if support:
+        return "support"
+    if "Hit" in tags and "Attack" in tags:
+        return "attack"
+    if "Hit" in tags and "Spell" in tags:
+        return "spell"
+    for tag, kind in (("AppliesCurse", "curse"), ("CreatesMinion", "summon"),
+                      ("Meta", "trigger"), ("DamageOverTime", "dot"), ("Buff", "buff"),
+                      ("HasReservation", "reservation"), ("Warcry", "warcry")):
+        if tag in tags:
+            return kind
+    return "action"
+
+
 def build(folder, catalog):
     def table(name, width):
         return Table(read(folder, name + ".datc64"), width)
@@ -38,27 +54,28 @@ def build(folder, catalog):
     use_rows = by_owner(uses)
     quality_rows = by_owner(quality)
 
-    stages = {"HeartOfIcePlayer", "ArcticArmourPlayer"}
-    ongoing = {"ContagionPlayer", "EssenceDrainDotPlayer", "TornadoPlayer"}
-
     def part(key, attack):
-        damage, values = {}, {}
-        name = groups.text(key)
-        if attack or name in stages or name in ongoing:
-            for i in damage_rows[key]:
-                level = levels.get(i, 16)
-                if attack:
-                    damage[level] = 10000 + levels.get(i, 176, "i")
-                extra = pairs(stats, levels, i, 124, 44)
-                if name in ongoing:
-                    extra.update(pairs(stats, levels, i, 92, 28))
-                if extra:
-                    values[level] = extra
+        damage, values, base, critical = {}, {}, {}, {}
+        for i in damage_rows[key]:
+            level = levels.get(i, 16)
+            if attack:
+                damage[level] = 10000 + levels.get(i, 176, "i")
+            fixed = pairs(stats, levels, i, 92, 28)
+            extra = pairs(stats, levels, i, 124, 44)
+            if groups.text(key) in {"ContagionPlayer", "EssenceDrainDotPlayer", "TornadoPlayer"}:
+                extra.update(fixed)
+            if fixed:
+                base[level] = fixed
+            if extra:
+                values[level] = extra
+            chance = levels.get(i, 20, "i")
+            if chance > 0:
+                critical[level] = chance
         return compact(id=groups.text(key), stats=pairs(stats, groups, key, 40, 56),
                        flags=[stats.text(x) for x in groups.array(key, 24)],
-                       damage=damage, values=values)
+                       damage=damage, values=values, base=base, critical=critical)
 
-    def action(key):
+    def action(key, support=False):
         skill = effects.get(key, 80)
         tags = [] if skill >= skills.count else [types.text(i) for i in skills.array(skill, 64)]
         keys = [effects.get(key, 169), *effects.array(key, 185)]
@@ -68,18 +85,21 @@ def build(folder, catalog):
         bonus = {}
         for i in quality_rows[key]:
             bonus.update(pairs(stats, quality, i, 16, 32))
-        return compact(id=effects.text(key), tags=tags, cooldown=charges, quality=bonus,
+        return compact(id=effects.text(key), kind=action_kind(tags, support), tags=tags, cooldown=charges, quality=bonus,
                        parts=[part(k, attack) for k in keys if k < groups.count])
 
-    def chain(row):
-        return compact(root=action(links.get(row, 16)),
+    def chain(row, gem, tabs):
+        return compact(root=action(links.get(row, 16), gem["support"]), categories=tabs,
+                       unused=gem["name"].startswith("[DNT-UNUSED]"),
                        linked=[action(k) for k in links.array(row, 100)])
 
     ids = {base.text(gems.get(i, 0)): i for i in range(gems.count)}
     graph = {}
     for gem in json.loads(catalog.read_bytes())["gems"]:
         key = gem["id"]
-        graph[key] = [chain(j) for j in gems.array(ids[key], 140)]
+        row = ids[key]
+        tabs = gems.array(row, 107)
+        graph[key] = [chain(j, gem, tabs) for j in gems.array(row, 140)]
         if not graph[key]:
             raise ValueError(f"Нет действия у камня {key}")
     keywords = read(folder, "keywordpopups.datc64").decode("utf-16le", errors="ignore")

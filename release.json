@@ -3,7 +3,7 @@
   "version": {
     "league": "Conquerors of Wraeclast",
     "tree": "1.0.0",
-    "client": "27353744"
+    "client": "27398086"
   },
   "previousTree": "0.5.5",
   "counts": {
@@ -18,15 +18,15 @@
     "texts": 5848
   },
   "sha256": {
-    "engine/clientmeta/actions.json": "82837c7c3887cc5d2f91188b6aeb2a0f0c42f5286d329ae965b760f051c9332f",
-    "engine/clientmeta/client.json": "a01fc9703ee403807d0f86f4c8fcc9d43628ab5874ca09b987351b2b1570bc2b",
-    "engine/clientmeta/encounters.json": "9289b1f0616759a8c2b3f2de08ae630a33eb30cf92c4665a0ef8d0cc3fd5ce22",
+    "engine/clientmeta/actions.json": "80b951cdab3b09dd0351cbbf407624b5789e7e66b30ccea522aafa716418e839",
+    "engine/clientmeta/client.json": "e18c1982becff03a8675d6cd77978408372110b78842bfa0cf90d40e320e2556",
+    "engine/clientmeta/encounters.json": "d70efb22309360867345df8da1424bcaf3787e537ac38fdb634388a533198ae6",
     "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
     "engine/native/tree.json.gz": "60008adfb24da1fbf931c0a4867f7e6aa1055ddafa6dbbdab0f31ddb7a82d365",
-    "engine/resistance/client.json": "48bd5a8b33390b3ea7646dd855441617e7798be8483a24e4cd5f7bcbaf888ca3",
-    "engine/resource/client.json": "8e8c263d1f5ce0eaf87cdd9b0c7d109666fb521dc5985b40f739afa3d61d6609",
+    "engine/resistance/client.json": "ba63bf3da3a29a0189b879da3c04ec2ef54396335fb810dc7fe6f0d1cd6401ea",
+    "engine/resource/client.json": "7b3e24069e29db4598d832a111ec938a17642107e1a163ee44895f3dbee45486",
     "ui/client-art.zip": "5aa079de5dd96f3e8f43b4051b5aa10863fc8acd181214b087fc0b9777c6b6b1",
-    "ui/client-data.json": "f42acc521625ab9ad9d026c011b83bde338aebc9212124ac0a0db26de60b4ef1",
+    "ui/client-data.json": "21701019c9822159f3fff5839dda1ac8bf980acafd0e5fa93340e1c2f83d6290",
     "ui/ggg-tree.zip": "1a72711348b6a5aeca1138986e0977194b6f565044fd2a7630b83690616eb0c3",
     "ui/warbringer.webp": "14867bf9a28906dbc29b01a5a2ef09e27303df62386e9ebff2e1bc60d2c1abda"
   }
