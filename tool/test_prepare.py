@@ -8,6 +8,13 @@ import prepare
 
 
 class PreparationTests(unittest.TestCase):
+    def test_runic_ward(self):
+        path = prepare.ROOT / "data/engine/clientmeta/client.json"
+        items = json.loads(path.read_bytes())["items"]
+        ward = {item["id"]: item["runicWard"] for item in items if "runicWard" in item}
+        self.assertEqual(len(ward), 707)
+        self.assertEqual(ward["Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1"], 33)
+
     def test_tables(self):
         tables = prepare.PINS["files"]
         self.assertEqual(len(tables), 46)

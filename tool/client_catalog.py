@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 from pins import checked
 
-# Размеры строк и расположение полей проверялись только для сборки 27398086.
+# Размеры строк и расположение полей проверялись только для сборки 27491293.
 WIDTH = {
     "passiveskills": 500, "ru-passiveskills": 500, "stats": 106,
     "baseitemtypes": 365, "ru-baseitemtypes": 365,

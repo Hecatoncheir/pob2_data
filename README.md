@@ -1,5 +1,7 @@
 # pob2_data
 
+Текущий снимок Conquerors of Wraeclast соответствует клиенту Steam 27491293 (1.0.0c) и дереву GGG 1.0.0. [Обновление данных](docs/UPDATE.md) и [источники](docs/SOURCES.md).
+
 Инструменты для подготовки и сравнения данных Path of Exile 2. Источники — [дерево GGG](https://github.com/grindinggear/poe2-skilltree-export) и локальная копия архивов игры. CLI и MCP работают офлайн с готовыми каталогами.
 
 В [PoB II](https://github.com/Hecatoncheir/pob2_ui) данные уже включены. Отдельно скачивать этот репозиторий для игры или планирования сборок не нужно.

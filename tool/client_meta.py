@@ -1,4 +1,4 @@
-"""Данные персонажа, предметов и базового времени применения из клиента 27398086."""
+"""Данные персонажа, предметов и базового времени применения из клиента 27491293."""
 import hashlib
 import json
 import re
@@ -35,6 +35,8 @@ def equipment(table, base, expected):
     chances = shield_chances(table, base)
     data = {"baseitemtypes": base, "ru-baseitemtypes": table("ru-baseitemtypes", 365),
             "armourtypes": table("armourtypes", 40)}
+    armour = data["armourtypes"]
+    ward = {armour.get(i, 0, "Q"): armour.get(i, 32) for i in range(armour.count)}
     attrs = table("attributerequirements", 28)
     weapons = table("weapontypes", 56)
     requirements = {attrs.get(i, 0): [attrs.get(i, off) for off in (16, 24, 20)]
@@ -50,6 +52,8 @@ def equipment(table, base, expected):
         item = {"id": key}
         if any(requirements.get(row, [])):
             item["requires"] = requirements[row]
+        if ward.get(row):
+            item["runicWard"] = ward[row]
         if row in chances:
             item["block"] = chances.pop(row)
         if row in damage:

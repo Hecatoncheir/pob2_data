@@ -83,6 +83,7 @@
 {"id":"Metadata/Monsters/CrowBell/CrowBellBoss_","data":{"kind":"unique","mods":["MonsterUniqueAct1BonusDropPenalty","MonsterUniqueT2Boss"],"name":"The Crowbell","ru":"Колокольщик"}}
 {"id":"Metadata/Monsters/CyclopsMiniBoss/CyclopsBoss_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Thrax, Cyclops of Trarthus","ru":"Тракс, Циклоп Тератны"}}
 {"id":"Metadata/Monsters/CyclopsMiniBoss/CyclopsBoss_MAP","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Trividon, the One-Eyed","ru":"Тракс, Циклоп Тератны"}}
+{"id":"Metadata/Monsters/CyclopsMiniBoss/CyclopsBoss_STANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Trividon, the One-Eyed","ru":"Trividon, the One-Eyed"}}
 {"id":"Metadata/Monsters/CyclopsSpiderBoss/CyclopsSpiderBoss","data":{"kind":"pinnacle","mods":["MonsterMapBossPinnacle","MonsterMapBossT3","MonsterUniqueT3Boss"],"name":"The Aberration","ru":"Отродье"}}
 {"id":"Metadata/Monsters/DeliriumTangmazu/TangmazuBoss","data":{"kind":"pinnacle","mods":["MonsterMapBossPinnacle","MonsterMapBossT3","MonsterUniqueT3Boss","PinnacleAtlasBoss"],"name":"The Raven Trickster","ru":"Ворон-Плут"}}
 {"id":"Metadata/Monsters/Domerius/LumeriusBoss","data":{"kind":"unique","mods":["MonsterNoDrops","MonsterUniqueT3Boss"],"name":"Lumerius, the Saviour","ru":"Люмерий, Спаситель"}}
@@ -92,10 +93,12 @@
 {"id":"Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_","data":{"kind":"unique","mods":["EndgameBossIgniteShockBonus","ImmuneToKnockback","MonsterUniqueT3Boss"],"name":"Doryani's Triumph","ru":"Триумф Дориани"}}
 {"id":"Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_Invasion","data":{"kind":"unique","mods":["EndgameBossIgniteShockBonus","ImmuneToKnockback","MonsterUniqueT3Boss"],"name":"Doryani's Triumph","ru":"Триумф Дориани"}}
 {"id":"Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Armando, the Showman","ru":"Армандо, хозяин балагана"}}
-{"id":"Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Valentino, the Bohemian","ru":"Valentino, the Bohemian"}}
+{"id":"Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Valentino, the Bohemian","ru":"Valentino, the Bohemian"}}
+{"id":"Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossSTANDALONE_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Valentino, the Bohemian","ru":"Valentino, the Bohemian"}}
 {"id":"Metadata/Monsters/EssiePaulius/EssiePaulius_Paulius","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Paulius, Protector of the Nine","ru":"Паулиус, Защитник Девяти"}}
 {"id":"Metadata/Monsters/EssiePaulius/EssiePaulius_PauliusMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Mortin, the Sworn Guardian","ru":"Mortin, the Sworn Guardian"}}
-{"id":"Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Remius, Auria's Chosen Son","ru":"Remius, Auria's Chosen Son"}}
+{"id":"Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Remius, Auria's Chosen Son","ru":"Remius, Auria's Chosen Son"}}
+{"id":"Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Remius, Auria's Chosen Son","ru":"Remius, Auria's Chosen Son"}}
 {"id":"Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossSanctified","data":{"kind":"unique","mods":["CleansedBossOnlyCurrencyDrops","MonsterUniqueT2Boss"],"name":"The Immured Fury","ru":"Замурованная ярость"}}
 {"id":"Metadata/Monsters/FallenGodMiniboss/FallenGodMiniboss_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Phanos, Last Disciple of Auria","ru":"Фанос, последний апостол Аурии"}}
 {"id":"Metadata/Monsters/FaridunOlroth/FaridunOlrothClone","data":{"kind":"unique","mods":["MonsterUniqueT3Boss"],"name":"Azmadi, the Faridun Prince","ru":"Азмади, фаридунский принц"}}
@@ -108,7 +111,7 @@
 {"id":"Metadata/Monsters/ForsakenSon/FrozenOneBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Veynar, the Frostbane","ru":"Вейнар, Морозная погибель"}}
 {"id":"Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Veynar, the Frostbane","ru":"Вейнар, Морозная погибель"}}
 {"id":"Metadata/Monsters/GemlingPetMiniboss/GemlingBoss","data":{"kind":"unique","mods":["GemlingBossLifeLeechAgainstBleedingEnemies","GemlingBossRageWhenHit","MonsterBleedOnHitChance","MonsterUniqueT2Boss"],"name":"Siro, the Tortured Beast","ru":"Сайро, истерзанный зверь"}}
-{"id":"Metadata/Monsters/GemlingPetMiniboss/GemlingBossMAP_","data":{"kind":"mapBoss","mods":["GemlingBossLifeLeechAgainstBleedingEnemies","GemlingBossRageWhenHit","MonsterBleedOnHitChance","MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Netor, the Gem-Crusted","ru":"Трайтор, инкрустированный демон"}}
+{"id":"Metadata/Monsters/GemlingPetMiniboss/GemlingBossMAP_","data":{"kind":"unique","mods":["GemlingBossLifeLeechAgainstBleedingEnemies","GemlingBossRageWhenHit","MonsterBleedOnHitChance","MonsterUniqueT2Boss"],"name":"Netor, the Gem-Crusted","ru":"Трайтор, инкрустированный демон"}}
 {"id":"Metadata/Monsters/GemlingPetMiniboss/GemlingBossSTANDALONE","data":{"kind":"unique","mods":["GemlingBossLifeLeechAgainstBleedingEnemies","GemlingBossRageWhenHit","MonsterBleedOnHitChance","MonsterUniqueT2Boss"],"name":"Netor, the Gem-Crusted","ru":"Трайтор, инкрустированный демон"}}
 {"id":"Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossCampaignSTANDALONE","data":{"kind":"unique","mods":["LargeBossLightStunThreshold","MonsterUniqueT2Boss"],"name":"Tor Gul, the Defiler","ru":"Тор Гул, Осквернитель"}}
 {"id":"Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossMap","data":{"kind":"mapBoss","mods":["LargeBossLightStunThreshold","MonsterUniqueT2Boss"],"name":"Zar Wali, the Bone Tyrant","ru":"Зар Уали, костяной тиран"}}
@@ -202,9 +205,10 @@
 {"id":"Metadata/Monsters/MastodonBoss/MastodonBossMAP","data":{"kind":"unique","mods":["MonsterReducedFlaskCharges50Percent","MonsterUniqueT2Boss"],"name":"The Bone Colossus","ru":"Костяной колосс"}}
 {"id":"Metadata/Monsters/MastodonBoss/MastodonBossSTANDALONE","data":{"kind":"unique","mods":["MonsterReducedFlaskCharges50Percent","MonsterUniqueT2Boss"],"name":"The Bone Colossus","ru":"Костяной колосс"}}
 {"id":"Metadata/Monsters/MidWifeandBaby/Midwife/MidwifeBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Ursea, Matron of the Slumborn","ru":"Урсея, матрона трущоб"}}
-{"id":"Metadata/Monsters/MidWifeandBaby/Midwife/MidwifeBossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Margot, the Castrator","ru":"Урсея, матрона трущоб"}}
+{"id":"Metadata/Monsters/MidWifeandBaby/Midwife/MidwifeBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Margot, the Castrator","ru":"Урсея, матрона трущоб"}}
 {"id":"Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Profane Colossus","ru":"Нечестивый колосс"}}
-{"id":"Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"The Heinous Violation","ru":"The Heinous Violation"}}
+{"id":"Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Heinous Violation","ru":"The Heinous Violation"}}
+{"id":"Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Heinous Violation","ru":"The Heinous Violation"}}
 {"id":"Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHead","data":{"kind":"unique","mods":["MonsterReducedFlaskCharges50Percent","MonsterUniqueT2Boss"],"name":"Anundr, the Sandworm","ru":"Анундр, песчаный червь"}}
 {"id":"Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMAP_","data":{"kind":"unique","mods":["MonsterReducedFlaskCharges50Percent","MonsterUniqueT2Boss"],"name":"Anundr, the Sandworm","ru":"Анундр, песчаный червь"}}
 {"id":"Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion","data":{"kind":"unique","mods":["MonsterUniqueT2Boss","TamedMonsterPoisonMagnitude"],"name":"Anundr, the Sandworm","ru":"Анундр, песчаный червь"}}
@@ -242,7 +246,8 @@
 {"id":"Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMaleSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT3Boss"],"name":"Phyx, Sentinel of the Spark","ru":"Фикс, хранитель Искры"}}
 {"id":"Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMale__","data":{"kind":"unique","mods":["MonsterUniqueT3Boss"],"name":"Phyx, Sentinel of the Spark","ru":"Фикс, хранитель Искры"}}
 {"id":"Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBoss","data":{"kind":"unique","mods":["MonsterIgnoreActorScaleFromStats","MonsterUniqueT2Boss"],"name":"Blighted Revulsion","ru":"Раздутое омерзение"}}
-{"id":"Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBossMAP_","data":{"kind":"mapBoss","mods":["MonsterIgnoreActorScaleFromStats","MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Ravaging Blightfiend","ru":"Ravaging Blightfiend"}}
+{"id":"Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBossMAP_","data":{"kind":"unique","mods":["MonsterIgnoreActorScaleFromStats","MonsterUniqueT2Boss"],"name":"Ravaging Blightfiend","ru":"Ravaging Blightfiend"}}
+{"id":"Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBossSTANDALONE","data":{"kind":"unique","mods":["MonsterIgnoreActorScaleFromStats","MonsterUniqueT2Boss"],"name":"Ravaging Blightfiend","ru":"Ravaging Blightfiend"}}
 {"id":"Metadata/Monsters/PrisonerBoss/PrisonerBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Prisoner","ru":"Узник"}}
 {"id":"Metadata/Monsters/PrisonerBoss/PrisonerBossCampaignSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Prisoner","ru":"Узник"}}
 {"id":"Metadata/Monsters/PrisonerBoss/PrisonerBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Shackled Horror","ru":"Ужас в оковах"}}
@@ -255,8 +260,9 @@
 {"id":"Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Yaota, the Loathsome","ru":"Йаота Омерзительная"}}
 {"id":"Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONEExpedition","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Yaota, the Loathsome","ru":"Йаота Омерзительная"}}
 {"id":"Metadata/Monsters/QueenOfFilth/QueenofFilfthBoss_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Queen of Filth","ru":"Царица мерзости"}}
-{"id":"Metadata/Monsters/RatKing/RatKing","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Vermin Lord","ru":"Повелитель грызунов"}}
-{"id":"Metadata/Monsters/RatKing/RatKingMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"The Rabid King","ru":"Повелитель грызунов"}}
+{"id":"Metadata/Monsters/RatKing/RatKing","data":{"kind":"unique","mods":["MonsterCannotBeKnockedBack","MonsterUniqueT2Boss"],"name":"The Vermin Lord","ru":"Повелитель грызунов"}}
+{"id":"Metadata/Monsters/RatKing/RatKingMAP_","data":{"kind":"unique","mods":["MonsterCannotBeKnockedBack","MonsterUniqueT2Boss"],"name":"The Rabid King","ru":"Повелитель грызунов"}}
+{"id":"Metadata/Monsters/RatKing/RatKingSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"The Rabid King","ru":"The Rabid King"}}
 {"id":"Metadata/Monsters/ReaperBoss/EzomyteReaperBossMAP","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Thariel, the Umbral Wraith","ru":"Тариэль, Наваждение теней"}}
 {"id":"Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Thariel, the Umbral Wraith","ru":"Тариэль, Наваждение теней"}}
 {"id":"Metadata/Monsters/RitualWendigo/RitualWendigoBoss","data":{"kind":"pinnacle","mods":["MonsterMapBossPinnacle","MonsterMapBossT3","MonsterUniqueT3Boss"],"name":"The Bodach","ru":"Бодах"}}
@@ -288,11 +294,13 @@
 {"id":"Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Aurelian, the Grand Adjudicator","ru":"Аурелиан, Старший судья"}}
 {"id":"Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Aurelian, the Grand Adjudicator","ru":"Аурелиан, Старший судья"}}
 {"id":"Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Odyg, the Watch Sergeant","ru":"Одиг, сержант дозора"}}
-{"id":"Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Raynor, the Subjugator","ru":"Одиг, сержант дозора"}}
+{"id":"Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Raynor, the Subjugator","ru":"Одиг, сержант дозора"}}
 {"id":"Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/TwilightOrderTenderizer","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Magnus, Gavel of the Saviour","ru":"Магнус, Молот Спасителя"}}
 {"id":"Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/TwilightOrderTenderizerMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Ultor, Reckoning's Hammer","ru":"Магнус, Молот Спасителя"}}
+{"id":"Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/TwilightOrderTenderizerSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Ultor, Reckoning's Hammer","ru":"Ultor, Reckoning's Hammer"}}
 {"id":"Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Nero, Pontifex of Utopia","ru":"Нерон, понтифик Утопии"}}
-{"id":"Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBossMAP_","data":{"kind":"mapBoss","mods":["MonsterMapBossT2","MonsterUniqueT2Boss"],"name":"Acheron, Priest of the Damned","ru":"Acheron, Priest of the Damned"}}
+{"id":"Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBossMAP_","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Acheron, Priest of the Damned","ru":"Acheron, Priest of the Damned"}}
+{"id":"Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Acheron, Priest of the Damned","ru":"Acheron, Priest of the Damned"}}
 {"id":"Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBoss","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Torvian, Hand of the Saviour","ru":"Торвиан, Длань Спасителя"}}
 {"id":"Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossMap","data":{"kind":"mapBoss","mods":["MonsterUniqueT2Boss"],"name":"Brakkus, the Juggernaut","ru":"Браккус, Сметающий"}}
 {"id":"Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE","data":{"kind":"unique","mods":["MonsterUniqueT2Boss"],"name":"Brakkus, the Juggernaut","ru":"Браккус, Сметающий"}}

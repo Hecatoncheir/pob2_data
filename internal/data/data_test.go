@@ -85,7 +85,7 @@ func TestRelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Version.Client != "27398086" || m.Counts["items"] != 1940 || m.Counts["gems"] != 1492 {
+	if m.Version.Client != "27491293" || m.Counts["items"] != 1940 || m.Counts["gems"] != 1492 {
 		t.Fatal(m)
 	}
 	temp := t.TempDir()
@@ -166,7 +166,7 @@ func TestMonsterCatalog(t *testing.T) {
 	}
 	key := "Metadata/Monsters/Breach/BreachOverseerBoss/ItThatReturned"
 	entry, ok := c["monsters"][key].(map[string]any)
-	if !ok || entry["kind"] != "pinnacle" || entry["ru"] == "" || len(c["monsters"]) != 346 {
+	if !ok || entry["kind"] != "pinnacle" || entry["ru"] == "" || len(c["monsters"]) != 354 {
 		t.Fatal(entry)
 	}
 }
