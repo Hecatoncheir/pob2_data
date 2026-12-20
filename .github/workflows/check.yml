@@ -2,6 +2,7 @@ name: Проверка данных GGG
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
@@ -43,10 +44,11 @@ jobs:
           fi
           ./pob2-data compare --from "$base" --to catalog > comparison.json
           ./pob2-data review --from "$base" --to catalog > review.json
-          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
-          cat comparison.json >> "$GITHUB_STEP_SUMMARY"
-          cat review.json >> "$GITHUB_STEP_SUMMARY"
-          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo '~~~json'
+            cat comparison.json review.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Создать проверенный комплект
         run: ./pob2-data pack --out pob2-data.zip
       - uses: actions/upload-artifact@v7.0.2
@@ -59,3 +61,48 @@ jobs:
             pob2-data.zip
           retention-days: 7
           compression-level: 0
+      - name: Собрать CLI и сервер MCP для трёх платформ
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          mkdir release-files
+          mv pob2-data.zip comparison.json review.json release-files/
+          tar -czf release-files/pob2-data-catalog.tar.gz data catalog history docs sources.json release.json README.md LICENSE
+          mkdir "$RUNNER_TEMP/kit"
+          tar -xzf release-files/pob2-data-catalog.tar.gz -C "$RUNNER_TEMP/kit"
+          (cd "$RUNNER_TEMP/kit" && "$GITHUB_WORKSPACE/pob2-data" verify)
+          GOOS=linux GOARCH=amd64 go build -trimpath -o release-files/pob2-data-linux-x64 ./cmd/pob2-data
+          GOOS=windows GOARCH=amd64 go build -trimpath -o release-files/pob2-data-windows-x64.exe ./cmd/pob2-data
+          GOOS=darwin GOARCH=arm64 go build -trimpath -o release-files/pob2-data-macos-arm64 ./cmd/pob2-data
+          release-files/pob2-data-linux-x64 verify
+          cd release-files
+          for file in *; do sha256sum "$file" > "$file.sha256"; done
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: checked-data
+          path: release-files/
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: release-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: checked-data
+          path: release-files
+      - name: Опубликовать данные, отчёты и утилиты
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tool/tag_release.py
