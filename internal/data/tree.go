@@ -25,10 +25,10 @@ type Passive struct {
 
 type node struct {
 	Passive
-	Kind, Branch string
-	Edges        []int
-	Free, Locked bool
-	Parent       int
+	Kind, Branch, QuestFlag string
+	Edges, Requires         []int
+	Free, Locked            bool
+	Parent                  int
 }
 
 type character struct {
@@ -83,6 +83,12 @@ func (g *Graph) positions(c Catalog) error {
 			return fmt.Errorf("неверная позиция или родитель %s", v.ID)
 		}
 		entry := record{"passive": v.Passive, "index": index, "kind": v.Kind, "branch": v.Branch, "free": v.Free, "locked": v.Locked, "links": links, "parent": parent}
+		if len(v.Requires) > 0 {
+			entry["requires"] = v.Requires
+		}
+		if v.QuestFlag != "" {
+			entry["questFlag"] = v.QuestFlag
+		}
 		if err := c["nodes"].put(v.ID, entry); err != nil {
 			return err
 		}

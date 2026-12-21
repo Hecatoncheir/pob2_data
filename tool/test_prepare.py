@@ -17,7 +17,7 @@ class PreparationTests(unittest.TestCase):
 
     def test_tables(self):
         tables = prepare.PINS["files"]
-        self.assertEqual(len(tables), 46)
+        self.assertEqual(len(tables), 47)
         name = "ru-passiveskills.datc64"
         self.assertIn(name, tables)
         self.assertEqual(prepare.table_path(name), "data/balance/russian/passiveskills.datc64")
@@ -190,12 +190,37 @@ class PreparationTests(unittest.TestCase):
         data = prepare.ROOT / "data"
         with ZipFile(data / "ui/ggg-tree.zip") as archive:
             source = archive.read(f"poe2-skilltree-export-{prepare.TREE['version']}/data.json")
-        actual = prepare.tree_bytes(source, prepare.TREE)
+        flags = {"34567": "ChayulaAlternateSkin", "60251": "ChayulaAlternateSkin",
+                 "30100": "AscendancyHuntress3HiddenNotableUnlocked",
+                 "38813": "AscendancyHuntress3HiddenNotableUnlocked"}
+        graph = prepare.native_tree.build(json.loads(source), flags=flags)
+        actual = prepare.encode(graph)
+        with self.assertRaisesRegex(ValueError, "условия открытия"):
+            prepare.tree_bytes(source, prepare.TREE)
         expected = (data / "engine/native/tree.json.gz").read_bytes()
         # Версии zlib могут давать разные байты при одном и том же графе.
-        self.assertEqual(gzip.decompress(actual), gzip.decompress(expected))
+        self.assertEqual(actual, gzip.decompress(expected))
         with self.assertRaises(ValueError):
             prepare.tree_bytes(source + b" ", prepare.TREE)
+
+    def test_hidden_passives(self):
+        class Skills:
+            def index(self):
+                return {"test": 0}
+
+            def get(self, row, offset, fmt):
+                return {48: 17, 359: 1, 439: 0}[offset]
+
+        class Quests:
+            count = 1
+
+            def text(self, row):
+                return "Unlock"
+
+        flags = prepare.native_tree.quest_flags
+        self.assertEqual(flags({"17": {"id": "test"}}, Skills(), Quests()), {"17": "Unlock"})
+        with self.assertRaisesRegex(ValueError, "расходятся"):
+            flags({"18": {"id": "test"}}, Skills(), Quests())
 
     def test_art(self):
         with ZipFile(prepare.ROOT / "data/ui/client-art.zip") as archive:

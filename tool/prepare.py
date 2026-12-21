@@ -59,11 +59,15 @@ def encode(data, *, ascii_only=False, indent=None):
     return text.encode("utf-8")
 
 
-def tree_bytes(source, tree):
+def tree_bytes(source, tree, *, tables=None):
     version, digest = tree["version"], tree["dataSHA256"]
     if hashlib.sha256(source).hexdigest() != digest:
         raise ValueError(f"Не совпала контрольная сумма дерева GGG {version}")
-    raw = encode(native_tree.build(json.loads(source), version))
+    export = json.loads(source)
+    flags = native_tree.quest_flags(export["nodes"], *tables) if tables else {}
+    if tree == TREE and not flags:
+        raise ValueError("Для текущего дерева нужны условия открытия из таблиц клиента")
+    raw = encode(native_tree.build(export, version, flags=flags))
     return gzip.compress(raw, compresslevel=9, mtime=0)
 
 
@@ -112,7 +116,8 @@ def prepare_client(folder, archive, engine, ui):
     }
     for key, raw in result.items():
         (engine / key).mkdir()
-        (engine / key / "client.json").write_bytes(raw + b"\n")
+        # Отпечаток clientmeta вычисляется по компактному JSON без перевода строки.
+        (engine / key / "client.json").write_bytes(raw if key == "clientmeta" else raw + b"\n")
     (engine / "clientmeta/actions.json").write_bytes(encode(client_actions.build(folder, catalog)) + b"\n")
     (engine / "clientmeta/encounters.json").write_bytes(encode(client_encounters.build(folder)) + b"\n")
 
@@ -129,7 +134,9 @@ def prepare(args, folder):
         raise ValueError("Изменился архив дерева GGG")
     with ZipFile(ui / "ggg-tree.zip") as export:
         ggg = export.read(f"poe2-skilltree-export-{TREE['version']}/data.json")
-    (native / "tree.json.gz").write_bytes(tree_bytes(ggg, TREE))
+    tables = (client_catalog.Table((folder / "passiveskills.datc64").read_bytes(), 500),
+              client_catalog.Table((folder / "questflags.datc64").read_bytes(), 12))
+    (native / "tree.json.gz").write_bytes(tree_bytes(ggg, TREE, tables=tables))
     previous = native / "previous.json.gz"
     if args.previous:
         previous.write_bytes(tree_bytes(args.previous.read_bytes(), PREVIOUS))

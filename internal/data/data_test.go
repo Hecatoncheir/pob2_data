@@ -21,7 +21,7 @@ func TestOfficialComparison(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Total != 2074 || r.Sections["nodes"] != (counts{540, 111, 1248}) || len(r.Sections) != 4 || len(r.Skipped) != 5 || len(r.Entries) > 0 {
+	if r.Total != 2093 || r.Sections["nodes"] != (counts{555, 111, 1252}) || len(r.Sections) != 4 || len(r.Skipped) != 5 || len(r.Entries) > 0 {
 		t.Fatal(r)
 	}
 	if _, err = Compare("../../history/0.5.5", "../../catalog", Options{Section: "gems"}); err == nil {

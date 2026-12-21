@@ -12,7 +12,7 @@ func TestSearchPages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if a.Total != 4773 || len(a.Entries) != 7 || a.NextOffset != 7 {
+	if a.Total != 4788 || len(a.Entries) != 7 || a.NextOffset != 7 {
 		t.Fatal(a.Total, a.NextOffset)
 	}
 	opts.Offset = a.NextOffset
@@ -20,7 +20,7 @@ func TestSearchPages(t *testing.T) {
 	if err != nil || b.NextOffset != 14 || b.Entries[0].ID <= a.Entries[6].ID {
 		t.Fatal(err)
 	}
-	opts.Offset = 4772
+	opts.Offset = a.Total - 1
 	last, err := Search("../../catalog", opts)
 	if err != nil || len(last.Entries) != 1 || last.NextOffset != 0 {
 		t.Fatal(err)

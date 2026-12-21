@@ -95,7 +95,11 @@ def ascendancies(tree, directory):
 
 
 def translations(t, tree, directory):
-    texts = stat_text(directory, build(tree))
+    graph = build(tree)
+    for key, node in tree["nodes"].items():
+        if node.get("unlockConstraint", {}).get("ascendancy") == "Druid1" and not node.get("isMastery"):
+            graph["nodes"][key] = {"lines": [plain(line) for line in node["stats"]]}
+    texts = stat_text(directory, graph)
     en, ru = t["passiveskills"], t["ru-passiveskills"]
     index = ru.index()
     for i in range(en.count):

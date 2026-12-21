@@ -12,21 +12,21 @@
     "gems": 1492,
     "items": 1940,
     "monsters": 354,
-    "nodes": 4773,
+    "nodes": 4788,
     "overrides": 234,
     "rules": 28,
-    "texts": 5848
+    "texts": 5973
   },
   "sha256": {
     "engine/clientmeta/actions.json": "56cfae1ac9fd345f99a923980d9393504045946303f43f86304e4fa7d6e96d6d",
-    "engine/clientmeta/client.json": "3116d5ebcb6fa8ae86a66fdac55af4ad6e249cf09502d9769d1006b480493fc3",
+    "engine/clientmeta/client.json": "ad1ef8d129f8276b1929fae84231451446f7549097583109e648c002c5134017",
     "engine/clientmeta/encounters.json": "f4d51ef80329973cd3aa6e59613c80921d0e971990c99db4644db0a2411fea86",
     "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
-    "engine/native/tree.json.gz": "60008adfb24da1fbf931c0a4867f7e6aa1055ddafa6dbbdab0f31ddb7a82d365",
+    "engine/native/tree.json.gz": "e9e47f13b9dbf94a3f049ea0d70849c2ea13e1be2e9da1d5e9d4e3d65fb232e5",
     "engine/resistance/client.json": "02604049405cbdb36b9794b89c7a438ed57baea41a6d6ef8a3de96d9e6dcef5a",
     "engine/resource/client.json": "469628eb6b36f0dc1e0441cd1950c47fc663c126042b31c0c72819edd6370ae7",
     "ui/client-art.zip": "5aa079de5dd96f3e8f43b4051b5aa10863fc8acd181214b087fc0b9777c6b6b1",
-    "ui/client-data.json": "1be08b9d766b89b5a65bc0fa9c3c6ee7dc9b5a535347264d621562d20e4ab0cf",
+    "ui/client-data.json": "e9e67d58104c08530f6c5e7fb737e8a1ebbe40d6f17bff48d1ff5d451ebde1a2",
     "ui/ggg-tree.zip": "1a72711348b6a5aeca1138986e0977194b6f565044fd2a7630b83690616eb0c3",
     "ui/warbringer.webp": "14867bf9a28906dbc29b01a5a2ef09e27303df62386e9ebff2e1bc60d2c1abda"
   }
