@@ -14,6 +14,7 @@
 {"id":"+1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet","data":"+1 к уклонению за каждые 1 энергетического щита на надетом шлеме"}
 {"id":"+1 to Level of all Chaos Skills","data":"+1 к уровню всех камней умений хаоса"}
 {"id":"+1 to Level of all Cold Skills","data":"+1 к уровню всех камней умений холода"}
+{"id":"+1 to Level of all Fire Skills","data":"+1 к уровню всех камней умений огня"}
 {"id":"+1 to Level of all Trap Skills","data":"+1 к уровню всех умений ловушек"}
 {"id":"+1 to Maximum Endurance Charges","data":"+1 к максимуму зарядов выносливости"}
 {"id":"+1 to Maximum Energy Shield per 12 Item Evasion on Equipped Body Armour","data":"+1 к максимуму энергетического щита за каждые 12 уклонения на надетом нательном доспехе"}
@@ -38,7 +39,7 @@
 {"id":"+1% to Maximum Lightning Resistance","data":"+1% к максимальному сопротивлению молнии"}
 {"id":"+1% to Maximum Lightning Resistance per 3 Green Support Gems Socketed","data":"+1% к максимуму сопротивления молнии за каждые 3 размещенных где-либо зеленых камня поддержки"}
 {"id":"+1% to Maximum Lightning Resistance while Shapeshifted","data":"+1% к максимальному сопротивлению молнии будучи превращенным"}
-{"id":"+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently","data":"+1% к максимальному сопротивлению кажной стихии, урон от ударов которой вы недавно получали"}
+{"id":"+1% to all Maximum Elemental Resistances","data":"+1% к максимуму сопротивлений всем стихиям"}
 {"id":"+10 to Armour","data":"+10 к броне"}
 {"id":"+10 to Dexterity","data":"+10 к ловкости"}
 {"id":"+10 to Intelligence","data":"+10 к интеллекту"}
@@ -66,6 +67,7 @@
 {"id":"+15 to Maximum Rage","data":"+15 к максимуму свирепости"}
 {"id":"+15 to Strength","data":"+15 к силе"}
 {"id":"+15 to maximum Energy Shield","data":"+15 к максимуму энергетического щита"}
+{"id":"+15% Surpassing chance to Pierce a target","data":"+15% к превосходящему шансу пронзить врага"}
 {"id":"+15% of Armour also applies to Cold Damage","data":"+15% брони также применяется к получаемому урону от холода"}
 {"id":"+15% of Armour also applies to Elemental Damage","data":"+15% брони также применяется к получаемому урону от стихий"}
 {"id":"+15% of Armour also applies to Fire Damage","data":"+15% брони также применяется к получаемому урону от огня"}
@@ -82,6 +84,7 @@
 {"id":"+2% to Maximum Fire Resistance if you have at least 5 Red Support Gems Socketed","data":"+2% к максимальному сопротивлению огню, если у вас размещено как минимум 5 красных камней поддержки"}
 {"id":"+2% to Maximum Fire Resistance while Ignited","data":"+2% к максимальному сопротивлению огню будучи подожженным"}
 {"id":"+2% to Maximum Lightning Resistance if you have at least 5 Green Support Gems Socketed","data":"+2% к максимальному сопротивлению молнии, если у вас размещено как минимум 5 зеленых камней поддержки"}
+{"id":"+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently","data":"+2% к максимальному сопротивлению кажной стихии, урон от ударов которой вы недавно получали"}
 {"id":"+2% to Quality of all Skills","data":"+2% к качеству всех умений"}
 {"id":"+2% to maximum Block chance","data":"+2% к максимуму шанса блока"}
 {"id":"+20 to Armour","data":"+20 к броне"}
@@ -107,6 +110,7 @@
 {"id":"+30 to Accuracy Rating","data":"+30 к меткости"}
 {"id":"+30 to Evasion Rating","data":"+30 к уклонению"}
 {"id":"+30 to maximum Mana","data":"+30 к максимуму маны"}
+{"id":"+30% Surpassing chance to Pierce a target","data":"+30% к превосходящему шансу пронзить врага"}
 {"id":"+30% of Armour also applies to Cold Damage","data":"+30% брони также применяется к получаемому урону от холода"}
 {"id":"+30% of Armour also applies to Elemental Damage","data":"+30% брони также применяется к получаемому урону от стихий"}
 {"id":"+30% of Armour also applies to Fire Damage","data":"+30% брони также применяется к получаемому урону от огня"}
@@ -134,6 +138,7 @@
 {"id":"+5% to Fire Resistance","data":"+5% к сопротивлению огню"}
 {"id":"+5% to Lightning Resistance","data":"+5% к сопротивлению молнии"}
 {"id":"+5% to all Elemental Resistances","data":"+5% к сопротивлению всем стихиям"}
+{"id":"+50% Surpassing chance to Pierce a target","data":"+50% к превосходящему шансу пронзить врага"}
 {"id":"+500 to Armour while Frozen","data":"+500 к броне пока вы заморожены"}
 {"id":"+6% of Armour also applies to Elemental Damage","data":"+6% брони также применяется к получаемому урону от стихий"}
 {"id":"+6% to Thorns Critical Hit Chance","data":"+6% к шансу критического удара шипами"}
@@ -162,6 +167,8 @@
 {"id":"...and I Shall Rage","data":"...и я буду бушевать"}
 {"id":"...and Protect me from Harm","data":"...и защити меня от зла"}
 {"id":"...and Scatter Them to the Winds","data":"...и разметай их по ветру"}
+{"id":"1% Increased Blind Effect per Darkness spent in the last 8 seconds up to 30%","data":"1% усиление эффекта ослепления за каждую единицу тьмы, потраченную за последние 8 секунд, вплоть до 30%"}
+{"id":"1% Increased Chaos Damage per Darkness spent in the last 8 seconds up to 30%","data":"1% увеличение урона хаосом за каждую единицу тьмы, потраченную за последние 8 секунд, вплоть до 30%"}
 {"id":"1% increased Attack Speed per 20 Dexterity, up to a maximum of 12%","data":"1% повышение скорости атаки за каждые 20 ловкости, вплоть до максимума в 12%"}
 {"id":"1% increased Damage per 1% Chance to Block","data":"1% увеличение урона за каждый 1% шанса блокировать урон"}
 {"id":"1% increased Damage per 15 Strength","data":"1% увеличение урона за каждые 15 силы"}
@@ -172,8 +179,8 @@
 {"id":"10 Life gained when you Block","data":"Дает 10 здоровья, когда вы блокируете удар"}
 {"id":"10% Chance to build an additional Combo on Hit","data":"10% шанс набрать дополнительное комбо при нанесении удара"}
 {"id":"10% Surpassing Chance to create an additional Fissure","data":"10% к превосходящему шансу создать дополнительную расселину"}
-{"id":"10% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock","data":"Умения мощных ударов, используемые вами будучи превращенным, с 10% превосходящим шансом могут вызвать остаточную волну"}
-{"id":"10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"10% у превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
+{"id":"10% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock","data":"Умения мощных ударов, используемые вами будучи превращенным, с 10% превосходящим шансом могут вызвать дополнительную остаточную волну"}
+{"id":"10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"10% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
 {"id":"10% chance for Attacks to Maim on Hit against Bleeding Enemies","data":"10% шанс изувечить атаками при нанесении удара по истекающим кровью врагам"}
 {"id":"10% chance for Flasks you use to not consume Charges","data":"10% шанс сохранить заряды флаконов при их использовании"}
 {"id":"10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps","data":"Ваши ловушки с 10% шансом за каждое состояние на убитом вами враге могут получить заряд"}
@@ -231,6 +238,7 @@
 {"id":"10% increased Cost Efficiency of Attacks","data":"10% увеличение эффективности расхода ресурсов атаками"}
 {"id":"10% increased Critical Damage Bonus","data":"10% увеличение бонуса к критическому урону"}
 {"id":"10% increased Critical Damage Bonus against Stunned Enemies","data":"10% увеличение бонуса критического урона по оглушенным врагам"}
+{"id":"10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%","data":"10% увеличение бонуса к критическому урону за каждого врага, пригвожденного вами за последние 8 секунд, вплоть до 50%"}
 {"id":"10% increased Critical Hit Chance against targets that are on Low Life","data":"10% увеличение шанса критического удара по целям с малым количеством здоровья"}
 {"id":"10% increased Curse Magnitudes","data":"10% увеличение силы проклятий"}
 {"id":"10% increased Damage","data":"10% увеличение урона"}
@@ -349,11 +357,13 @@
 {"id":"10% reduced Energy Shield Recharge Rate","data":"10% снижение скорости перезарядки энергетического щита"}
 {"id":"10% reduced Flask Charges used from Mana Flasks","data":"10% уменьшение количества используемых зарядов флакона при использовании флаконов маны"}
 {"id":"10% reduced Magnitude of Ignite on you","data":"10% ослабление эффекта поджога на вас"}
+{"id":"10% reduced Movement Speed Penalty while Blocking","data":"10% снижение скорости передвижения при блокировании"}
 {"id":"10% reduced Movement Speed Penalty while Readied","data":"10% уменьшение штрафа к скорости передвижения с оружием наизготовку"}
 {"id":"10% reduced Projectile Speed","data":"10% снижение скорости снарядов"}
 {"id":"10% reduced Projectile Speed for Spell Skills","data":"10% снижение скорости снарядов для умений чар"}
 {"id":"10% reduced Slowing Potency of Debuffs on You","data":"10% ослабление влияния замедления от отрицательных эффектов на вас"}
 {"id":"10% reduced Spell Area Damage","data":"10% уменьшение урона от чар по области"}
+{"id":"10% reduced Trap Detonation Time","data":"10% уменьшение времени детонации ловушки"}
 {"id":"10% reduced additional Life Loss from Corrupted Blood","data":"10% уменьшение дополнительной кровопотери от оскверненной крови"}
 {"id":"10% reduced duration of Ailments on you","data":"10% уменьшение длительности состояний на вас"}
 {"id":"10% reduced effect of Curses on you","data":"10% ослабление эффекта проклятий на вас"}
@@ -470,8 +480,8 @@
 {"id":"14% increased Mana Regeneration Rate","data":"14% повышение скорости регенерации маны"}
 {"id":"15% Surpassing Chance to create an additional Fissure","data":"15% к превосходящему шансу создать дополнительную расселину"}
 {"id":"15% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill","data":"15% к превосходящему шансу получить заряд Кукловода, когда вы используете умение-приказ"}
-{"id":"15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock","data":"Умения мощных ударов, используемые вами будучи превращенным, с 15% превосходящим шансом могут вызвать остаточную волну"}
-{"id":"15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"15% у превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
+{"id":"15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock","data":"Умения мощных ударов, используемые вами будучи превращенным, с 15% превосходящим шансом могут вызвать дополнительную остаточную волну"}
+{"id":"15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"15% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
 {"id":"15% Surpassing chance to extract an additional Impale","data":"15% к превосходящему шансу извлечь дополнительный Прокол"}
 {"id":"15% chance for Remnants you create to grant their effects twice","data":"15% для создаваемых вами сгустков дважды даровать их эффект"}
 {"id":"15% chance to Hinder Enemies on Hit with Spells","data":"15% шанс сковать врагов при нанесении удара чарами"}
@@ -509,6 +519,7 @@
 {"id":"15% increased Charm Charges gained","data":"15% увеличение количества получаемых зарядов оберегов"}
 {"id":"15% increased Chill Duration on Enemies","data":"15% увеличение длительности охлаждения на врагах"}
 {"id":"15% increased Chill and Freeze Duration on Enemies","data":"15% увеличение длительности охлаждения и заморозки на врагах"}
+{"id":"15% increased Cold Damage","data":"15% увеличение урона от холода"}
 {"id":"15% increased Cooldown Recovery Rate","data":"15% повышение скорости перезарядки умений"}
 {"id":"15% increased Cooldown Recovery Rate for Grenade Skills","data":"15% повышение скорости перезарядки умений гранат"}
 {"id":"15% increased Cost Efficiency","data":"15% увеличение эффективности расхода ресурсов"}
@@ -644,6 +655,7 @@
 {"id":"15% reduced Presence Area of Effect","data":"15% уменьшение области действия присутствия"}
 {"id":"15% reduced Slowing Potency of Debuffs on You","data":"15% ослабление влияния замедления от отрицательных эффектов на вас"}
 {"id":"15% reduced Spell Damage","data":"15% уменьшение урона от чар"}
+{"id":"15% reduced Trap Detonation Time","data":"15% уменьшение времени детонации ловушки"}
 {"id":"15% reduced effect of Curses on you","data":"15% ослабление эффекта проклятий на вас"}
 {"id":"15% reduced effect of Shock on you","data":"15% ослабление эффекта шока на вас"}
 {"id":"16% increased Armour","data":"16% повышение брони"}
@@ -709,7 +721,7 @@
 {"id":"2% reduced Movement Speed Penalty from using Skills while moving","data":"2% уменьшение штрафа к скорости передвижения при использовании умений во время движения"}
 {"id":"20% Chance to build an additional Combo on Hit","data":"20% шанс набрать дополнительное комбо при нанесении удара"}
 {"id":"20% Surpassing Chance to create an additional Fissure","data":"20% к превосходящему шансу создать дополнительную расселину"}
-{"id":"20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock","data":"20% превосходящего шанса для используемых вами умений мощных ударов для булав вызвать остаточную волну"}
+{"id":"20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock","data":"Используемые вами умения мощных ударов булавами с 20% превосходящим шансом могут вызвать дополнительную остаточную волну"}
 {"id":"20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground","data":"20% шанс усугубить накладываемое на врагов на вздыбленной земле кровотечение"}
 {"id":"20% chance for Charms you use to not consume Charges","data":"Используемые вами обереги с 20% шансом могут не потратить заряды"}
 {"id":"20% chance for Damage of Enemies Hitting you to be Unlucky","data":"20% шанс для урона от наносимого по вам удара врагов стать неудачливым"}
@@ -995,6 +1007,7 @@
 {"id":"25% increased Evasion Rating","data":"25% увеличение уклонения"}
 {"id":"25% increased Evasion Rating while Parrying","data":"25% увеличение уклонения при парировании"}
 {"id":"25% increased Evasion Rating while Sprinting","data":"25% увеличение уклонения во время бега"}
+{"id":"25% increased Exposure Effect","data":"25% усиление эффекта восприимчивости"}
 {"id":"25% increased Fire Damage","data":"25% увеличение урона от огня"}
 {"id":"25% increased Freeze Buildup","data":"25% повышение скорости накопления шкалы заморозки"}
 {"id":"25% increased Freeze Threshold","data":"25% увеличение порога заморозки"}
@@ -1025,6 +1038,7 @@
 {"id":"25% increased Reservation Efficiency of Companion Skills","data":"25% увеличение эффективности удержания ресурсов умениями компаньонов"}
 {"id":"25% increased Shock Duration","data":"25% увеличение длительности шока"}
 {"id":"25% increased Skill Effect Duration","data":"25% увеличение длительности эффекта умения"}
+{"id":"25% increased Spell Damage","data":"25% увеличение урона от чар"}
 {"id":"25% increased Spell Damage if you've dealt a Critical Hit Recently","data":"25% увеличение урона от чар, если недавно вы наносили критический удар"}
 {"id":"25% increased Spell Damage while on Full Energy Shield","data":"25% увеличение урона от чар при полном энергетическом щите"}
 {"id":"25% increased Stun Threshold","data":"25% увеличение порога оглушения"}
@@ -1205,7 +1219,6 @@
 {"id":"30% increased Presence Area of Effect","data":"30% увеличение области действия присутствия"}
 {"id":"30% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds","data":"30% увеличение урона снарядами, если за последние восемь секунд вы наносили удар в ближнем бою"}
 {"id":"30% increased Skill Effect Duration","data":"30% увеличение длительности эффекта умения"}
-{"id":"30% increased Spell Damage","data":"30% увеличение урона от чар"}
 {"id":"30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds","data":"30% увеличение урона от чар, если за последние 8 секунд вы использовали флакон маны"}
 {"id":"30% increased Spell Damage while wielding a Martial Weapon","data":"30% увеличение урона от чар с боевым оружием в руках"}
 {"id":"30% increased Spell Damage while you have Arcane Surge","data":"30% увеличение урона от чар, пока на вас действует Колдовской выброс"}
@@ -1244,7 +1257,7 @@
 {"id":"30% reduced penalty to Accuracy Rating at range","data":"30% уменьшение штрафа к меткости от расстояния"}
 {"id":"33% increased Damage with Hits against Enemies affected by Ailments","data":"33% увеличение урона от ударов по врагам под действием состояний"}
 {"id":"35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill","data":"35% к превосходящему шансу получить заряд Кукловода, когда вы используете умение-приказ"}
-{"id":"35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"35% у превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
+{"id":"35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"35% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
 {"id":"35% increased Attack Damage while moving","data":"35% увеличение урона от атак при передвижении"}
 {"id":"35% increased Attack Damage while you have an Ally in your Presence","data":"35% увеличение урона от атак пока в вашем присутствии находится союзник"}
 {"id":"35% increased Critical Damage Bonus","data":"35% увеличение бонуса к критическому урону"}
@@ -1321,6 +1334,7 @@
 {"id":"40% increased Critical Damage Bonus if you've gained a Power Charge Recently","data":"40% увеличение бонуса к критическому урону, если недавно вы получали заряд энергии"}
 {"id":"40% increased Critical Damage Bonus with Ambushing Skills","data":"40% увеличение бонуса к критическому урону умениями нападения из засады"}
 {"id":"40% increased Critical Damage Bonus with Spears","data":"40% увеличение бонуса к критическому урону копьями"}
+{"id":"40% increased Critical Damage Bonus with Traps","data":"40% увеличение бонуса к критическому урону у ловушек"}
 {"id":"40% increased Crossbow Reload speed","data":"40% повышение скорости перезарядки самострела"}
 {"id":"40% increased Culling Strike Threshold against Immobilised Enemies","data":"40% увеличение порога добивания обездвиженных врагов"}
 {"id":"40% increased Culling Strike Threshold against Rare or Unique Enemies","data":"40% увеличение порога добивания редких и уникальных врагов"}
@@ -1388,8 +1402,8 @@
 {"id":"41% increased Decay inflicted","data":"41% увеличение количества накладываемых Разложений"}
 {"id":"5 Mana gained when you Block","data":"Дает 5 маны, когда вы блокируете удар"}
 {"id":"5% Chance to build an additional Combo on Hit","data":"5% шанс набрать дополнительное комбо при нанесении удара"}
-{"id":"5% Surpassing chance for Slam Skills to cause an Aftershock","data":"Умения мощных ударов с 5% превосходящим шансом могут вызвать остаточную волну"}
-{"id":"5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"5% у превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
+{"id":"5% Surpassing chance for Slam Skills to cause an Aftershock","data":"Умения мощных ударов с 5% превосходящим шансом могут вызвать дополнительную остаточную волну"}
+{"id":"5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"5% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
 {"id":"5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed","data":"5% к превосходящему шансу за уровень угрозы монстра для наложенной вами заморозки быть поглощенной +1 раз до удаления"}
 {"id":"5% chance for Attacks to Maim on Hit against Bleeding Enemies","data":"5% шанс изувечить атаками при нанесении удара по истекающим кровью врагам"}
 {"id":"5% chance to Gain Arcane Surge when you deal a Critical Hit","data":"5% шанс получить колдовской выброс, когда вы наносите критический удар"}
@@ -1455,12 +1469,13 @@
 {"id":"5% of Physical Damage taken as Fire Damage","data":"5% получаемого физического урона становится уроном от огня"}
 {"id":"5% of Physical Damage taken as Lightning Damage","data":"5% получаемого физического урона становится уроном от молнии"}
 {"id":"5% reduced Attack Speed","data":"5% снижение скорости атаки"}
-{"id":"5% reduced Cast Speed","data":"5% снижение скорости сотворения чар"}
 {"id":"5% reduced Effect of Chill on you","data":"5% ослабление эффекта охлаждения на вас"}
 {"id":"5% reduced Flask Charges used","data":"5% уменьшение используемого количества зарядов флакона"}
 {"id":"5% reduced Movement Speed Penalty from using Cold Skills while moving","data":"5% уменьшение штрафа к скорости передвижения во время использования умений холода"}
 {"id":"5% reduced Movement Speed Penalty from using Fire Skills while moving","data":"5% уменьшение штрафа к скорости передвижения при использовании умений огня во время передвижения"}
+{"id":"5% reduced Movement Speed Penalty from using Lightning Skills while moving","data":"5% уменьшение штрафа скорости передвижения при ипользовании умений молнии во время передвижения"}
 {"id":"5% reduced Movement Speed Penalty from using Skills while moving","data":"5% уменьшение штрафа к скорости передвижения при использовании умений во время движения"}
+{"id":"5% reduced Movement Speed Penalty while Blocking","data":"5% снижение скорости передвижения при блокировании"}
 {"id":"5% reduced Projectile Speed for Spell Skills","data":"5% снижение скорости снарядов для умений чар"}
 {"id":"5% reduced Skill Speed","data":"5% снижение скорости умений"}
 {"id":"5% reduced Slowing Potency of Debuffs on You","data":"5% ослабление влияния замедления от отрицательных эффектов на вас"}
@@ -1549,6 +1564,7 @@
 {"id":"6% increased Attack and Cast Speed with Lightning Skills","data":"6% повышение скорости атаки и сотворения чар умениями молнии"}
 {"id":"6% increased Cast Speed","data":"6% повышение скорости сотворения чар"}
 {"id":"6% increased Cast Speed for each different Spell you've Cast in the last eight seconds","data":"6% повышение скорости сотворения чар за каждые отдельные чары, которые вы сотворяли за последние восемь секунд"}
+{"id":"6% increased Cast Speed per Spell Echoed Recently, up to 30%","data":"6% повышение скорости сотворения чар за каждые недавно отраженные эхом чары, вплоть до 30%"}
 {"id":"6% increased Cooldown Recovery Rate","data":"6% повышение скорости перезарядки умений"}
 {"id":"6% increased Cooldown Recovery Rate for throwing Traps","data":"6% повышение скорости перезарядки броска ловушек"}
 {"id":"6% increased Curse Magnitudes","data":"6% увеличение силы проклятий"}
@@ -1609,8 +1625,8 @@
 {"id":"75% increased Energy Shield from Equipped Focus","data":"75% увеличение энергетического щита от фокуса в руках"}
 {"id":"75% increased Melee Damage with Spears while Surrounded","data":"75% увеличение урона в ближнем бою копьями в окружении"}
 {"id":"75% increased Thorns damage if you've Blocked Recently","data":"75% увеличение урона от шипов, если недавно вы блокировали удар"}
-{"id":"8% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock","data":"8% превосходящего шанса для используемых вами умений мощных ударов для булав вызвать остаточную волну"}
-{"id":"8% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"8% у превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
+{"id":"8% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock","data":"Используемые вами умения мощных ударов булавами с 8% превосходящим шансом могут вызвать дополнительную остаточную волну"}
+{"id":"8% Surpassing chance for Slam Skills you use yourself to cause an Aftershock","data":"8% к превосходящему шансу для используемых вами умений мощных ударов вызвать остаточную волну"}
 {"id":"8% faster start of Energy Shield Recharge","data":"8% ускорение начала перезарядки энергетического щита"}
 {"id":"8% increased Accuracy Rating","data":"8% повышение глобальной меткости"}
 {"id":"8% increased Archon Buff duration","data":"8% увеличение длительности эффекта Архонта"}
@@ -2288,6 +2304,8 @@
 {"id":"Call of the Spirit","data":"Зов духа"}
 {"id":"Called Shots","data":"Точные попадания"}
 {"id":"Calloused Marrow","data":"Огрубевший костный мозг"}
+{"id":"Can Allocate Passive Skills from the Sorceress's starting point","data":"Можно выбрать пассивные умения из начальной точки Чародейки"}
+{"id":"Can Allocate Passive Skills from the Warrior's starting point","data":"Можно выбрать пассивные умения из начальной точки Воина"}
 {"id":"Can Socket a non-Unique Basic Jewel into the Phylactery","data":"Можно разместить один не-уникальный простой самоцвет"}
 {"id":"Can instead consume 20% of maximum Mana to trigger Charms with insufficient charges","data":"Может поглотить 20% максимума маны и вызвать срабатывание оберегов с недостающим количеством зарядов"}
 {"id":"Can only use a Normal Body Armour","data":"Можно использовать только обычный нательный доспех"}
@@ -2407,6 +2425,7 @@
 {"id":"Civil Contentment","data":"Гражданская удовлетворённость"}
 {"id":"Civil Defence","data":"Гражданская оборона"}
 {"id":"Civil Turmoil","data":"Гражданские беспорядки"}
+{"id":"Clan Relics","data":"Клановые реликвии"}
 {"id":"Claw Critical Chance","data":"Когти: шанс критического удара"}
 {"id":"Claw Damage","data":"Урон когтями"}
 {"id":"Claw Evasion with Claws","data":"Когти: уклонение с когтями в руках"}
@@ -2434,6 +2453,7 @@
 {"id":"Cold Mastery","data":"Мастерство холода"}
 {"id":"Cold Nature","data":"Холодная натура"}
 {"id":"Cold Penetration","data":"Пробивание сопротивления холоду"}
+{"id":"Cold Penetration and Cold Damage","data":"Пробивание сопротивления холоду и урон от холода"}
 {"id":"Cold Resistance","data":"Сопротивление холоду"}
 {"id":"Cold Resistance Mastery","data":"Мастерство сопротивления холоду"}
 {"id":"Cold Resistance Modifier Level","data":"Уровень свойств сопротивления холоду"}
@@ -2497,6 +2517,8 @@
 {"id":"Concussive Attack","data":"Сотрясающая атака"}
 {"id":"Conductive Embrace","data":"Проводящий охват"}
 {"id":"Conduit","data":"Проводник"}
+{"id":"Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius","data":"Проводник штормовых морей также вызывает срабатывание Цепи молний Морской гнили, когда вы используете удар в его радиусе"}
+{"id":"Conduit of the Stormy Seas creates two Conduits","data":"Проводник штормовых морей создает два проводника"}
 {"id":"Conjurer's Catalyst","data":"Катализатор призывателя"}
 {"id":"Conjurer's Cocktail","data":"Коктейль призывателя"}
 {"id":"Conservative Casting","data":"Сдержанное сотворение"}
@@ -2588,6 +2610,8 @@
 {"id":"Crossbow Reload Speed","data":"Самострел: скорость перезарядки"}
 {"id":"Cruel Fate","data":"Жестокая судьба"}
 {"id":"Cruel Methods","data":"Жестокие методы"}
+{"id":"Crusade of Faith","data":"Поход веры"}
+{"id":"Crusade of Justice","data":"Поход правосудия"}
 {"id":"Crushing Fear","data":"Сокрушающий страх"}
 {"id":"Crushing Impacts","data":"Сокрушающие удары"}
 {"id":"Crushing Judgement","data":"Сокрушающее правосудие"}
@@ -2874,7 +2898,9 @@
 {"id":"Earthbreaker","data":"Землелом"}
 {"id":"Easy Going","data":"Общительность"}
 {"id":"Easy Target","data":"Лёгкая цель"}
+{"id":"Echoed Spell Area of Effect","data":"Область действия эхо-чар"}
 {"id":"Echoed Spells have 25% increased Area of Effect","data":"25% увеличение области действия повторенных чар"}
+{"id":"Echoed Spells have 8% increased Area of Effect","data":"8% увеличение области действия повторенных чар"}
 {"id":"Echoes of Ferocity","data":"Отголоски дикости"}
 {"id":"Echoing Flames","data":"Ревущее пламя"}
 {"id":"Echoing Frost","data":"Звенящий мороз"}
@@ -2977,7 +3003,7 @@
 {"id":"Enemies Cannot Leech Life From you while you have a Totem","data":"Враги не могут похищать у вас здоровье, пока у вас есть тотем"}
 {"id":"Enemies Frozen by you have -8% to Cold Resistance","data":"Замороженные вами враги имеют -8% к сопротивлению холоду"}
 {"id":"Enemies Frozen by you take 20% increased Cold Damage","data":"Замороженные вами враги получают увеличенный на 20% урон от холода"}
-{"id":"Enemies Ignited by you have -5% to Fire Resistance","data":"Подожженные вами враги имеют -5% к сопротивлению огню"}
+{"id":"Enemies Ignited by you have -15% to Fire Resistance","data":"Подожженные вами враги имеют -15% к сопротивлению огню"}
 {"id":"Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10%","data":"Подожженные вами враги навсегда получают увеличенный на 1% урон от огня за каждую секунду пока они находились под действием вашего поджога, вплоть до максимума в 10%"}
 {"id":"Enemies Pinned by you cannot deal Critical Hits","data":"Пригвожденные вами враги не могут наносить критические удары"}
 {"id":"Enemies Pinned by you deal 25% reduced Damage","data":"Пригвожденные вами враги имеют 25% уменьшение урона"}
@@ -3109,7 +3135,7 @@
 {"id":"Everlasting Infusions","data":"Вечное насыщение"}
 {"id":"Every 10 Rage also grants 12% increased Physical Damage","data":"Каждые 10 свирепости также даруют 12% увеличение физического урона"}
 {"id":"Every 2 Rage also grants 1% more Spell damage","data":"Каждые 2 единицы свирепости также даруют на 1% больше урона от чар"}
-{"id":"Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler","data":"Каждые 3 секунды поглощает труп в вашем пприсутствмии и дарует вам 1 заряд Осквернителя"}
+{"id":"Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler","data":"Каждые 3 секунды поглощает труп в вашем присутствии и дарует вам 1 заряд Осквернителя"}
 {"id":"Every Rage also grants 1% increased Armour","data":"1% увеличение брони за 1 свирепости"}
 {"id":"Every Rage also grants 1% increased Fire Damage","data":"Каждая единица свирепости также дарует 1% увеличение урона от огня"}
 {"id":"Every Rage also grants 1% increased Totem Damage","data":"Каждая единица свирепости также дарует 1% увеличение урона тотемов"}
@@ -3151,6 +3177,7 @@
 {"id":"Explosive Concoction","data":"Взрывная смесь"}
 {"id":"Explosive Empowerment","data":"Взрывное улучшение"}
 {"id":"Explosive Impact","data":"Взрывной удар"}
+{"id":"Explosives Expert","data":"Эксперт по взрывчатке"}
 {"id":"Exposed Wounds","data":"Открытые раны"}
 {"id":"Exposed to the Cosmos","data":"Космическое воздействие"}
 {"id":"Exposed to the Inferno","data":"Адское воздействие"}
@@ -3182,7 +3209,7 @@
 {"id":"Faster Ailments","data":"Ускорение состояний"}
 {"id":"Faster Ignites","data":"Ускоренные поджоги"}
 {"id":"Faster Ignites and Flammability Magnitude","data":"Ускоренные поджоги и сила горючести"}
-{"id":"Faster Poison","data":"Длительность яда"}
+{"id":"Faster Poison","data":"Ускоренный яд"}
 {"id":"Fate Finding","data":"Поиск судьбы"}
 {"id":"Fated End","data":"Неизбежный конец"}
 {"id":"Fateful Vision","data":"Судьбоносное видение"}
@@ -3213,6 +3240,7 @@
 {"id":"Fire Damage if Consumed Endurance Charge","data":"Урон от огня при поглощении заряда выносливости"}
 {"id":"Fire Mastery","data":"Мастерство огня"}
 {"id":"Fire Penetration","data":"Пробивание сопротивления огню"}
+{"id":"Fire Penetration and Fire Damage","data":"Пробивание сопротивления огню и урон от огня"}
 {"id":"Fire Penetration and Stun Buildup","data":"Пробивание сопротивления огню и накопление оглушения"}
 {"id":"Fire Resistance","data":"Сопротивление огню"}
 {"id":"Fire Resistance Mastery","data":"Мастерство сопротивления огню"}
@@ -3239,6 +3267,7 @@
 {"id":"Flamewalker","data":"Огнеход"}
 {"id":"Flammability Magnitude","data":"Сила горючести"}
 {"id":"Flammability Magnitude and Fire Damage","data":"Сила горючести и урон от огня"}
+{"id":"Flammability Magnitude and Ignite Magnitude","data":"Сила горючести и поджога"}
 {"id":"Flammability and Ignite Magnitude","data":"Сила горючести и поджога"}
 {"id":"Flare","data":"Вспышка"}
 {"id":"Flash Storm","data":"Быстрая буря"}
@@ -3373,6 +3402,7 @@
 {"id":"Gain 10 Life on dealing an Opening Blow","data":"Дарует 10 здоровья при нанесении открывающего удара"}
 {"id":"Gain 10% of Damage as Extra Cold Damage while you have a Totem","data":"Наносит 10% от урона в виде дополнительного урона от холода пока у вас есть тотем"}
 {"id":"Gain 10% of Damage as Extra Damage of a random Element","data":"Наносит 10% от урона в виде дополнительного урона от случайной стихии"}
+{"id":"Gain 10% of Damage as Extra Fire Damage","data":"Наносит 10% урона в виде дополнительного урона от огня"}
 {"id":"Gain 10% of Damage as Extra Fire Damage while you have a Totem","data":"Наносит 10% от урона в виде дополнительного урона от огня пока у вас есть тотем"}
 {"id":"Gain 10% of Damage as Extra Lightning Damage while you have a Totem","data":"Наносит 10% от урона в виде дополнительного урона от молнии пока у вас есть тотем"}
 {"id":"Gain 10% of Damage as Extra Physical Damage","data":"Наносит 10% урона в виде дополнительного физического урона"}
@@ -3427,7 +3457,6 @@
 {"id":"Gain 8 Rage when you use a Life Flask","data":"Дарует 8 свирепости при использовании вами флакона здоровья"}
 {"id":"Gain 8% of Damage as Extra Cold Damage while Shapeshifted","data":"Наносит 8% от урона в виде дополнительного урона от холода будучи превращенным"}
 {"id":"Gain 8% of Damage as Extra Damage of a random Element while Shapeshifted","data":"Наносит 8% от урона в виде доролнительного урона от случайной стихии будучи превращенным"}
-{"id":"Gain 8% of Damage as Extra Fire Damage","data":"Наносит 8% урона в виде дополнительного урона от огня"}
 {"id":"Gain 8% of Damage as Extra Fire Damage while Shapeshifted","data":"Наносит 8% от урона в виде дополнительного урона от огня будучи превращенным"}
 {"id":"Gain 8% of Damage as Extra Lightning Damage while Shapeshifted","data":"Наносит 8% от урона в виде дополнительного урона от молнии будучи превращенным"}
 {"id":"Gain 8% of Damage as Extra Physical Damage","data":"Наносит 8% урона в виде дополнительного физического урона"}
@@ -3506,6 +3535,7 @@
 {"id":"Glorious Entrance","data":"Блистательное появление"}
 {"id":"Glory Generation","data":"Накопление славы"}
 {"id":"Glory Generation and Attack Damage","data":"Накопление славы и урон от атак"}
+{"id":"Goddess of Justice","data":"Богиня правосудия"}
 {"id":"Golems","data":"Големы"}
 {"id":"Goring","data":"Фонтан крови"}
 {"id":"Grace of the Ancestors","data":"Милость предков"}
@@ -3570,6 +3600,7 @@
 {"id":"Harmonic Corruption","data":"Гармоническая порча"}
 {"id":"Harmonic Generator","data":"Генератор гармоник"}
 {"id":"Harmony Within","data":"Внутренняя гармония"}
+{"id":"Harmony of Elements","data":"Гармония стихий"}
 {"id":"Harness the Elements","data":"Подчинение стихий"}
 {"id":"Harsh Adaptations","data":"Суровое приспособление"}
 {"id":"Harsh Winter","data":"Суровая зима"}
@@ -3662,7 +3693,7 @@
 {"id":"Hits against you have 30% reduced Critical Damage Bonus","data":"30% уменьшение дополнительного критического урона от ударов по вам"}
 {"id":"Hits against you have 5% reduced Critical Damage Bonus","data":"5% уменьшение дополнительного критического урона от ударов по вам"}
 {"id":"Hits against you have 50% reduced Critical Damage Bonus while you have a Totem","data":"Удары по вам имеют 50% уменьшение бонуса к критическому урону, пока у вас есть тотем"}
-{"id":"Hits from your Sand Disks inflict 1 Wind Blade","data":"Удары усиленными умениями накладывают Клинков ветра: 1"}
+{"id":"Hits from your Sand Disks inflict 1 Wind Blade","data":"Удары ваших песчаных дисков накладывают Клинков ветра: 1"}
 {"id":"Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted","data":"Удары с 15% шансом учитывают значение сопротивления стихиям врага как противоположное"}
 {"id":"Hits ignore Physical Damage Reduction of Pinned Enemy Monsters","data":"Удары игнорируют уменьшение получаемого физического урона у пригвожденных врагов"}
 {"id":"Hits ignore non-negative Elemental Resistances of Frozen Enemies","data":"Удары игнорируют не-негативное сопротивление стихиям замороженных врагов"}
@@ -3809,6 +3840,7 @@
 {"id":"Infernal Limit","data":"Предел жара"}
 {"id":"Infernalist","data":"Инферналист"}
 {"id":"Infiltrator","data":"Лазутчик"}
+{"id":"Infinite Incantation","data":"Бесконечное заклинание"}
 {"id":"Infused Edge","data":"Вымоченная кромка"}
 {"id":"Infused Flesh","data":"Насыщенная плоть"}
 {"id":"Infused Limits","data":"Пределы насыщения"}
@@ -3911,6 +3943,7 @@
 {"id":"Kaom's Lesson","data":"Урок Каома"}
 {"id":"Kaom's Roar","data":"Рёв Каома"}
 {"id":"Karui Artefacts","data":"Артефакты каруи"}
+{"id":"Karui Lesson","data":"Урок каруи"}
 {"id":"Keen Crafters","data":"Усердные умельцы"}
 {"id":"Kelari's Deception","data":"Обман Келари"}
 {"id":"Kelari's Judgement","data":"Суд Келари"}
@@ -3950,6 +3983,7 @@
 {"id":"Lazarin Castle","data":"Замок Лазарин"}
 {"id":"Lead by Example","data":"Подающий пример"}
 {"id":"Lead me through Grace...","data":"Веди меня через Благодать..."}
+{"id":"Lead the Crusade","data":"Во главе похода"}
 {"id":"Leather Bindings","data":"Кожаная перевязь"}
 {"id":"Leather Bound Gauntlets","data":"Плетёные перчатки"}
 {"id":"Leave No Trace","data":"Не оставлять следов"}
@@ -4026,6 +4060,7 @@
 {"id":"Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup","data":"Урон от молнии от ударов по врагам на заряженной земле влияет на накопление шкалы электризации"}
 {"id":"Lightning Mastery","data":"Мастерство молнии"}
 {"id":"Lightning Penetration","data":"Пробивание сопротивления молнии"}
+{"id":"Lightning Penetration and Lightning Damage","data":"Пробивание сопротивления молнии и урон от молнии"}
 {"id":"Lightning Quick","data":"Молниеносный"}
 {"id":"Lightning Resistance","data":"Сопротивление молнии"}
 {"id":"Lightning Resistance Mastery","data":"Мастерство сопротивления молнии"}
@@ -4143,6 +4178,8 @@
 {"id":"Martial Artist","data":"Мастер боевых искусств"}
 {"id":"Martial Artistry","data":"Искусство рукопашного боя"}
 {"id":"Martial Master","data":"Мастер боевых искусств"}
+{"id":"Martial Weapons have 20% reduced Attribute Requirements","data":"Боевое оружие имеет 20% уменьшение требований к характеристикам"}
+{"id":"Martial Weapons have 30% reduced Attribute Requirements","data":"Боевое оружие имеет 30% уменьшение требований к характеристикам"}
 {"id":"Mass Hysteria","data":"Массовая истерия"}
 {"id":"Mass Rejuvenation","data":"Массовое омоложение"}
 {"id":"Massive Crystals","data":"Массивные кристаллы"}
@@ -4421,8 +4458,9 @@
 {"id":"Non Lethal","data":"Несмертельность"}
 {"id":"Non-Damaging Ailment Effect with Critical Hits","data":"Эффект не наносящих урон состояний от критических попаданий"}
 {"id":"Non-Damaging Ailment Magnitude","data":"Сила не наносящих урон состояний"}
-{"id":"Non-Instant Skills with Cooldowns have +1 Cooldown Use","data":"Немгновенные умения с временем перезарядки имеют +1 к зарядам"}
-{"id":"Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree","data":"Неключевые пассивные умения в среднем радиусе вокруг выбранных ключевых умений могут быть выбраны без связи с остальным деревом"}
+{"id":"Non-Instant Skills with Cooldowns have +1 Cooldown use","data":"Немгновенные умения с временем перезарядки имеют +1 к зарядам"}
+{"id":"Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree","data":"Неключевые пассивные умения в очень большом радиусе вокруг выбранных ключевых умений могут быть выбраны без связи с остальным деревом"}
+{"id":"Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds","data":"Накладываемый вами не-некротический яд с 50% шансом может быть наложен снова в виде некротического яда после истечения, с не масштабируемой длительностью в 16 секунд"}
 {"id":"Non-Persistent Area Fire Skills are Detonators","data":"Не постоянные уменя огня по области становятся детонаторами"}
 {"id":"Non-Unique Time-Lost Jewels have 40% increased radius","data":"40% увеличение радиуса не-уникальных вневременных самоцветов"}
 {"id":"Nothingness","data":"Промежуточный узел"}
@@ -4589,8 +4627,8 @@
 {"id":"Poison Effect","data":"Эффект яда"}
 {"id":"Poison Mastery","data":"Мастерство ядов"}
 {"id":"Poison and Spell Damage","data":"Урон от яда и чар"}
-{"id":"Poisons you inflict deal Damage 30% faster","data":"Наложенные вами яды наносят урон на 30% быстрее"}
-{"id":"Poisons you inflict deal Damage 5% faster","data":"Наложенные вами яды наносят урон на 5% быстрее"}
+{"id":"Poisons you inflict deal Damage 30% faster","data":"Наложенный вами яд наносит урон на 30% быстрее"}
+{"id":"Poisons you inflict deal Damage 5% faster","data":"Наложенный вами яд наносит урон на 5% быстрее"}
 {"id":"Polish That Gear","data":"Полировка снаряжения"}
 {"id":"Polished Iron","data":"Полированное железо"}
 {"id":"Polymathy","data":"Полимат"}
@@ -4885,6 +4923,7 @@
 {"id":"Remove a Curse on you when you use a Mana Flask","data":"Снимает проклятие, когда вы используете флакон маны"}
 {"id":"Remove all Damaging Ailments on you when you place a Banner","data":"Удаляет все наносящие урон состояния на вас, когда вы устанавливаете знамя"}
 {"id":"Renly's Training","data":"Уроки Ренли"}
+{"id":"Repeatable Attacks have 20% chance to Repeat an additional time","data":"Повторяемые атаки с 20% шансом могут повториться еще раз"}
 {"id":"Repeatable Spells have 20% chance to Repeat an additional time","data":"Повторяемые чары с 20% шансом могут повториться"}
 {"id":"Repeating Explosives","data":"Повторные взрывы"}
 {"id":"Replenishing Horde","data":"Восполняющая орда"}
@@ -4924,6 +4963,7 @@
 {"id":"Ricochet","data":"Рикошет"}
 {"id":"Right Hand of Darkness","data":"Правая рука тьмы"}
 {"id":"Right Where We Want Them","data":"Там, где нам нужно"}
+{"id":"Righteous Bastion","data":"Благочестивый бастион"}
 {"id":"Ring Womb","data":"Утроба для колец"}
 {"id":"Ripping Blade","data":"Разрывающий клинок"}
 {"id":"Rising Danger","data":"Растущая угроза"}
@@ -5453,6 +5493,9 @@
 {"id":"Targets you Electrocute are Shocked","data":"Электризуемые вами враги получают шок"}
 {"id":"Tasalio's Torrent","data":"Поток Тасалио"}
 {"id":"Taste for Blood","data":"Вкус крови"}
+{"id":"Tattoo of Ngamahu","data":"Татуировка Нгамаху"}
+{"id":"Tattoo of Tasalio","data":"Татуировка Тасалио"}
+{"id":"Tattoo of Tawhoa","data":"Татуировка Тахоа"}
 {"id":"Taut Flesh","data":"Подтянутая плоть"}
 {"id":"Tawhoa's Cultivation","data":"Возделывание Тахоа"}
 {"id":"Tawhoa's Overgrowth","data":"Заросли Тахоа"}
@@ -5612,6 +5655,7 @@
 {"id":"Trap Arming Speed","data":"Скорость взведения ловушек"}
 {"id":"Trap Cooldown Recovery Rate","data":"Скорость перезарядки ловушек"}
 {"id":"Trap Damage","data":"Урон ловушками"}
+{"id":"Trap Detonation Time","data":"Время подрыва ловушек"}
 {"id":"Trap Mastery","data":"Мастерство ловушек"}
 {"id":"Trap and Spell Damage","data":"Урон от ловушек и чар"}
 {"id":"Trapped Subordinate","data":"Пойманные подчинённые"}
@@ -5748,6 +5792,7 @@
 {"id":"Veil of Night","data":"Завеса ночи"}
 {"id":"Vengeance","data":"Расплата"}
 {"id":"Vengeful Fury","data":"Мстительная ярость"}
+{"id":"Venom Draught","data":"Вытяжка из яда"}
 {"id":"Venom Draught of Clarity","data":"Вытяжка из яда ясности"}
 {"id":"Venom Draught of Stone","data":"Вытяжка из яда камня"}
 {"id":"Venom Draught of the Veil","data":"Вытяжка из яда завесы"}
@@ -5969,5 +6014,5 @@
 {"id":"• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour","data":"• +1 к максимуму рунического барьера за каждые 5 брони и уклонения на надетом нательном доспехе"}
 {"id":"• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour","data":"• +2 к максимуму рунического барьера за каждые 5 энергетического щита на надетом нательном доспехе"}
 {"id":"• Chaos area damage dealt when Extracting Impales inflicts Neurotoxin","data":"• Урон хаосом по области, наносимый при извлечении проколов, накладывает Нейротоксин"}
-{"id":"• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation","data":"• Выбранное умение имеет 100% увеличение эффективности расхода рунического барьера и не удерживает ресурсы"}
+{"id":"• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation","data":"• Выбранное умение имеет 100% увеличение эффективности расхода рунического барьера и базово не удерживает ресурсы"}
 {"id":"• Impales inflicted are Spectral","data":"• Накладываемые проколы будут призрачными"}

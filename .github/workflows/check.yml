@@ -37,7 +37,7 @@ jobs:
           ./pob2-data verify
       - name: Сравнить с предыдущей редакцией каталога
         run: |
-          base=history/0.5.5
+          base=history/1.0.0
           if git cat-file -e HEAD^:catalog/index.json 2>/dev/null; then
             git archive HEAD^ catalog | tar -xf - -C "$RUNNER_TEMP"
             base="$RUNNER_TEMP/catalog"

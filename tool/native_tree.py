@@ -1,4 +1,4 @@
-"""Собирает автономные данные из локального data.json выпуска GGG 1.0.0."""
+"""Собирает автономные данные из локального data.json выпуска GGG 1.0.1."""
 import math
 import re
 from collections import Counter
@@ -167,15 +167,23 @@ def check_position(skills, row, key):
         raise ValueError(f"Дерево и PassiveSkills расходятся в позиции {key}")
 
 
+def campaign_reward(node):
+    return node.get("isFree") and not node.get("ascendancyId")
+
+
 def quest_flags(nodes, skills, quests):
     # В экспорте GGG нет ссылок PassiveSkills → QuestFlags. Проверяем
-    # и строковый ID, и номер позиции до чтения полей клиента 1.0.0c.
+    # и строковый ID, и номер позиции до чтения полей клиента 1.0.1.
     rows = skills.index()
     result = {}
     positions = ((key, node["id"]) for key, node in nodes.items() if node.get("id"))
     for key, skill_id in positions:
         row = rows.get(skill_id)
         check_position(skills, row, key)
+        # В 1.0.1 награды кампании тоже имеют QuestFlag. Их бонусы уже
+        # рассчитываются отдельно и не относятся к пути очков восхождения.
+        if campaign_reward(nodes[key]):
+            continue
         ref = skills.get(row, 439, "Q")
         if ref == 0xfefefefefefefefe:
             continue
@@ -232,57 +240,83 @@ def hidden_positions(nodes):
             yield key
 
 
-def position_links(nodes, allowed, key, current):
+def position_links(nodes, allowed, key, legacy_bridge):
     node = nodes[key]
     adjacent = set(node["in"] + node["out"]) & allowed
     # В графе клиента 1.0.0c нет этой перемычки из экспорта 1.0.0.
-    if current and key in ("37084", "58815"):
+    if legacy_bridge and key in ("37084", "58815"):
         adjacent.difference_update(("37084", "58815"))
     return sorted(int(p) for p in adjacent if nodes[p].get("ascendancyId") == node.get("ascendancyId"))
 
 
-def build(tree, version=TREE["version"], *, flags=None):
-    nodes = tree["nodes"]
+def available_positions(nodes, current):
     allowed = {k for k, v in nodes.items() if v.get("id") and not EXCLUDE.intersection(v)}
     allowed.update(k for k, v in nodes.items() if v.get("ascendancyId") and v["id"])
-    current = version == "1.0.0"
     if current:
         allowed.update(hidden_positions(nodes))
+    return allowed
+
+
+def build_class(tree, item, i, starts, asc_starts, allowed, current):
+    pairs = item.get("overridePairs") or {}
+    overrides = {k: passive(tree["skillOverrides"][str(v)])
+                 for k, v in pairs.items() if k in allowed}
+    return dict(start=starts[i], overrides=overrides, id=i,
+                                 branches=[branch(tree, a, asc_starts, f"class{item['name']}:Class{j}", current)
+                                           for j, a in enumerate(item["ascendancies"], 1)],
+                                 strength=item["base_str"], dexterity=item["base_dex"],
+                                 intelligence=item["base_int"])
+
+
+def playable_classes(tree, nodes, allowed, current):
     asc_starts = {v["ascendancyId"]: int(k) for k, v in nodes.items() if v.get("isAscendancyStart")}
     starts = {i: int(k) for k, v in nodes.items() for i in v.get("classStartIndex", [])}
     classes = {}
     for i, item in enumerate(tree["classes"]):
         if not item.get("ascendancies"):
             continue
-        pairs = item.get("overridePairs") or {}
-        overrides = {k: passive(tree["skillOverrides"][str(v)])
-                     for k, v in pairs.items() if k in allowed}
-        classes[item["name"]] = dict(start=starts[i], overrides=overrides, id=i,
-                                     branches=[branch(tree, a, asc_starts, f"class{item['name']}:Class{j}", version == "1.0.0")
-                                               for j, a in enumerate(item["ascendancies"], 1)],
-                                     strength=item["base_str"], dexterity=item["base_dex"],
-                                     intelligence=item["base_int"])
-    backgrounds = {key: n["activeEffectImage"] for n in nodes.values()
+        classes[item["name"]] = build_class(tree, item, i, starts, asc_starts, allowed, current)
+    return classes
+
+
+def node_backgrounds(nodes):
+    return {key: n["activeEffectImage"] for n in nodes.values()
                    if n.get("isMastery") and not n.get("unlockConstraint")
                    for key in n["in"] + n["out"]}
-    graph = {}
-    for k in allowed:
-        n = nodes[k]
-        edges = position_links(nodes, allowed, k, current)
-        kind = next((name for key, name in (('isKeystone', 'Keystone'), ('isNotable', 'Notable'),
-                                             ('isJewelSocket', 'Socket'), ('classStartIndex', 'ClassStart'))
-                     if n.get(key)), 'Normal')
-        group = n.get("ascendancyId")
-        vertex = dict(edges=edges, x=n['x'], y=n['y'], kind=kind, **passive(n))
-        if flags and k in flags:
-            vertex["questFlag"] = flags[k]
-        if k in backgrounds:
-            vertex["background"] = backgrounds[k]
-        if group:
-            vertex.update(branch=group, kind=ascendant(n), free=bool(n.get("isFree")),
-                          parent=n.get("multipleChoiceParent", 0), locked=bool(n.get("unlockConstraint")))
-        if current and n.get("unlockConstraint") and group != "Duelist1" and not n["unlockConstraint"].get("ascendancy"):
-            vertex["requires"] = n["unlockConstraint"]["nodes"]
-            vertex.pop("locked", None)
-        graph[k] = vertex
+
+
+def make_vertex(k, nodes, allowed, flags, backgrounds, version):
+    n = nodes[k]
+    edges = position_links(nodes, allowed, k, version == "1.0.0")
+    kind = next((name for key, name in (('isKeystone', 'Keystone'), ('isNotable', 'Notable'),
+                                         ('isJewelSocket', 'Socket'), ('classStartIndex', 'ClassStart'))
+                 if n.get(key)), 'Normal')
+    group = n.get("ascendancyId")
+    vertex = dict(edges=edges, x=n['x'], y=n['y'], kind=kind, **passive(n))
+    if flags and k in flags:
+        vertex["questFlag"] = flags[k]
+    if k in backgrounds:
+        vertex["background"] = backgrounds[k]
+    if group:
+        vertex.update(branch=group, kind=ascendant(n), free=bool(n.get("isFree")),
+                      parent=n.get("multipleChoiceParent", 0), locked=bool(n.get("unlockConstraint")))
+    if version in ("1.0.0", "1.0.1") and n.get("unlockConstraint") and group != "Duelist1" and not n["unlockConstraint"].get("ascendancy"):
+        vertex["requires"] = n["unlockConstraint"]["nodes"]
+        vertex.pop("locked", None)
+    return vertex
+
+
+def build(tree, version=TREE["version"], *, flags=None):
+    nodes = tree["nodes"]
+    if version == "1.0.0" and not flags:
+        # В архивном data.json нет ссылок на задания. Сохраняем их из
+        # зафиксированного снимка 1.0.0c, независимо от версии текущей игры.
+        flags = {"30100": "AscendancyHuntress3HiddenNotableUnlocked",
+                 "38813": "AscendancyHuntress3HiddenNotableUnlocked",
+                 "34567": "ChayulaAlternateSkin", "60251": "ChayulaAlternateSkin"}
+    current = version in ("1.0.0", "1.0.1")
+    allowed = available_positions(nodes, current)
+    classes = playable_classes(tree, nodes, allowed, current)
+    backgrounds = node_backgrounds(nodes)
+    graph = {k: make_vertex(k, nodes, allowed, flags, backgrounds, version) for k in allowed}
     return dict(version=version, classes=classes, nodes=graph)

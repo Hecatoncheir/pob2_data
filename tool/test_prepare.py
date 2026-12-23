@@ -12,7 +12,7 @@ class PreparationTests(unittest.TestCase):
         path = prepare.ROOT / "data/engine/clientmeta/client.json"
         items = json.loads(path.read_bytes())["items"]
         ward = {item["id"]: item["runicWard"] for item in items if "runicWard" in item}
-        self.assertEqual(len(ward), 707)
+        self.assertEqual(len(ward), 726)
         self.assertEqual(ward["Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1"], 33)
 
     def test_tables(self):
@@ -36,7 +36,7 @@ class PreparationTests(unittest.TestCase):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())
         self.assertEqual(data["build"], prepare.PINS["client"])
         chains = data["actions"]
-        self.assertEqual(len(chains), 1492)
+        self.assertEqual(len(chains), 1494)
         key = "Metadata/Items/Gems/SkillGem"
         trap, = chains[key + "ConcussiveTrap"]
         self.assertEqual(trap["root"]["cooldown"]["20"], [3, 6000])
@@ -46,6 +46,24 @@ class PreparationTests(unittest.TestCase):
         freezing, = chains[key + "FreezingTrap"]
         self.assertEqual(len(freezing["linked"]), 2)
         self.assertEqual(freezing["linked"][0]["quality"]["freezing_trap_number_of_secondary_explosions"], 100)
+
+    def test_patch_101(self):
+        actions = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())["actions"]
+        gems = "Metadata/Items/Gems/"
+        residue = actions["Metadata/Items/Gem/SupportGemToxicResidue"][0]["root"]["parts"][0]
+        self.assertEqual(residue["stats"]["support_toxic_residue_poison_effect_+%_final"], 15)
+        scatter = actions[gems + "SupportGemScatteredFragments"][0]["root"]["parts"][0]
+        self.assertEqual(scatter["stats"]["skill_fragment_max_firing_distance_override"], 90)
+        multi = actions[gems + "SupportGemMultitrap"][0]["root"]["parts"][0]
+        self.assertEqual(multi["stats"]["base_added_cooldown_count"], -1)
+        graph = prepare.ROOT / "data/engine/native"
+        current = json.loads(gzip.decompress((graph / "tree.json.gz").read_bytes()))["nodes"]
+        previous = json.loads(gzip.decompress((graph / "previous.json.gz").read_bytes()))["nodes"]
+        self.assertEqual(len(current), 4804)
+        self.assertEqual(previous.keys() - current.keys(), {"18849"})
+        self.assertEqual(len(current.keys() - previous.keys()), 17)
+        self.assertEqual(len(current["39640"]["lines"]), 2)
+        self.assertEqual(current["57253"]["parent"], 16433)
 
     def test_hazard_rules(self):
         data = json.loads((prepare.ROOT / "data/engine/clientmeta/actions.json").read_bytes())

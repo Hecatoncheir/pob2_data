@@ -1,6 +1,6 @@
 # pob2_data
 
-Текущий снимок Conquerors of Wraeclast соответствует клиенту Steam 27491293 (1.0.0c) и дереву GGG 1.0.0. [Обновление данных](docs/UPDATE.md) и [источники](docs/SOURCES.md).
+Текущий снимок Conquerors of Wraeclast соответствует патчу [1.0.1](https://pathofexile2.com/community/post/24252) и дереву GGG 1.0.1. [Обновление данных](docs/UPDATE.md) и [источники](docs/SOURCES.md).
 
 Инструменты для подготовки и сравнения данных Path of Exile 2. Источники — [дерево GGG](https://github.com/grindinggear/poe2-skilltree-export) и локальная копия архивов игры. CLI и MCP работают офлайн с готовыми каталогами.
 
@@ -14,10 +14,10 @@
 go build -o pob2-data ./cmd/pob2-data
 ./pob2-data verify
 ./pob2-data search --section gems --query "Морозный шар"
-./pob2-data compare --from history/0.5.5 --to catalog
+./pob2-data compare --from history/1.0.0 --to catalog
 ```
 
-В [архиве 0.5.5](history/0.5.5) есть только дерево, поэтому последний пример сравнивает только его. Для MCP укажите исполняемый файл и аргументы `mcp --root /путь/к/pob2_data`. По умолчанию сервер разрешает только чтение.
+В [архиве 1.0.0](history/1.0.0) есть только дерево, поэтому последний пример сравнивает только его. Для MCP укажите исполняемый файл и аргументы `mcp --root /путь/к/pob2_data`. По умолчанию сервер разрешает только чтение.
 
 ## Данные
 

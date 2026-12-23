@@ -59,6 +59,27 @@ def encode(data, *, ascii_only=False, indent=None):
     return text.encode("utf-8")
 
 
+def copy_tree(source, target):
+    """GGG может обновить дерево до появления тега с номером версии."""
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if digest == TREE["archiveSHA256"]:
+        shutil.copyfile(source, target)
+        return
+    if digest != TREE.get("originalSHA256"):
+        raise ValueError("Изменился архив дерева GGG")
+    prefix = f"poe2-skilltree-export-{TREE['commit']}/"
+    root = f"poe2-skilltree-export-{TREE['version']}/"
+    with ZipFile(source) as archive, ZipFile(target, "x") as output:
+        for entry in archive.infolist():
+            if not entry.filename.startswith(prefix):
+                raise ValueError("Неверная корневая папка экспорта GGG")
+            body = archive.read(entry)
+            entry.filename = root + entry.filename.removeprefix(prefix)
+            output.writestr(entry, body)
+    if hashlib.sha256(target.read_bytes()).hexdigest() != TREE["archiveSHA256"]:
+        raise ValueError("Изменилось содержимое комплекта дерева GGG")
+
+
 def tree_bytes(source, tree, *, tables=None):
     version, digest = tree["version"], tree["dataSHA256"]
     if hashlib.sha256(source).hexdigest() != digest:
@@ -129,9 +150,7 @@ def prepare(args, folder):
     native = engine / "native"
     native.mkdir(parents=True)
     ui.mkdir()
-    shutil.copyfile(args.tree, ui / "ggg-tree.zip")
-    if hashlib.sha256((ui / "ggg-tree.zip").read_bytes()).hexdigest() != TREE["archiveSHA256"]:
-        raise ValueError("Изменился архив дерева GGG")
+    copy_tree(args.tree, ui / "ggg-tree.zip")
     with ZipFile(ui / "ggg-tree.zip") as export:
         ggg = export.read(f"poe2-skilltree-export-{TREE['version']}/data.json")
     tables = (client_catalog.Table((folder / "passiveskills.datc64").read_bytes(), 500),

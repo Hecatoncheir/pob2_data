@@ -2,32 +2,32 @@
   "schema": 1,
   "version": {
     "league": "Conquerors of Wraeclast",
-    "tree": "1.0.0",
-    "client": "27491293"
+    "tree": "1.0.1",
+    "client": "27615557"
   },
-  "previousTree": "0.5.5",
+  "previousTree": "1.0.0",
   "counts": {
     "ascendancies": 27,
     "classes": 10,
-    "gems": 1492,
-    "items": 1940,
-    "monsters": 354,
-    "nodes": 4788,
+    "gems": 1494,
+    "items": 1969,
+    "monsters": 379,
+    "nodes": 4804,
     "overrides": 234,
     "rules": 28,
-    "texts": 5973
+    "texts": 6018
   },
   "sha256": {
-    "engine/clientmeta/actions.json": "56cfae1ac9fd345f99a923980d9393504045946303f43f86304e4fa7d6e96d6d",
-    "engine/clientmeta/client.json": "ad1ef8d129f8276b1929fae84231451446f7549097583109e648c002c5134017",
-    "engine/clientmeta/encounters.json": "f4d51ef80329973cd3aa6e59613c80921d0e971990c99db4644db0a2411fea86",
-    "engine/native/previous.json.gz": "f8bd442bdd238e34597448569175c9dab395d44c9ffe470cfa252dbe33e73ef8",
-    "engine/native/tree.json.gz": "e9e47f13b9dbf94a3f049ea0d70849c2ea13e1be2e9da1d5e9d4e3d65fb232e5",
-    "engine/resistance/client.json": "02604049405cbdb36b9794b89c7a438ed57baea41a6d6ef8a3de96d9e6dcef5a",
-    "engine/resource/client.json": "469628eb6b36f0dc1e0441cd1950c47fc663c126042b31c0c72819edd6370ae7",
-    "ui/client-art.zip": "5aa079de5dd96f3e8f43b4051b5aa10863fc8acd181214b087fc0b9777c6b6b1",
-    "ui/client-data.json": "e9e67d58104c08530f6c5e7fb737e8a1ebbe40d6f17bff48d1ff5d451ebde1a2",
-    "ui/ggg-tree.zip": "1a72711348b6a5aeca1138986e0977194b6f565044fd2a7630b83690616eb0c3",
+    "engine/clientmeta/actions.json": "cb23cf9d528f1df2e489f70b43c7b68f88cf36dfb5ec4fee4ce93a759af7aad2",
+    "engine/clientmeta/client.json": "196ee92bbd1be55e191a1e6b30b72334e2ff6664caa563ad9e176f8cce75f3a2",
+    "engine/clientmeta/encounters.json": "691a802e918d32888785afb2f591f854ccce6b200792e13d134a7a4bbfd36de9",
+    "engine/native/previous.json.gz": "e9e47f13b9dbf94a3f049ea0d70849c2ea13e1be2e9da1d5e9d4e3d65fb232e5",
+    "engine/native/tree.json.gz": "bb71c6c8d3ae871363e75261517aa939439f0a12fddde34ff817ad371c75f0a2",
+    "engine/resistance/client.json": "0867e2b2c421aa923f8c7aa4d8ba0e5546dcf0852098270e5074c13293144fa7",
+    "engine/resource/client.json": "9e871e830040e5a6fa9b896a5809afac8ac33e3e40ad144a2b12780acc02907c",
+    "ui/client-art.zip": "01fda384fdd01da2cfe5a5546d3fa76323d72ce18b85a3bcf656bfd7c7d07cb7",
+    "ui/client-data.json": "6dda602fd6ac3293f29f2d7784ceadd31a641d2ec893911fdf1377d0b7b5076e",
+    "ui/ggg-tree.zip": "c9cc2752ea5e018c9468759a11a0983af51ad0c7c53d255233bd2d8aaafc1a29",
     "ui/warbringer.webp": "14867bf9a28906dbc29b01a5a2ef09e27303df62386e9ebff2e1bc60d2c1abda"
   }
 }

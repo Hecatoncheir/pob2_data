@@ -12,7 +12,7 @@ func TestSearchPages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if a.Total != 4788 || len(a.Entries) != 7 || a.NextOffset != 7 {
+	if a.Total != 4804 || len(a.Entries) != 7 || a.NextOffset != 7 {
 		t.Fatal(a.Total, a.NextOffset)
 	}
 	opts.Offset = a.NextOffset
@@ -43,8 +43,8 @@ func TestPageLimits(t *testing.T) {
 			t.Fatal(opts)
 		}
 	}
-	r, err := Compare("../../history/0.5.5", "../../catalog", Options{Kind: "removed", Details: true, Limit: 5, Offset: 110})
-	if err != nil || r.Total != 111 || len(r.Entries) != 1 || r.NextOffset != 0 {
+	r, err := Compare("../../history/1.0.0", "../../catalog", Options{Kind: "removed", Details: true, Limit: 5, Offset: 0})
+	if err != nil || r.Total != 1 || len(r.Entries) != 1 || r.NextOffset != 0 {
 		t.Fatal(r.Total, err)
 	}
 }

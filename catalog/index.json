@@ -1,29 +1,29 @@
 {
   "version": {
     "league": "Conquerors of Wraeclast",
-    "tree": "1.0.0",
-    "client": "27491293"
+    "tree": "1.0.1",
+    "client": "27615557"
   },
   "sections": {
     "ascendancies": 27,
     "classes": 10,
-    "gems": 1492,
-    "items": 1940,
-    "monsters": 354,
-    "nodes": 4788,
+    "gems": 1494,
+    "items": 1969,
+    "monsters": 379,
+    "nodes": 4804,
     "overrides": 234,
     "rules": 28,
-    "texts": 5973
+    "texts": 6018
   },
   "sha256": {
     "ascendancies": "995a4ace5a3fadc6225f5598190a98f6572d1c54768866a69b930f6d0d49f283",
     "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
-    "gems": "b4e2569341ee26ffa3f793546d3a5ce18d9e7d7466f5da3050a257807aa6cb1e",
-    "items": "61073e72d9a3655ecc71981df506cc9bc6a3567630dab9bc76dc273ea2df1efa",
-    "monsters": "bb3110428596828d99f91f704901f31ab37ac327ab6ffb3ba5897def847a8c10",
-    "nodes": "b70b1b0b209ddfc05dba56733ee1c2f29f0bedb345fade319e6936a6a3c3a32c",
+    "gems": "917ca4ae19dc969b7be0b26f4a9220690ee0f59ddd004fecc4dd44e939f119be",
+    "items": "16e11e426f1525b26fdad8f920aedc80adb8ebc050c2cd210cc632a88d9995e1",
+    "monsters": "547ea5f3d5b809f92ccd66e6e8a3700c984c11264892db17095e27cf33210ba7",
+    "nodes": "4baaa7b3a1f253b14165e5c848cf93061407a05e155acd16208fbbe61541362d",
     "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f",
     "rules": "b51b805600ae7db51fdd5274c20c83f488eb952dd91ee7c9b529313c66ed2238",
-    "texts": "772ed83d692c170068672c1394a81ac7d38b80bfff34e22b972ba8fcd8ca6d7e"
+    "texts": "fcb371f6838fa592b015ac3e122bf10dec66db6811ce09fd7e3b63eb6df445f1"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "version": {
+    "tree": "1.0.0"
+  },
+  "sections": {
+    "ascendancies": 27,
+    "classes": 10,
+    "nodes": 4788,
+    "overrides": 234
+  },
+  "sha256": {
+    "ascendancies": "995a4ace5a3fadc6225f5598190a98f6572d1c54768866a69b930f6d0d49f283",
+    "classes": "e4fc67d6ea69aca9665a7fb702caa84fcbf17640c190e019055d0d1760b1f1a2",
+    "nodes": "b70b1b0b209ddfc05dba56733ee1c2f29f0bedb345fade319e6936a6a3c3a32c",
+    "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f"
+  }
+}

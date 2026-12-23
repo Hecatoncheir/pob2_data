@@ -60,7 +60,7 @@ export POB2_LEAGUE_DIR="$(realpath "$dir")/snapshots"
 engine=/path/to/pob2-engine
 "$engine" league version
 "$engine" league snapshot --out @candidate.json
-"$engine" league compare --from 0.5.5 --to @candidate.json --summary
+"$engine" league compare --from 1.0.0 --to @candidate.json --summary
 ```
 
 В том же окружении инструменты `pob_league_version`, `pob_league_list`, `pob_league_snapshot` и `pob_league_compare` доступны в MCP мастерской. Пример аргументов для сравнения двух полных снимков, полученных соответствующими выпусками движка, приведён ниже.

@@ -17,14 +17,14 @@ const source = "../../data"
 const lock = "../../release.json"
 
 func TestOfficialComparison(t *testing.T) {
-	r, err := Compare("../../history/0.5.5", "../../catalog", Options{})
+	r, err := Compare("../../history/1.0.0", "../../catalog", Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Total != 2093 || r.Sections["nodes"] != (counts{555, 111, 1252}) || len(r.Sections) != 4 || len(r.Skipped) != 5 || len(r.Entries) > 0 {
+	if r.Total != 76 || r.Sections["nodes"] != (counts{17, 1, 58}) || len(r.Sections) != 4 || len(r.Skipped) != 5 || len(r.Entries) > 0 {
 		t.Fatal(r)
 	}
-	if _, err = Compare("../../history/0.5.5", "../../catalog", Options{Section: "gems"}); err == nil {
+	if _, err = Compare("../../history/1.0.0", "../../catalog", Options{Section: "gems"}); err == nil {
 		t.Fatal("У архива нет камней")
 	}
 }
@@ -33,7 +33,7 @@ func TestReadyIndexes(t *testing.T) {
 	for _, archive := range []bool{false, true} {
 		want := "../../catalog"
 		if archive {
-			want = "../../history/0.5.5"
+			want = "../../history/1.0.0"
 		}
 		dir := filepath.Join(t.TempDir(), "index")
 		if err := Index(source, dir, archive); err != nil {
@@ -85,7 +85,7 @@ func TestRelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Version.Client != "27491293" || m.Counts["items"] != 1940 || m.Counts["gems"] != 1492 {
+	if m.Version.Client != "27615557" || m.Counts["items"] != 1969 || m.Counts["gems"] != 1494 {
 		t.Fatal(m)
 	}
 	temp := t.TempDir()
@@ -166,7 +166,7 @@ func TestMonsterCatalog(t *testing.T) {
 	}
 	key := "Metadata/Monsters/Breach/BreachOverseerBoss/ItThatReturned"
 	entry, ok := c["monsters"][key].(map[string]any)
-	if !ok || entry["kind"] != "pinnacle" || entry["ru"] == "" || len(c["monsters"]) != 354 {
+	if !ok || entry["kind"] != "pinnacle" || entry["ru"] == "" || len(c["monsters"]) != 379 {
 		t.Fatal(entry)
 	}
 }

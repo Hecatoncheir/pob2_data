@@ -53,6 +53,8 @@ bundles=/copy/PathOfExile2/Bundles2
 
 ## 4. Собрать кандидата
 
+Для версии 1.0.1 также можно передать в `--tree` [архив официального коммита](https://codeload.github.com/grindinggear/poe2-skilltree-export/zip/1a72b08b75823aae3110523a81f164a99511e7e7). Исходную и итоговую суммы ZIP закрепляют поля `originalSHA256` и `archiveSHA256`. При переходе на обычный архив тега удалите `commit` и `originalSHA256` из раздела `tree`.
+
 Для повторения текущего выпуска используйте готовый архив GGG из `data/ui`. Для новой версии сначала проверьте [официальный экспорт](https://github.com/grindinggear/poe2-skilltree-export), обновите разбор и передайте путь к сохранённому ZIP в `--tree`. Ключ `--previous` принимает файл data.json предыдущего дерева. Без него копируется проверенный архивный граф из `data/engine/native`.
 
 ```sh
