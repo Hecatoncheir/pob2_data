@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
@@ -38,8 +38,10 @@ jobs:
       - name: Сравнить с предыдущей редакцией каталога
         run: |
           base=history/1.0.0
-          if git cat-file -e HEAD^:catalog/index.json 2>/dev/null; then
-            git archive HEAD^ catalog | tar -xf - -C "$RUNNER_TEMP"
+          # Подготовка выпуска может менять только описание. Сравниваем два разных снимка.
+          change=$(git log -1 --format=%H -- catalog)
+          if git cat-file -e "${change}^:catalog/index.json" 2>/dev/null; then
+            git archive "${change}^" catalog | tar -xf - -C "$RUNNER_TEMP"
             base="$RUNNER_TEMP/catalog"
           fi
           ./pob2-data compare --from "$base" --to catalog > comparison.json
