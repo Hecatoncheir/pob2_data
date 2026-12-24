@@ -83,6 +83,9 @@ func (c Catalog) clientTables(dir string) (version, error) {
 	if err = c.actions(dir, v.Client); err != nil {
 		return v, err
 	}
+	if err = c.affinities(dir, v.Client); err != nil {
+		return v, err
+	}
 	return v, c.encounters(dir, v.Client)
 }
 
@@ -268,4 +271,34 @@ func (c Catalog) actions(dir, build string) error {
 	c["rules"]["actions/hazards"] = rules
 	c.linkGems("actions", m)
 	return nil
+}
+
+// Каждая строка имеет стабильный ключ даже при переводе названия самоцвета.
+func (c Catalog) affinities(dir, build string) error {
+	data, err := object(dir, "engine/clientmeta/affinities.json")
+	if err != nil {
+		return err
+	}
+	rows, _ := data["variants"].([]any)
+	lines, _ := data["properties"].(map[string]any)
+	if data["build"] != build || len(rows) == 0 || len(lines) == 0 {
+		return fmt.Errorf("неверная версия или пустая таблица родственных свойств")
+	}
+	for _, value := range rows {
+		row, _ := value.(map[string]any)
+		selector, _ := row["selector"].(string)
+		name, _ := row["name"].(string)
+		effects, _ := row["bonuses"].([]any)
+		if selector == "" || name == "" || len(effects) == 0 {
+			return fmt.Errorf("нет ключа, названия или прибавок родственного свойства")
+		}
+		if err := c["rules"].put(fmt.Sprintf("affinities/%s/%v", selector, row["index"]), row); err != nil {
+			return err
+		}
+	}
+	raw, err := json.Marshal(lines)
+	if err != nil {
+		return err
+	}
+	return c["rules"].put("affinities/properties", record{"count": len(lines), "sha256": fmt.Sprintf("%x", sha256.Sum256(raw))})
 }

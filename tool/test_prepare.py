@@ -17,7 +17,9 @@ class PreparationTests(unittest.TestCase):
 
     def test_tables(self):
         tables = prepare.PINS["files"]
-        self.assertEqual(len(tables), 47)
+        self.assertEqual(len(tables), 52)
+        for table in ("affinities", "affinitytypes", "affinitytiers", "affinitystats", "tags"):
+            self.assertIn(table + ".datc64", tables)
         name = "ru-passiveskills.datc64"
         self.assertIn(name, tables)
         self.assertEqual(prepare.table_path(name), "data/balance/russian/passiveskills.datc64")

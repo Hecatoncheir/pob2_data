@@ -119,7 +119,7 @@ func TestRelease(t *testing.T) {
 	for path, hash := range m.SHA256 {
 		want[destination(path)] = hash
 	}
-	if !reflect.DeepEqual(actual, want) || len(archive.File) != 12 {
+	if !reflect.DeepEqual(actual, want) || len(archive.File) != len(paths)+1 {
 		t.Fatal(actual)
 	}
 	m.SHA256["ui/client-data.json"] = "bad"

@@ -12,7 +12,7 @@
     "monsters": 379,
     "nodes": 4804,
     "overrides": 234,
-    "rules": 28,
+    "rules": 126,
     "texts": 6018
   },
   "sha256": {
@@ -23,7 +23,7 @@
     "monsters": "547ea5f3d5b809f92ccd66e6e8a3700c984c11264892db17095e27cf33210ba7",
     "nodes": "4baaa7b3a1f253b14165e5c848cf93061407a05e155acd16208fbbe61541362d",
     "overrides": "19abceb8f39903458b4642cb5cb97b00c418fd09b03e17f2a21dec29fe285e1f",
-    "rules": "b51b805600ae7db51fdd5274c20c83f488eb952dd91ee7c9b529313c66ed2238",
+    "rules": "b8638a314d5c7c5ab0de63e92e6c6c6563d97fa3ab0b29116c2093634f2aaf26",
     "texts": "fcb371f6838fa592b015ac3e122bf10dec66db6811ce09fd7e3b63eb6df445f1"
   }
 }

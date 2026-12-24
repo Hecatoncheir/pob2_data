@@ -12,6 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import client_art
+import client_affinities
 import client_catalog
 import client_actions
 import client_encounters
@@ -140,6 +141,7 @@ def prepare_client(folder, archive, engine, ui):
         # Отпечаток clientmeta вычисляется по компактному JSON без перевода строки.
         (engine / key / "client.json").write_bytes(raw if key == "clientmeta" else raw + b"\n")
     (engine / "clientmeta/actions.json").write_bytes(encode(client_actions.build(folder, catalog)) + b"\n")
+    (engine / "clientmeta/affinities.json").write_bytes(encode(client_affinities.build(folder)) + b"\n")
     (engine / "clientmeta/encounters.json").write_bytes(encode(client_encounters.build(folder)) + b"\n")
 
 

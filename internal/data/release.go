@@ -16,6 +16,7 @@ import (
 var paths = []string{
 	"engine/clientmeta/client.json",
 	"engine/clientmeta/actions.json",
+	"engine/clientmeta/affinities.json",
 	"engine/clientmeta/encounters.json",
 	"engine/native/previous.json.gz",
 	"engine/native/tree.json.gz",
